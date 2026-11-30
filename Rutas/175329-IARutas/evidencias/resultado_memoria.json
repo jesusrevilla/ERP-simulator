@@ -1,0 +1,611 @@
+{
+  "agente": "Agente de Detección de Cuellos de Botella en Rutas",
+  "matricula": "175329",
+  "modo": "memoria",
+  "ejecutado_en": "2026-11-30T06:02:52+00:00",
+  "periodo": {
+    "codigo": "SEM-2026-50",
+    "fecha_inicio": "2026-12-07",
+    "fecha_fin": "2026-12-11",
+    "dias_habiles": 5
+  },
+  "parametros": {
+    "umbral_riesgo": 0.85,
+    "umbral_cuello": 1.0,
+    "umbral_aprobacion_mxn": 500,
+    "costo_hora_extra_factor": 1.5,
+    "prioridad_minima_reprogramable": 2
+  },
+  "tablas": {
+    "asignaciones": [
+      {
+        "folio": "OP-101",
+        "prioridad": 1,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 12,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 1,
+        "etapa": "Etapa_1_Base",
+        "centro": "CT-ENS-01",
+        "preparacion_min": 15,
+        "ejecucion_min": 90,
+        "minutos": 1095
+      },
+      {
+        "folio": "OP-101",
+        "prioridad": 1,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 12,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 2,
+        "etapa": "Etapa_2_Energia",
+        "centro": "CT-ELE-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 60,
+        "minutos": 730
+      },
+      {
+        "folio": "OP-101",
+        "prioridad": 1,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 12,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 3,
+        "etapa": "Etapa_3_Graficos",
+        "centro": "CT-GRA-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 60,
+        "minutos": 730
+      },
+      {
+        "folio": "OP-102",
+        "prioridad": 2,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 10,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 1,
+        "etapa": "Etapa_1_Base",
+        "centro": "CT-ENS-01",
+        "preparacion_min": 15,
+        "ejecucion_min": 90,
+        "minutos": 915
+      },
+      {
+        "folio": "OP-102",
+        "prioridad": 2,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 10,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 2,
+        "etapa": "Etapa_2_Energia",
+        "centro": "CT-ELE-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 60,
+        "minutos": 610
+      },
+      {
+        "folio": "OP-102",
+        "prioridad": 2,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 10,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 3,
+        "etapa": "Etapa_3_Graficos",
+        "centro": "CT-GRA-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 60,
+        "minutos": 610
+      },
+      {
+        "folio": "OP-103",
+        "prioridad": 1,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 6,
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 1,
+        "etapa": "Etapa_1_Base",
+        "centro": "CT-ENS-02",
+        "preparacion_min": 15,
+        "ejecucion_min": 100,
+        "minutos": 615
+      },
+      {
+        "folio": "OP-103",
+        "prioridad": 1,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 6,
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 2,
+        "etapa": "Etapa_2_Energia",
+        "centro": "CT-ELE-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 45,
+        "minutos": 280
+      },
+      {
+        "folio": "OP-103",
+        "prioridad": 1,
+        "fecha_fin": "2026-12-11",
+        "cantidad": 6,
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 3,
+        "etapa": "Etapa_3_Pruebas",
+        "centro": "CT-GRA-01",
+        "preparacion_min": 15,
+        "ejecucion_min": 90,
+        "minutos": 555
+      },
+      {
+        "folio": "OP-104",
+        "prioridad": 3,
+        "fecha_fin": "2026-12-23",
+        "cantidad": 4,
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 1,
+        "etapa": "Etapa_1_Base",
+        "centro": "CT-ENS-02",
+        "preparacion_min": 15,
+        "ejecucion_min": 100,
+        "minutos": 415
+      },
+      {
+        "folio": "OP-104",
+        "prioridad": 3,
+        "fecha_fin": "2026-12-23",
+        "cantidad": 4,
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 2,
+        "etapa": "Etapa_2_Energia",
+        "centro": "CT-ELE-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 45,
+        "minutos": 190
+      },
+      {
+        "folio": "OP-104",
+        "prioridad": 3,
+        "fecha_fin": "2026-12-23",
+        "cantidad": 4,
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 3,
+        "etapa": "Etapa_3_Pruebas",
+        "centro": "CT-GRA-01",
+        "preparacion_min": 15,
+        "ejecucion_min": 90,
+        "minutos": 375
+      },
+      {
+        "folio": "OP-105",
+        "prioridad": 2,
+        "fecha_fin": "2026-12-18",
+        "cantidad": 5,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 1,
+        "etapa": "Etapa_1_Base",
+        "centro": "CT-ENS-01",
+        "preparacion_min": 15,
+        "ejecucion_min": 90,
+        "minutos": 465
+      },
+      {
+        "folio": "OP-105",
+        "prioridad": 2,
+        "fecha_fin": "2026-12-18",
+        "cantidad": 5,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 2,
+        "etapa": "Etapa_2_Energia",
+        "centro": "CT-ELE-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 60,
+        "minutos": 310
+      },
+      {
+        "folio": "OP-105",
+        "prioridad": 2,
+        "fecha_fin": "2026-12-18",
+        "cantidad": 5,
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 3,
+        "etapa": "Etapa_3_Graficos",
+        "centro": "CT-GRA-01",
+        "preparacion_min": 10,
+        "ejecucion_min": 60,
+        "minutos": 310
+      }
+    ],
+    "carga_por_centro": [
+      {
+        "centro": "CT-GRA-01",
+        "nombre": "Graficos y pruebas",
+        "activo": true,
+        "costo_hora": 220,
+        "capacidad_min": 1800,
+        "carga_min": 2580,
+        "operaciones": 5,
+        "utilizacion": 1.4333
+      },
+      {
+        "centro": "CT-ENS-01",
+        "nombre": "Ensamble base - Linea 1",
+        "activo": true,
+        "costo_hora": 180,
+        "capacidad_min": 1920,
+        "carga_min": 2475,
+        "operaciones": 3,
+        "utilizacion": 1.2891
+      },
+      {
+        "centro": "CT-ELE-01",
+        "nombre": "Energia y cableado",
+        "activo": true,
+        "costo_hora": 150,
+        "capacidad_min": 1680,
+        "carga_min": 2120,
+        "operaciones": 5,
+        "utilizacion": 1.2619
+      },
+      {
+        "centro": "CT-ENS-02",
+        "nombre": "Ensamble base - Linea 2",
+        "activo": true,
+        "costo_hora": 200,
+        "capacidad_min": 2400,
+        "carga_min": 1030,
+        "operaciones": 2,
+        "utilizacion": 0.4292
+      },
+      {
+        "centro": "CT-GRA-02",
+        "nombre": "Banco de pruebas alterno",
+        "activo": false,
+        "costo_hora": 240,
+        "capacidad_min": 0,
+        "carga_min": 0,
+        "operaciones": 0,
+        "utilizacion": null
+      }
+    ],
+    "alternativas": [
+      {
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 1,
+        "centro_principal": "CT-ENS-01",
+        "centro_alterno": "CT-ENS-02",
+        "factor_tiempo": 1.1,
+        "alterno_activo": true
+      },
+      {
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia": 3,
+        "centro_principal": "CT-GRA-01",
+        "centro_alterno": "CT-GRA-02",
+        "factor_tiempo": 1.0,
+        "alterno_activo": false
+      },
+      {
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 1,
+        "centro_principal": "CT-ENS-02",
+        "centro_alterno": "CT-ENS-01",
+        "factor_tiempo": 1.0,
+        "alterno_activo": true
+      },
+      {
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia": 3,
+        "centro_principal": "CT-GRA-01",
+        "centro_alterno": "CT-GRA-02",
+        "factor_tiempo": 1.0,
+        "alterno_activo": false
+      }
+    ],
+    "flujo_y_throughput": [
+      {
+        "ruta": "RUTA-GAMING-PC",
+        "secuencia_etapas": [
+          "Etapa_1_Base",
+          "Etapa_2_Energia",
+          "Etapa_3_Graficos"
+        ],
+        "flujo_unitario_min": 210,
+        "etapa_limitante": "Etapa_1_Base",
+        "centro_limitante": "CT-ENS-01",
+        "unidades_max_periodo": 21
+      },
+      {
+        "ruta": "RUTA-WORKSTATION-PC",
+        "secuencia_etapas": [
+          "Etapa_1_Base",
+          "Etapa_2_Energia",
+          "Etapa_3_Pruebas"
+        ],
+        "flujo_unitario_min": 235,
+        "etapa_limitante": "Etapa_3_Pruebas",
+        "centro_limitante": "CT-GRA-01",
+        "unidades_max_periodo": 19
+      }
+    ]
+  },
+  "plan": {
+    "carga_inicial": [
+      {
+        "centro": "CT-GRA-01",
+        "capacidad_min": 1800,
+        "carga_min": 2580,
+        "utilizacion": 1.4333
+      },
+      {
+        "centro": "CT-ENS-01",
+        "capacidad_min": 1920,
+        "carga_min": 2475,
+        "utilizacion": 1.2891
+      },
+      {
+        "centro": "CT-ELE-01",
+        "capacidad_min": 1680,
+        "carga_min": 2120,
+        "utilizacion": 1.2619
+      },
+      {
+        "centro": "CT-ENS-02",
+        "capacidad_min": 2400,
+        "carga_min": 1030,
+        "utilizacion": 0.4292
+      },
+      {
+        "centro": "CT-GRA-02",
+        "capacidad_min": 0,
+        "carga_min": 0,
+        "utilizacion": null
+      }
+    ],
+    "alertas_iniciales": [
+      {
+        "regla": "R01",
+        "tipo": "ALERTA",
+        "severidad": "CRITICA",
+        "estado": "INFORMADA",
+        "momento": "inicial",
+        "centro": "CT-GRA-01",
+        "folio": null,
+        "centro_destino": null,
+        "utilizacion": 1.4333,
+        "carga_min": 2580,
+        "capacidad_min": 1800,
+        "detalle": "Cuello de botella: CT-GRA-01 al 143.3% (2580 de 1800 min)",
+        "id": "D-01"
+      },
+      {
+        "regla": "R01",
+        "tipo": "ALERTA",
+        "severidad": "CRITICA",
+        "estado": "INFORMADA",
+        "momento": "inicial",
+        "centro": "CT-ENS-01",
+        "folio": null,
+        "centro_destino": null,
+        "utilizacion": 1.2891,
+        "carga_min": 2475,
+        "capacidad_min": 1920,
+        "detalle": "Cuello de botella: CT-ENS-01 al 128.9% (2475 de 1920 min)",
+        "id": "D-02"
+      },
+      {
+        "regla": "R01",
+        "tipo": "ALERTA",
+        "severidad": "CRITICA",
+        "estado": "INFORMADA",
+        "momento": "inicial",
+        "centro": "CT-ELE-01",
+        "folio": null,
+        "centro_destino": null,
+        "utilizacion": 1.2619,
+        "carga_min": 2120,
+        "capacidad_min": 1680,
+        "detalle": "Cuello de botella: CT-ELE-01 al 126.2% (2120 de 1680 min)",
+        "id": "D-03"
+      },
+      {
+        "regla": "R08",
+        "tipo": "ALERTA",
+        "severidad": "ALTA",
+        "estado": "INFORMADA",
+        "momento": "inicial",
+        "centro": "CT-ENS-01",
+        "folio": null,
+        "centro_destino": null,
+        "detalle": "RUTA-GAMING-PC: se piden 27 unidades y su etapa limitante Etapa_1_Base (CT-ENS-01) solo permite 21 en el periodo",
+        "id": "D-04"
+      }
+    ],
+    "acciones": [
+      {
+        "regla": "R05",
+        "tipo": "REPROGRAMACION",
+        "centro": "CT-GRA-01",
+        "folio": "OP-104",
+        "centro_destino": null,
+        "prioridad": 3,
+        "minutos_liberados": {
+          "CT-ENS-02": 415,
+          "CT-ELE-01": 190,
+          "CT-GRA-01": 375
+        },
+        "utilizacion_antes": 1.4333,
+        "utilizacion_despues": 1.225,
+        "detalle": "Reprogramar OP-104 (prioridad 3, entrega 2026-12-23) al siguiente periodo; CT-GRA-01 pasa de 143.3% a 122.5%",
+        "estado": "APROBADA_AUTOMATICA",
+        "aprobador": null,
+        "severidad": "ALTA",
+        "id": "D-05"
+      },
+      {
+        "regla": "R04",
+        "tipo": "REASIGNACION",
+        "centro": "CT-ENS-01",
+        "folio": "OP-102",
+        "centro_destino": "CT-ENS-02",
+        "etapa": "Etapa_1_Base",
+        "minutos_movidos": 1005.0,
+        "prioridad": 2,
+        "delta_costo_mxn": 605.0,
+        "utilizacion_antes": 1.2891,
+        "utilizacion_despues": 0.8125,
+        "utilizacion_destino": 0.675,
+        "detalle": "Mover Etapa_1_Base de OP-102 de CT-ENS-01 a CT-ENS-02 (factor de tiempo 1.1); CT-ENS-01 pasa de 128.9% a 81.2%",
+        "estado": "REQUIERE_APROBACION",
+        "aprobador": "JEFE_PRODUCCION",
+        "severidad": "ALTA",
+        "id": "D-06"
+      },
+      {
+        "regla": "R05",
+        "tipo": "REPROGRAMACION",
+        "centro": "CT-GRA-01",
+        "folio": "OP-105",
+        "centro_destino": null,
+        "prioridad": 2,
+        "minutos_liberados": {
+          "CT-ENS-01": 465,
+          "CT-ELE-01": 310,
+          "CT-GRA-01": 310
+        },
+        "utilizacion_antes": 1.225,
+        "utilizacion_despues": 1.0528,
+        "detalle": "Reprogramar OP-105 (prioridad 2, entrega 2026-12-18) al siguiente periodo; CT-GRA-01 pasa de 122.5% a 105.3%",
+        "estado": "REQUIERE_APROBACION",
+        "aprobador": "PLANEADOR_PRODUCCION",
+        "severidad": "ALTA",
+        "id": "D-07"
+      },
+      {
+        "regla": "R06",
+        "tipo": "ESCALAMIENTO",
+        "centro": "CT-GRA-01",
+        "folio": null,
+        "centro_destino": null,
+        "excedente_min": 95,
+        "horas_extra": 1.58,
+        "costo_horas_extra_mxn": 522.5,
+        "ordenes_afectadas": [
+          "OP-101",
+          "OP-102",
+          "OP-103"
+        ],
+        "utilizacion_antes": 1.0528,
+        "utilizacion_despues": 1.0528,
+        "detalle": "CT-GRA-01 sigue al 105.3% sin alterno activo ni órdenes reprogramables: se requieren 1.58 h extra (≈ $522.50 MXN) o subcontratar. Órdenes: OP-101, OP-102, OP-103",
+        "estado": "ESCALADA",
+        "aprobador": "JEFE_PRODUCCION",
+        "severidad": "CRITICA",
+        "id": "D-08"
+      }
+    ],
+    "traza": [
+      {
+        "ciclo": 1,
+        "agenda": [
+          "R04@CT-ENS-01",
+          "R05@CT-GRA-01",
+          "R05@CT-ENS-01",
+          "R05@CT-ELE-01"
+        ],
+        "elegida": "R05@CT-GRA-01"
+      },
+      {
+        "ciclo": 2,
+        "agenda": [
+          "R04@CT-ENS-01",
+          "R05@CT-GRA-01",
+          "R05@CT-ENS-01",
+          "R05@CT-ELE-01"
+        ],
+        "elegida": "R04@CT-ENS-01"
+      },
+      {
+        "ciclo": 3,
+        "agenda": [
+          "R05@CT-GRA-01",
+          "R05@CT-ELE-01"
+        ],
+        "elegida": "R05@CT-GRA-01"
+      },
+      {
+        "ciclo": 4,
+        "agenda": [
+          "R06@CT-GRA-01"
+        ],
+        "elegida": "R06@CT-GRA-01"
+      }
+    ],
+    "carga_final": [
+      {
+        "centro": "CT-GRA-01",
+        "capacidad_min": 1800,
+        "carga_min": 1895,
+        "utilizacion": 1.0528
+      },
+      {
+        "centro": "CT-ENS-01",
+        "capacidad_min": 1920,
+        "carga_min": 1095,
+        "utilizacion": 0.5703
+      },
+      {
+        "centro": "CT-ELE-01",
+        "capacidad_min": 1680,
+        "carga_min": 1620,
+        "utilizacion": 0.9643
+      },
+      {
+        "centro": "CT-ENS-02",
+        "capacidad_min": 2400,
+        "carga_min": 1620.0,
+        "utilizacion": 0.675
+      },
+      {
+        "centro": "CT-GRA-02",
+        "capacidad_min": 0,
+        "carga_min": 0,
+        "utilizacion": null
+      }
+    ],
+    "alertas_finales": [
+      {
+        "regla": "R01",
+        "tipo": "ALERTA",
+        "severidad": "CRITICA",
+        "estado": "INFORMADA",
+        "momento": "final",
+        "centro": "CT-GRA-01",
+        "folio": null,
+        "centro_destino": null,
+        "utilizacion": 1.0528,
+        "carga_min": 1895,
+        "capacidad_min": 1800,
+        "detalle": "Cuello de botella: CT-GRA-01 al 105.3% (1895 de 1800 min)",
+        "id": "D-09"
+      },
+      {
+        "regla": "R02",
+        "tipo": "ALERTA",
+        "severidad": "MEDIA",
+        "estado": "INFORMADA",
+        "momento": "final",
+        "centro": "CT-ELE-01",
+        "folio": null,
+        "centro_destino": null,
+        "utilizacion": 0.9643,
+        "carga_min": 1620,
+        "capacidad_min": 1680,
+        "detalle": "Riesgo de saturación: CT-ELE-01 al 96.4%",
+        "id": "D-10"
+      }
+    ],
+    "ordenes_reprogramadas": [
+      "OP-104",
+      "OP-105"
+    ]
+  }
+}

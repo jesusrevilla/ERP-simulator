@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+rootdir: /home/runner/work/ERP-simulator/ERP-simulator
+configfile: pytest.ini
+collecting ... collected 4 items
+
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_cypher_coincide_con_referencia PASSED [ 25%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_grafo_tiene_la_estructura_esperada PASSED [ 50%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_la_carga_es_idempotente PASSED [ 75%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_decisiones_se_guardan_en_el_grafo PASSED [100%]
+
+- generated xml file: /home/runner/work/ERP-simulator/ERP-simulator/evidencias-ci/pruebas_integracion.xml -
+============================== 4 passed in 0.88s ===============================

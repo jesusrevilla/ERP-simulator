@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/repo
+configfile: pytest.ini
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 25 items
+
+Rutas/175329-IARutas/tests/test_calculo.py::test_capacidad_descuenta_mantenimiento_y_centro_inactivo PASSED [  4%]
+Rutas/175329-IARutas/tests/test_calculo.py::test_solo_ordenes_activas_del_periodo PASSED [  8%]
+Rutas/175329-IARutas/tests/test_calculo.py::test_minutos_por_asignacion_preparacion_mas_ejecucion_por_cantidad PASSED [ 12%]
+Rutas/175329-IARutas/tests/test_calculo.py::test_carga_y_utilizacion_por_centro PASSED [ 16%]
+Rutas/175329-IARutas/tests/test_calculo.py::test_alternativas_registran_si_el_alterno_esta_activo PASSED [ 20%]
+Rutas/175329-IARutas/tests/test_calculo.py::test_etapa_limitante_por_ruta PASSED [ 24%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_cypher_coincide_con_referencia SKIPPED [ 28%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_grafo_tiene_la_estructura_esperada SKIPPED [ 32%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_la_carga_es_idempotente SKIPPED [ 36%]
+Rutas/175329-IARutas/tests/test_integracion_neo4j.py::test_decisiones_se_guardan_en_el_grafo SKIPPED [ 40%]
+Rutas/175329-IARutas/tests/test_planificador.py::test_secuencia_de_acciones_del_escenario PASSED [ 44%]
+Rutas/175329-IARutas/tests/test_planificador.py::test_atiende_primero_el_centro_mas_saturado PASSED [ 48%]
+Rutas/175329-IARutas/tests/test_planificador.py::test_el_plan_quita_todos_los_cuellos_que_no_se_escalaron PASSED [ 52%]
+Rutas/175329-IARutas/tests/test_planificador.py::test_la_carga_total_baja_solo_por_ordenes_reprogramadas PASSED [ 56%]
+Rutas/175329-IARutas/tests/test_planificador.py::test_sin_cuellos_no_hay_acciones PASSED [ 60%]
+Rutas/175329-IARutas/tests/test_planificador.py::test_ejecucion_completa_genera_evidencias PASSED [ 64%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r01_detecta_cuellos_de_botella PASSED [ 68%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r02_detecta_riesgo_entre_85_y_100 PASSED [ 72%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r03_centro_inactivo_con_carga PASSED [ 76%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r04_reasigna_a_alterno_activo_y_no_a_inactivo PASSED [ 80%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r04_respeta_umbral_de_riesgo_en_el_destino PASSED [ 84%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r05_solo_reprograma_ordenes_con_holgura_y_prioridad_permitida PASSED [ 88%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r06_escala_cuando_no_hay_otra_salida PASSED [ 92%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r07_aprobacion_por_costo_y_prioridad PASSED [ 96%]
+Rutas/175329-IARutas/tests/test_reglas.py::test_r08_demanda_mayor_que_etapa_limitante PASSED [100%]
+
+======================== 21 passed, 4 skipped in 0.05s =========================

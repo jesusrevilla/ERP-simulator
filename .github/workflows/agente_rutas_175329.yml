@@ -1,0 +1,106 @@
+name: Agente Cuellos de Botella en Rutas (175329)
+
+on:
+  push:
+    branches: ["feature/175329"]
+    paths:
+      - "Rutas/175329-IARutas/**"
+      - ".github/workflows/agente_rutas_175329.yml"
+  pull_request:
+    branches: ["development"]
+    paths:
+      - "Rutas/175329-IARutas/**"
+      - ".github/workflows/agente_rutas_175329.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  agente-rutas:
+    name: Grafo Neo4j + Sistema experto + Pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/password
+        ports:
+          - 7474:7474
+          - 7687:7687
+
+    env:
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+      AGENTE_DIR: Rutas/175329-IARutas
+      EVIDENCIAS: evidencias-ci
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install "neo4j==6.4.1" "pytest==9.2.0"
+
+      - name: Esperar a Neo4j
+        run: |
+          python - <<'EOF'
+          import time
+          from neo4j import GraphDatabase
+          for intento in range(60):
+              try:
+                  d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "password"))
+                  d.verify_connectivity(); d.close()
+                  print(f"Neo4j listo (intento {intento + 1})")
+                  break
+              except Exception as e:
+                  time.sleep(3)
+          else:
+              raise SystemExit("Neo4j no respondió")
+          EOF
+
+      - name: Pruebas unitarias (reglas, planificador y cálculo)
+        run: |
+          mkdir -p "$EVIDENCIAS"
+          python -m pytest "$AGENTE_DIR/tests" -p no:cacheprovider \
+            --junitxml="$EVIDENCIAS/pruebas_unitarias.xml" 2>&1 | tee "$EVIDENCIAS/pruebas_unitarias.txt"
+
+      - name: Ejecutar el agente contra Neo4j
+        run: |
+          python "$AGENTE_DIR/agente_cuellos_botella.py" --modo neo4j --salida "$EVIDENCIAS" \
+            2>&1 | tee "$EVIDENCIAS/salida_agente.txt"
+
+      - name: Pruebas de integración con Neo4j
+        env:
+          AGENTE_RUTAS_NEO4J: "1"
+        run: |
+          python -m pytest "$AGENTE_DIR/tests/test_integracion_neo4j.py" -p no:cacheprovider \
+            --junitxml="$EVIDENCIAS/pruebas_integracion.xml" 2>&1 | tee "$EVIDENCIAS/pruebas_integracion.txt"
+
+      - name: Resumen en GitHub Actions
+        if: always()
+        run: |
+          if [ -f "$EVIDENCIAS/reporte_neo4j.md" ]; then
+            cat "$EVIDENCIAS/reporte_neo4j.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Subir evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-agente-rutas-175329
+          path: evidencias-ci/

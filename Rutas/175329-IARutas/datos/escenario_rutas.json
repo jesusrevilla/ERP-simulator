@@ -1,0 +1,61 @@
+{
+  "descripcion": "Escenario de planta TechAssembly S.A. para el Agente de Cuellos de Botella en Rutas (175329). Las etapas y tiempos del Gaming PC coinciden con RUTA-GAMING-PC del equipo de Rutas (90/60/60 min).",
+  "periodo": {
+    "codigo": "SEM-2026-50",
+    "fecha_inicio": "2026-12-07",
+    "fecha_fin": "2026-12-11",
+    "dias_habiles": 5
+  },
+  "parametros": {
+    "umbral_riesgo": 0.85,
+    "umbral_cuello": 1.0,
+    "umbral_aprobacion_mxn": 500,
+    "costo_hora_extra_factor": 1.5,
+    "prioridad_minima_reprogramable": 2
+  },
+  "centros_trabajo": [
+    {"codigo": "CT-ENS-01", "nombre": "Ensamble base - Linea 1", "capacidad_horas_dia": 8, "costo_hora": 180, "activo": true, "mantenimiento_min": 480},
+    {"codigo": "CT-ENS-02", "nombre": "Ensamble base - Linea 2", "capacidad_horas_dia": 8, "costo_hora": 200, "activo": true, "mantenimiento_min": 0},
+    {"codigo": "CT-ELE-01", "nombre": "Energia y cableado", "capacidad_horas_dia": 6, "costo_hora": 150, "activo": true, "mantenimiento_min": 120},
+    {"codigo": "CT-GRA-01", "nombre": "Graficos y pruebas", "capacidad_horas_dia": 6, "costo_hora": 220, "activo": true, "mantenimiento_min": 0},
+    {"codigo": "CT-GRA-02", "nombre": "Banco de pruebas alterno", "capacidad_horas_dia": 6, "costo_hora": 240, "activo": false, "mantenimiento_min": 0}
+  ],
+  "hojas_ruta": [
+    {
+      "numero": "RUTA-GAMING-PC",
+      "version": 1,
+      "estatus": "LIBERADA",
+      "material": "Gaming_PC",
+      "operaciones": [
+        {"secuencia": 1, "etapa": "Etapa_1_Base", "centro": "CT-ENS-01", "preparacion_min": 15, "ejecucion_min": 90,
+         "alternativas": [{"centro": "CT-ENS-02", "factor_tiempo": 1.1}]},
+        {"secuencia": 2, "etapa": "Etapa_2_Energia", "centro": "CT-ELE-01", "preparacion_min": 10, "ejecucion_min": 60,
+         "alternativas": []},
+        {"secuencia": 3, "etapa": "Etapa_3_Graficos", "centro": "CT-GRA-01", "preparacion_min": 10, "ejecucion_min": 60,
+         "alternativas": [{"centro": "CT-GRA-02", "factor_tiempo": 1.0}]}
+      ]
+    },
+    {
+      "numero": "RUTA-WORKSTATION-PC",
+      "version": 1,
+      "estatus": "LIBERADA",
+      "material": "Workstation_PC",
+      "operaciones": [
+        {"secuencia": 1, "etapa": "Etapa_1_Base", "centro": "CT-ENS-02", "preparacion_min": 15, "ejecucion_min": 100,
+         "alternativas": [{"centro": "CT-ENS-01", "factor_tiempo": 1.0}]},
+        {"secuencia": 2, "etapa": "Etapa_2_Energia", "centro": "CT-ELE-01", "preparacion_min": 10, "ejecucion_min": 45,
+         "alternativas": []},
+        {"secuencia": 3, "etapa": "Etapa_3_Pruebas", "centro": "CT-GRA-01", "preparacion_min": 15, "ejecucion_min": 90,
+         "alternativas": [{"centro": "CT-GRA-02", "factor_tiempo": 1.0}]}
+      ]
+    }
+  ],
+  "ordenes_produccion": [
+    {"folio": "OP-099", "ruta": "RUTA-GAMING-PC", "cantidad": 8, "prioridad": 1, "estatus": "CERRADA", "fecha_inicio": "2026-11-30", "fecha_fin": "2026-12-04"},
+    {"folio": "OP-101", "ruta": "RUTA-GAMING-PC", "cantidad": 12, "prioridad": 1, "estatus": "LIBERADA", "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-11"},
+    {"folio": "OP-102", "ruta": "RUTA-GAMING-PC", "cantidad": 10, "prioridad": 2, "estatus": "LIBERADA", "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-11"},
+    {"folio": "OP-103", "ruta": "RUTA-WORKSTATION-PC", "cantidad": 6, "prioridad": 1, "estatus": "LIBERADA", "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-11"},
+    {"folio": "OP-104", "ruta": "RUTA-WORKSTATION-PC", "cantidad": 4, "prioridad": 3, "estatus": "PLANIFICADA", "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-23"},
+    {"folio": "OP-105", "ruta": "RUTA-GAMING-PC", "cantidad": 5, "prioridad": 2, "estatus": "PLANIFICADA", "fecha_inicio": "2026-12-07", "fecha_fin": "2026-12-18"}
+  ]
+}

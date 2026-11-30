@@ -1,0 +1,42 @@
+name: Integridad de las transacciones - MongoDB (185393)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches:
+      - feature/185393
+    paths:
+      - 'Integridad_de_las_transacciones/IntegridadTransacciones.json'
+      - 'Integridad_de_las_transacciones/Integridad_transacciones_185393.py'
+      - '.github/workflows/Integridad_transacciones_185393.yml'
+
+jobs:
+  integridad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      MONGO_URI: mongodb://localhost:27017
+      MONGO_DB: erpdb
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymongo
+      - name: Verificar sintaxis
+        run: python -m py_compile Integridad_de_las_transacciones/Integridad_transacciones_185393.py
+      - name: Leer JSON y cargar eventos en MongoDB
+        run: python Integridad_de_las_transacciones/Integridad_transacciones_185393.py Integridad_de_las_transacciones/IntegridadTransacciones.json
+      - name: Verificar idempotencia
+        run: python Integridad_de_las_transacciones/Integridad_transacciones_185393.py Integridad_de_las_transacciones/IntegridadTransacciones.json

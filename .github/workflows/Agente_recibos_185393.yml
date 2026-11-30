@@ -1,0 +1,26 @@
+name: Agente - Validacion de recepcion de compras (185393)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches:
+      - "feature/185393"
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/password
+        ports:
+          - 7687:7687
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install neo4j
+      - run: python Recibos_y_entregas/Agente_recibos_185393.py Recibos_y_entregas/eventos.json

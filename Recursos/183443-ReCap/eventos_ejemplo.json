@@ -1,0 +1,305 @@
+[
+  {
+    "id": "E01",
+    "escenario": "Alta válida",
+    "eventType": "Resource.Created",
+    "eventTimestamp": "2026-11-30T08:00:00Z",
+    "createdAt": "2026-11-30T08:00:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-03",
+      "nombre": "Ensambladora línea 3",
+      "tipo": "maquina",
+      "unidad_medida": "horas"
+    }
+  },
+  {
+    "id": "E02",
+    "escenario": "T01",
+    "eventType": "Resource.Created",
+    "eventTimestamp": "2026-11-30T08:01:00Z",
+    "createdAt": "2026-11-30T08:01:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-04",
+      "nombre": "Ensambladora línea 4",
+      "tipo": "maquina",
+      "unidad_medida": ""
+    }
+  },
+  {
+    "id": "E03",
+    "escenario": "T04",
+    "eventType": "Resource.Created",
+    "eventTimestamp": "2026-11-30T08:02:00Z",
+    "createdAt": "2026-11-30T08:02:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01",
+      "nombre": "Ensambladora duplicada",
+      "tipo": "maquina",
+      "unidad_medida": "horas"
+    }
+  },
+  {
+    "id": "E04",
+    "escenario": "T02",
+    "eventType": "Resource.CapacityAssigned",
+    "eventTimestamp": "2026-11-30T08:03:00Z",
+    "assignedAt": "2026-11-30T08:03:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-03",
+      "capacidad_diaria": -5,
+      "unidades_simultaneas": 1,
+      "rendimiento": 1.0
+    }
+  },
+  {
+    "id": "E05",
+    "escenario": "Capacidad válida",
+    "eventType": "Resource.CapacityAssigned",
+    "eventTimestamp": "2026-11-30T08:04:00Z",
+    "assignedAt": "2026-11-30T08:04:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-03",
+      "capacidad_diaria": 8,
+      "unidades_simultaneas": 1,
+      "rendimiento": 1.0
+    }
+  },
+  {
+    "id": "E06",
+    "escenario": "T03",
+    "eventType": "Resource.CalendarLinked",
+    "eventTimestamp": "2026-11-30T08:05:00Z",
+    "linkedAt": "2026-11-30T08:05:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-03",
+      "calendario": "Turno-Traslapado",
+      "turnos": [
+        {
+          "dia_semana": 1,
+          "hora_inicio": "08:00",
+          "hora_fin": "16:00"
+        },
+        {
+          "dia_semana": 1,
+          "hora_inicio": "14:00",
+          "hora_fin": "22:00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "E07",
+    "escenario": "Calendario válido",
+    "eventType": "Resource.CalendarLinked",
+    "eventTimestamp": "2026-11-30T08:06:00Z",
+    "linkedAt": "2026-11-30T08:06:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-03",
+      "calendario": "Matutino"
+    }
+  },
+  {
+    "id": "E08",
+    "escenario": "T12",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:07:00Z",
+    "checkedAt": "2026-11-30T08:07:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01",
+      "inicio": "2026-12-02T09:00:00Z",
+      "fin": "2026-12-02T13:00:00Z",
+      "carga": 4,
+      "orden_codigo": "OC-2001",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E09",
+    "escenario": "T10 y T13",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:08:00Z",
+    "checkedAt": "2026-11-30T08:08:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01",
+      "inicio": "2026-12-01T08:00:00Z",
+      "fin": "2026-12-01T12:00:00Z",
+      "carga": 4,
+      "orden_codigo": "OC-2002",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E10",
+    "escenario": "T10 y T14",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:09:00Z",
+    "checkedAt": "2026-11-30T08:09:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "OP-01",
+      "inicio": "2026-12-01T08:00:00Z",
+      "fin": "2026-12-01T16:00:00Z",
+      "carga": 8,
+      "orden_codigo": "OC-2003",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E11",
+    "escenario": "T05 y T15",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:10:00Z",
+    "checkedAt": "2026-11-30T08:10:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "PRU-01",
+      "inicio": "2026-12-02T09:00:00Z",
+      "fin": "2026-12-02T11:00:00Z",
+      "carga": 2,
+      "orden_codigo": "OC-2004",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E12",
+    "escenario": "T06",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:11:00Z",
+    "checkedAt": "2026-11-30T08:11:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "SOL-01",
+      "inicio": "2026-12-02T09:00:00Z",
+      "fin": "2026-12-02T11:00:00Z",
+      "carga": 2,
+      "orden_codigo": "OC-2005",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E13",
+    "escenario": "T07",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:12:00Z",
+    "checkedAt": "2026-11-30T08:12:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01",
+      "inicio": "2026-12-03T11:00:00Z",
+      "fin": "2026-12-03T13:00:00Z",
+      "carga": 2,
+      "orden_codigo": "OC-2006",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E14",
+    "escenario": "T08",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:13:00Z",
+    "checkedAt": "2026-11-30T08:13:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01",
+      "inicio": "2026-12-25T08:00:00Z",
+      "fin": "2026-12-25T12:00:00Z",
+      "carga": 4,
+      "orden_codigo": "OC-2007",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E15",
+    "escenario": "T09",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:14:00Z",
+    "checkedAt": "2026-11-30T08:14:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01",
+      "inicio": "2026-12-02T17:00:00Z",
+      "fin": "2026-12-02T19:00:00Z",
+      "carga": 2,
+      "orden_codigo": "OC-2008",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E16",
+    "escenario": "T11",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:15:00Z",
+    "checkedAt": "2026-11-30T08:15:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "INS-01",
+      "inicio": "2026-12-02T09:00:00Z",
+      "fin": "2026-12-02T11:00:00Z",
+      "carga": 2,
+      "orden_codigo": "OC-2009",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E17",
+    "escenario": "T19",
+    "eventType": "Resource.AvailabilityChecked",
+    "eventTimestamp": "2026-11-30T08:16:00Z",
+    "checkedAt": "2026-11-30T08:16:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "SOL-01",
+      "inicio": "2026-12-05T09:00:00Z",
+      "fin": "2026-12-05T11:00:00Z",
+      "carga": 2,
+      "orden_codigo": "OC-2010",
+      "ruta_codigo": "RUT-ENS"
+    }
+  },
+  {
+    "id": "E18",
+    "escenario": "T18",
+    "eventType": "Resource.WhereUsedQueried",
+    "eventTimestamp": "2026-11-30T08:17:00Z",
+    "requestedAt": "2026-11-30T08:17:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "ENS-01"
+    }
+  },
+  {
+    "id": "E19",
+    "escenario": "T16",
+    "eventType": "Resource.MaintenanceScheduled",
+    "eventTimestamp": "2026-11-30T08:18:00Z",
+    "scheduledAt": "2026-11-30T08:18:00Z",
+    "usuario": "planeador01",
+    "maintenanceFrom": "2026-12-01T06:00:00Z",
+    "maintenanceTo": "2026-12-01T18:00:00Z",
+    "payload": {
+      "codigo": "ENS-01",
+      "tipo": "correctivo"
+    }
+  },
+  {
+    "id": "E20",
+    "escenario": "T16 (estado)",
+    "eventType": "Resource.StatusChanged",
+    "eventTimestamp": "2026-11-30T08:19:00Z",
+    "statusChangedAt": "2026-11-30T08:19:00Z",
+    "usuario": "planeador01",
+    "payload": {
+      "codigo": "OP-01",
+      "estado": "mantenimiento"
+    }
+  }
+]

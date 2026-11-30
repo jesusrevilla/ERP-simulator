@@ -1,0 +1,69 @@
+name: Agente Recursos ReCap 183443
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/183443"]
+    paths:
+      - "Recursos/183443-ReCap/**"
+      - ".github/workflows/agente_recursos_183443.yml"
+  pull_request:
+    paths:
+      - "Recursos/183443-ReCap/**"
+      - ".github/workflows/agente_recursos_183443.yml"
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Recursos/183443-ReCap
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: erp
+          POSTGRES_PASSWORD: erp123
+          POSTGRES_DB: erp_db
+        ports:
+          - 5432:5432
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+      neo4j:
+        image: neo4j:5.22-community
+        env:
+          NEO4J_AUTH: neo4j/SuperPassword123
+        ports:
+          - 7687:7687
+          - 7474:7474
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Esperar a las bases de datos
+        run: |
+          for i in $(seq 1 30); do
+            if python check_conexiones.py; then exit 0; fi
+            sleep 5
+          done
+          echo "Las bases de datos no respondieron a tiempo"
+          exit 1
+
+      - name: 4.1 Pruebas unitarias
+        run: python -m pytest tests -v --ignore=tests/test_recap_integracion.py
+
+      - name: 4.2 Pruebas de integración
+        run: python -m pytest tests/test_recap_integracion.py -v
+
+      - name: Ejecución completa con los 20 eventos
+        run: python main.py eventos

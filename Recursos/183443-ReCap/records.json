@@ -1,0 +1,1277 @@
+﻿[
+  {
+    "p": {
+      "start": {
+        "identity": 0,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-01",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "Calendario"
+        ],
+        "properties": {
+          "nombre": "Matutino"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 0,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-01",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          },
+          "relationship": {
+            "identity": 0,
+            "start": 0,
+            "end": 1,
+            "type": "USA_CALENDARIO",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:0",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "Calendario"
+            ],
+            "properties": {
+              "nombre": "Matutino"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 0,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-01",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+      },
+      "end": {
+        "identity": 2,
+        "labels": [
+          "Mantenimiento"
+        ],
+        "properties": {
+          "recurso": "ENS-01",
+          "hasta": "2026-12-03T14:00:00Z",
+          "desde": "2026-12-03T10:00:00Z"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:2"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 0,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-01",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          },
+          "relationship": {
+            "identity": 1,
+            "start": 0,
+            "end": 2,
+            "type": "TIENE_MANTENIMIENTO",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:1",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:2"
+          },
+          "end": {
+            "identity": 2,
+            "labels": [
+              "Mantenimiento"
+            ],
+            "properties": {
+              "recurso": "ENS-01",
+              "hasta": "2026-12-03T14:00:00Z",
+              "desde": "2026-12-03T10:00:00Z"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:2"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 3,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-02",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 2"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "Calendario"
+        ],
+        "properties": {
+          "nombre": "Matutino"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 3,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-02",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 2"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+          },
+          "relationship": {
+            "identity": 2,
+            "start": 3,
+            "end": 1,
+            "type": "USA_CALENDARIO",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:2",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "Calendario"
+            ],
+            "properties": {
+              "nombre": "Matutino"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 4,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "mantenimiento",
+          "tipo": "maquina",
+          "codigo": "SOL-01",
+          "nombre": "Soldadora 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:4"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "Calendario"
+        ],
+        "properties": {
+          "nombre": "Matutino"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 4,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "mantenimiento",
+              "tipo": "maquina",
+              "codigo": "SOL-01",
+              "nombre": "Soldadora 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:4"
+          },
+          "relationship": {
+            "identity": 3,
+            "start": 4,
+            "end": 1,
+            "type": "USA_CALENDARIO",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:3",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:4",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "Calendario"
+            ],
+            "properties": {
+              "nombre": "Matutino"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 5,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "OP-01",
+          "tipo": "mano_obra",
+          "nombre": "Operador de ensamble"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:5"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "Calendario"
+        ],
+        "properties": {
+          "nombre": "Matutino"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 5,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "OP-01",
+              "tipo": "mano_obra",
+              "nombre": "Operador de ensamble"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:5"
+          },
+          "relationship": {
+            "identity": 4,
+            "start": 5,
+            "end": 1,
+            "type": "USA_CALENDARIO",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:4",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:5",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "Calendario"
+            ],
+            "properties": {
+              "nombre": "Matutino"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 6,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "inactivo",
+          "codigo": "PRU-01",
+          "tipo": "maquina",
+          "nombre": "Banco de pruebas"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:6"
+      },
+      "end": {
+        "identity": 1,
+        "labels": [
+          "Calendario"
+        ],
+        "properties": {
+          "nombre": "Matutino"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 6,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "inactivo",
+              "codigo": "PRU-01",
+              "tipo": "maquina",
+              "nombre": "Banco de pruebas"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:6"
+          },
+          "relationship": {
+            "identity": 5,
+            "start": 6,
+            "end": 1,
+            "type": "USA_CALENDARIO",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:5",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:6",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          },
+          "end": {
+            "identity": 1,
+            "labels": [
+              "Calendario"
+            ],
+            "properties": {
+              "nombre": "Matutino"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:1"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 8,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-ENS"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+      },
+      "end": {
+        "identity": 9,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-ENSAMBLE"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:9"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 8,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-ENS"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+          },
+          "relationship": {
+            "identity": 6,
+            "start": 8,
+            "end": 9,
+            "type": "INCLUYE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:6",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:9"
+          },
+          "end": {
+            "identity": 9,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-ENSAMBLE"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:9"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 8,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-ENS"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+      },
+      "end": {
+        "identity": 10,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-MONTAJE"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:10"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 8,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-ENS"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+          },
+          "relationship": {
+            "identity": 7,
+            "start": 8,
+            "end": 10,
+            "type": "INCLUYE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:7",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:10"
+          },
+          "end": {
+            "identity": 10,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-MONTAJE"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:10"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 9,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-ENSAMBLE"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:9"
+      },
+      "end": {
+        "identity": 0,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-01",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 9,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-ENSAMBLE"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:9"
+          },
+          "relationship": {
+            "identity": 8,
+            "start": 9,
+            "end": 0,
+            "type": "REQUIERE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:8",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:9",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          },
+          "end": {
+            "identity": 0,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-01",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 10,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-MONTAJE"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:10"
+      },
+      "end": {
+        "identity": 5,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "OP-01",
+          "tipo": "mano_obra",
+          "nombre": "Operador de ensamble"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:5"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 10,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-MONTAJE"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:10"
+          },
+          "relationship": {
+            "identity": 9,
+            "start": 10,
+            "end": 5,
+            "type": "REQUIERE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:9",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:10",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:5"
+          },
+          "end": {
+            "identity": 5,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "OP-01",
+              "tipo": "mano_obra",
+              "nombre": "Operador de ensamble"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:5"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 11,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-SOLDADURA"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+      },
+      "end": {
+        "identity": 12,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-SOLDAR"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:12"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 11,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-SOLDADURA"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+          },
+          "relationship": {
+            "identity": 10,
+            "start": 11,
+            "end": 12,
+            "type": "INCLUYE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:10",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:12"
+          },
+          "end": {
+            "identity": 12,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-SOLDAR"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:12"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 11,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-SOLDADURA"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+      },
+      "end": {
+        "identity": 13,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-INSPECCION"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:13"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 11,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-SOLDADURA"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+          },
+          "relationship": {
+            "identity": 11,
+            "start": 11,
+            "end": 13,
+            "type": "INCLUYE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:11",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:13"
+          },
+          "end": {
+            "identity": 13,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-INSPECCION"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:13"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 12,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-SOLDAR"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:12"
+      },
+      "end": {
+        "identity": 4,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "mantenimiento",
+          "tipo": "maquina",
+          "codigo": "SOL-01",
+          "nombre": "Soldadora 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:4"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 12,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-SOLDAR"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:12"
+          },
+          "relationship": {
+            "identity": 12,
+            "start": 12,
+            "end": 4,
+            "type": "REQUIERE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:12",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:12",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:4"
+          },
+          "end": {
+            "identity": 4,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "mantenimiento",
+              "tipo": "maquina",
+              "codigo": "SOL-01",
+              "nombre": "Soldadora 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:4"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 13,
+        "labels": [
+          "Operacion"
+        ],
+        "properties": {
+          "codigo": "OPE-INSPECCION"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:13"
+      },
+      "end": {
+        "identity": 7,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "INS-01",
+          "tipo": "maquina",
+          "nombre": "Estación de inspección"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:7"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 13,
+            "labels": [
+              "Operacion"
+            ],
+            "properties": {
+              "codigo": "OPE-INSPECCION"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:13"
+          },
+          "relationship": {
+            "identity": 13,
+            "start": 13,
+            "end": 7,
+            "type": "REQUIERE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:13",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:13",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:7"
+          },
+          "end": {
+            "identity": 7,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "INS-01",
+              "tipo": "maquina",
+              "nombre": "Estación de inspección"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:7"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 14,
+        "labels": [
+          "Orden"
+        ],
+        "properties": {
+          "codigo": "OC-1001"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:14"
+      },
+      "end": {
+        "identity": 8,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-ENS"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 14,
+            "labels": [
+              "Orden"
+            ],
+            "properties": {
+              "codigo": "OC-1001"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:14"
+          },
+          "relationship": {
+            "identity": 14,
+            "start": 14,
+            "end": 8,
+            "type": "SIGUE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:14",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:14",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+          },
+          "end": {
+            "identity": 8,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-ENS"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 15,
+        "labels": [
+          "Orden"
+        ],
+        "properties": {
+          "codigo": "OC-1002"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:15"
+      },
+      "end": {
+        "identity": 8,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-ENS"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 15,
+            "labels": [
+              "Orden"
+            ],
+            "properties": {
+              "codigo": "OC-1002"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:15"
+          },
+          "relationship": {
+            "identity": 15,
+            "start": 15,
+            "end": 8,
+            "type": "SIGUE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:15",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:15",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+          },
+          "end": {
+            "identity": 8,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-ENS"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:8"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 16,
+        "labels": [
+          "Orden"
+        ],
+        "properties": {
+          "codigo": "OC-1003"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:16"
+      },
+      "end": {
+        "identity": 11,
+        "labels": [
+          "Ruta"
+        ],
+        "properties": {
+          "codigo": "RUT-SOLDADURA"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 16,
+            "labels": [
+              "Orden"
+            ],
+            "properties": {
+              "codigo": "OC-1003"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:16"
+          },
+          "relationship": {
+            "identity": 16,
+            "start": 16,
+            "end": 11,
+            "type": "SIGUE",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:16",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:16",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+          },
+          "end": {
+            "identity": 11,
+            "labels": [
+              "Ruta"
+            ],
+            "properties": {
+              "codigo": "RUT-SOLDADURA"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:11"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 0,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-01",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+      },
+      "end": {
+        "identity": 3,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-02",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 2"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 0,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-01",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          },
+          "relationship": {
+            "identity": 17,
+            "start": 0,
+            "end": 3,
+            "type": "SUSTITUYE_A",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:17",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+          },
+          "end": {
+            "identity": 3,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-02",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 2"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  },
+  {
+    "p": {
+      "start": {
+        "identity": 3,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-02",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 2"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+      },
+      "end": {
+        "identity": 0,
+        "labels": [
+          "Recurso"
+        ],
+        "properties": {
+          "unidad": "horas",
+          "estado": "activo",
+          "codigo": "ENS-01",
+          "tipo": "maquina",
+          "nombre": "Ensambladora línea 1"
+        },
+        "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+      },
+      "segments": [
+        {
+          "start": {
+            "identity": 3,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-02",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 2"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3"
+          },
+          "relationship": {
+            "identity": 18,
+            "start": 3,
+            "end": 0,
+            "type": "SUSTITUYE_A",
+            "properties": {
+
+            },
+            "elementId": "5:b97db2d2-5d45-4007-80ab-5606c5926bad:18",
+            "startNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:3",
+            "endNodeElementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          },
+          "end": {
+            "identity": 0,
+            "labels": [
+              "Recurso"
+            ],
+            "properties": {
+              "unidad": "horas",
+              "estado": "activo",
+              "codigo": "ENS-01",
+              "tipo": "maquina",
+              "nombre": "Ensambladora línea 1"
+            },
+            "elementId": "4:b97db2d2-5d45-4007-80ab-5606c5926bad:0"
+          }
+        }
+      ],
+      "length": 1.0
+    }
+  }
+]

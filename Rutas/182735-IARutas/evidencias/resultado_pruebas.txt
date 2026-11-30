@@ -1,0 +1,68 @@
+# Ejecución local sin Neo4j: la prueba de integración (TestNeo4j) se omite. En GitHub Actions se ejecutan las 60.
+# Comando: python -m unittest discover -s . -p "test_*.py" -v
+
+test_parametros_coinciden_con_los_de_carga (test_agente_despacho.TestCypher.test_parametros_coinciden_con_los_de_carga) ... ok
+test_sentencias_esperadas (test_agente_despacho.TestCypher.test_sentencias_esperadas) ... ok
+test_sin_punto_y_coma_final (test_agente_despacho.TestCypher.test_sin_punto_y_coma_final) ... ok
+test_todas_las_sentencias_usan_la_etiqueta_de_aislamiento (test_agente_despacho.TestCypher.test_todas_las_sentencias_usan_la_etiqueta_de_aislamiento) ... ok
+test_cantidad_de_hechos (test_agente_despacho.TestHechos.test_cantidad_de_hechos) ... ok
+test_ids_de_lineas_unicos (test_agente_despacho.TestHechos.test_ids_de_lineas_unicos) ... ok
+test_normalizar_ignora_el_orden_de_las_filas (test_agente_despacho.TestHechos.test_normalizar_ignora_el_orden_de_las_filas) ... ok
+test_parametros_de_carga (test_agente_despacho.TestHechos.test_parametros_de_carga) ... ok
+test_precedencia_salta_el_hueco_de_secuencia (test_agente_despacho.TestHechos.test_precedencia_salta_el_hueco_de_secuencia) ... ok
+test_json_serializable (test_agente_despacho.TestInforme.test_json_serializable) ... ok
+test_markdown_tiene_las_secciones (test_agente_despacho.TestInforme.test_markdown_tiene_las_secciones) ... ok
+test_fecha_de_corte_por_argumento (test_agente_despacho.TestLineaDeComandos.test_fecha_de_corte_por_argumento) ... ok
+test_salida_en_markdown_y_json (test_agente_despacho.TestLineaDeComandos.test_salida_en_markdown_y_json) ... ok
+test_paridad_y_resultado_identico (test_agente_despacho.TestNeo4j.test_paridad_y_resultado_identico) ... skipped 'requiere el paquete neo4j y NEO4J_PASSWORD'
+test_con_hueco_de_secuencia (test_agente_despacho.TestPlaneacion.test_con_hueco_de_secuencia) ... ok
+test_orden_topologico (test_agente_despacho.TestPlaneacion.test_orden_topologico) ... ok
+test_plan_de_orden_vencida (test_agente_despacho.TestPlaneacion.test_plan_de_orden_vencida) ... ok
+test_plan_de_una_orden_sana (test_agente_despacho.TestPlaneacion.test_plan_de_una_orden_sana) ... ok
+test_solo_se_planifican_ordenes_liberadas (test_agente_despacho.TestPlaneacion.test_solo_se_planifican_ordenes_liberadas) ... ok
+test_un_ciclo_se_rechaza (test_agente_despacho.TestPlaneacion.test_un_ciclo_se_rechaza) ... ok
+test_cierre_con_auditoria_de_costos (test_agente_despacho.TestSistemaExperto.test_cierre_con_auditoria_de_costos) ... ok
+test_despacho_fuera_de_orden (test_agente_despacho.TestSistemaExperto.test_despacho_fuera_de_orden) ... ok
+test_faltante_de_stock_recomienda_transferencia (test_agente_despacho.TestSistemaExperto.test_faltante_de_stock_recomienda_transferencia) ... ok
+test_hallazgos_ordenados_por_severidad (test_agente_despacho.TestSistemaExperto.test_hallazgos_ordenados_por_severidad) ... ok
+test_horizonte_y_orden_vencida (test_agente_despacho.TestSistemaExperto.test_horizonte_y_orden_vencida) ... ok
+test_la_fecha_de_corte_cambia_los_atrasos (test_agente_despacho.TestSistemaExperto.test_la_fecha_de_corte_cambia_los_atrasos) ... ok
+test_las_cuatro_acciones_estan_presentes (test_agente_despacho.TestSistemaExperto.test_las_cuatro_acciones_estan_presentes) ... ok
+test_orden_no_liberada_no_genera_acciones_de_despacho (test_agente_despacho.TestSistemaExperto.test_orden_no_liberada_no_genera_acciones_de_despacho) ... ok
+test_orden_sana_recibe_aprobacion (test_agente_despacho.TestSistemaExperto.test_orden_sana_recibe_aprobacion) ... ok
+test_ordenes_con_hallazgos_graves_no_se_aprueban (test_agente_despacho.TestSistemaExperto.test_ordenes_con_hallazgos_graves_no_se_aprueban) ... ok
+test_secuencia_no_correlativa (test_agente_despacho.TestSistemaExperto.test_secuencia_no_correlativa) ... ok
+test_sin_almacen_alterno_se_escala_a_compras (test_agente_despacho.TestSistemaExperto.test_sin_almacen_alterno_se_escala_a_compras) ... ok
+test_sobredespacho_y_linea_huerfana (test_agente_despacho.TestSistemaExperto.test_sobredespacho_y_linea_huerfana) ... ok
+test_auditoria_de_costos_al_finalizar (test_rutas_erp.TestDespacho.test_auditoria_de_costos_al_finalizar) ... ok
+test_bloqueo_hasta_completar_el_despacho_previo (test_rutas_erp.TestDespacho.test_bloqueo_hasta_completar_el_despacho_previo) ... ok
+test_cambio_de_almacen_despues_de_la_etapa_1 (test_rutas_erp.TestDespacho.test_cambio_de_almacen_despues_de_la_etapa_1) ... ok
+test_descuento_correcto_del_inventario (test_rutas_erp.TestDespacho.test_descuento_correcto_del_inventario) ... ok
+test_existencia_insuficiente (test_rutas_erp.TestDespacho.test_existencia_insuficiente) ... ok
+test_filtro_de_la_etapa_1 (test_rutas_erp.TestDespacho.test_filtro_de_la_etapa_1) ... ok
+test_la_etapa_1_no_cambia_de_almacen (test_rutas_erp.TestDespacho.test_la_etapa_1_no_cambia_de_almacen) ... ok
+test_no_se_despacha_mas_de_lo_planificado (test_rutas_erp.TestDespacho.test_no_se_despacha_mas_de_lo_planificado) ... ok
+test_no_se_finaliza_con_despachos_pendientes (test_rutas_erp.TestDespacho.test_no_se_finaliza_con_despachos_pendientes) ... ok
+test_orden_con_tres_etapas_liberada (test_rutas_erp.TestDespacho.test_orden_con_tres_etapas_liberada) ... ok
+test_orden_no_liberada_no_despacha (test_rutas_erp.TestDespacho.test_orden_no_liberada_no_despacha) ... ok
+test_fechas_dentro_del_horizonte (test_rutas_erp.TestFechas.test_fechas_dentro_del_horizonte) ... ok
+test_fechas_fuera_del_horizonte_se_rechazan (test_rutas_erp.TestFechas.test_fechas_fuera_del_horizonte_se_rechazan) ... ok
+test_run_time_y_dias_de_espera (test_rutas_erp.TestFechas.test_run_time_y_dias_de_espera) ... ok
+test_borrar_etapa_inexistente (test_rutas_erp.TestIntegridad.test_borrar_etapa_inexistente) ... ok
+test_la_orden_conserva_su_ruta_original (test_rutas_erp.TestIntegridad.test_la_orden_conserva_su_ruta_original) ... ok
+test_lineas_huerfanas (test_rutas_erp.TestIntegridad.test_lineas_huerfanas) ... ok
+test_no_se_borra_etapa_con_movimientos_en_orden_liberada (test_rutas_erp.TestIntegridad.test_no_se_borra_etapa_con_movimientos_en_orden_liberada) ... ok
+test_se_borra_etapa_sin_movimientos (test_rutas_erp.TestIntegridad.test_se_borra_etapa_sin_movimientos) ... ok
+test_guardado_del_maestro_de_etapas (test_rutas_erp.TestMaestroRuta.test_guardado_del_maestro_de_etapas) ... ok
+test_insertar_fuera_de_rango_se_rechaza (test_rutas_erp.TestMaestroRuta.test_insertar_fuera_de_rango_se_rechaza) ... ok
+test_reenumeracion_al_insertar_una_secuencia (test_rutas_erp.TestMaestroRuta.test_reenumeracion_al_insertar_una_secuencia) ... ok
+test_total_run_time_se_actualiza (test_rutas_erp.TestMaestroRuta.test_total_run_time_se_actualiza) ... ok
+test_con_huecos_se_rechaza (test_rutas_erp.TestSecuencia.test_con_huecos_se_rechaza) ... ok
+test_correlativa_es_valida (test_rutas_erp.TestSecuencia.test_correlativa_es_valida) ... ok
+test_no_entera_se_rechaza (test_rutas_erp.TestSecuencia.test_no_entera_se_rechaza) ... ok
+test_orden_con_secuencia_invalida_no_se_crea (test_rutas_erp.TestSecuencia.test_orden_con_secuencia_invalida_no_se_crea) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.012s
+
+OK (skipped=1)

@@ -1,0 +1,348 @@
+{
+  "fecha_corte": "2026-11-11",
+  "resumen": {
+    "por_tipo": {
+      "ALERTA": 4,
+      "APROBACION": 1,
+      "ESCALAMIENTO": 3,
+      "RECOMENDACION": 1
+    },
+    "por_severidad": {
+      "CRITICA": 4,
+      "ALTA": 4,
+      "INFO": 1
+    }
+  },
+  "hallazgos": [
+    {
+      "regla": "RG-01",
+      "nodo": "C1",
+      "orden": "OP-003",
+      "severidad": "CRITICA",
+      "tipo": "ESCALAMIENTO",
+      "mensaje": "La secuencia de etapas [1, 3] no es entera y correlativa desde 1; corregir la configuración de la ruta.",
+      "responsable": "Ingeniero de procesos"
+    },
+    {
+      "regla": "RG-03",
+      "nodo": "C3",
+      "orden": "OP-004",
+      "severidad": "CRITICA",
+      "tipo": "ALERTA",
+      "mensaje": "La etapa 2 tiene despachos, pero la etapa 1 anterior no está completa; bloquear el avance.",
+      "responsable": "Jefe de producción"
+    },
+    {
+      "regla": "RG-06",
+      "nodo": "E1b",
+      "orden": "OP-005",
+      "severidad": "CRITICA",
+      "tipo": "ALERTA",
+      "mensaje": "Sobredespacho de GraphicsCard_RTX: se despacharon 3 y se planificaron 2.",
+      "responsable": "Jefe de producción"
+    },
+    {
+      "regla": "RG-07",
+      "nodo": "C2",
+      "orden": "OP-006",
+      "severidad": "CRITICA",
+      "tipo": "ESCALAMIENTO",
+      "mensaje": "La orden venció el 2026-11-10 y aún tiene despachos pendientes.",
+      "responsable": "Jefe de producción"
+    },
+    {
+      "regla": "RG-04",
+      "nodo": "E1b",
+      "orden": "OP-002",
+      "severidad": "ALTA",
+      "tipo": "RECOMENDACION",
+      "mensaje": "Faltan 1 de PowerSupply_750W en ALM-01 para la etapa 2; transferir 1 desde ALM-02.",
+      "responsable": "Almacén"
+    },
+    {
+      "regla": "RG-07",
+      "nodo": "B3",
+      "orden": "OP-004",
+      "severidad": "ALTA",
+      "tipo": "ALERTA",
+      "mensaje": "La etapa 1 lleva 1 día(s) de atraso respecto a la fecha de corte 2026-11-11.",
+      "responsable": "Planeador de producción"
+    },
+    {
+      "regla": "RG-05",
+      "nodo": "F1",
+      "orden": "OP-005",
+      "severidad": "ALTA",
+      "tipo": "ALERTA",
+      "mensaje": "La línea de Cable_SATA no pertenece a ninguna etapa de la orden; asignarla a una etapa.",
+      "responsable": "Ingeniero de procesos"
+    },
+    {
+      "regla": "RG-02",
+      "nodo": "C2",
+      "orden": "OP-006",
+      "severidad": "ALTA",
+      "tipo": "ESCALAMIENTO",
+      "mensaje": "La etapa 3 (2026-11-13 a 2026-11-14) queda fuera del horizonte de la orden (2026-11-01 a 2026-11-10).",
+      "responsable": "Planeador de producción"
+    },
+    {
+      "regla": "RG-08",
+      "nodo": "C3",
+      "orden": "OP-001",
+      "severidad": "INFO",
+      "tipo": "APROBACION",
+      "mensaje": "Aprobar el despacho de la etapa 2 desde ALM-01: 2 x PowerSupply_750W.",
+      "responsable": "Planeador de producción"
+    }
+  ],
+  "planes": [
+    {
+      "orden": "OP-001",
+      "pasos": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "PowerSupply_750W",
+              "cantidad": 2
+            }
+          ]
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "GraphicsCard_RTX",
+              "cantidad": 2
+            }
+          ]
+        }
+      ],
+      "holgura_dias": 8,
+      "viable": true
+    },
+    {
+      "orden": "OP-002",
+      "pasos": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "PowerSupply_750W",
+              "cantidad": 4
+            }
+          ]
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "GraphicsCard_RTX",
+              "cantidad": 4
+            }
+          ]
+        }
+      ],
+      "holgura_dias": 8,
+      "viable": true
+    },
+    {
+      "orden": "OP-003",
+      "pasos": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "GraphicsCard_RTX",
+              "cantidad": 1
+            }
+          ]
+        }
+      ],
+      "holgura_dias": 8,
+      "viable": false
+    },
+    {
+      "orden": "OP-004",
+      "pasos": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "Motherboard_B650",
+              "cantidad": 1
+            },
+            {
+              "material": "CPU_Ryzen7",
+              "cantidad": 1
+            },
+            {
+              "material": "RAM_16GB_DDR5",
+              "cantidad": 1
+            },
+            {
+              "material": "SSD_1TB_NVMe",
+              "cantidad": 1
+            }
+          ]
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "GraphicsCard_RTX",
+              "cantidad": 1
+            }
+          ]
+        }
+      ],
+      "holgura_dias": 8,
+      "viable": false
+    },
+    {
+      "orden": "OP-005",
+      "pasos": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "estado": "COMPLETA",
+          "pendientes": []
+        }
+      ],
+      "holgura_dias": 8,
+      "viable": false
+    },
+    {
+      "orden": "OP-006",
+      "pasos": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-01",
+          "fecha_fin": "2026-11-01",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-02",
+          "fecha_fin": "2026-11-02",
+          "estado": "COMPLETA",
+          "pendientes": []
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "almacen": "ALM-01",
+          "fecha_inicio": "2026-11-13",
+          "fecha_fin": "2026-11-14",
+          "estado": "PENDIENTE",
+          "pendientes": [
+            {
+              "material": "GraphicsCard_RTX",
+              "cantidad": 1
+            }
+          ]
+        }
+      ],
+      "holgura_dias": -4,
+      "viable": false
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "empresa": "TechAssembly S.A.",
+  "producto": "Gaming_PC",
+  "fecha_corte": "2026-11-11",
+  "ordenes": [
+    {
+      "folio": "OP-001",
+      "estatus": "LIBERADA",
+      "cantidad": 2,
+      "fecha_inicio": "2026-11-10",
+      "fecha_fin": "2026-11-20",
+      "etapas": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "run_time_min": 90,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "almacen": "ALM-01"
+        }
+      ],
+      "lineas": [
+        {
+          "secuencia": 1,
+          "material": "Motherboard_B650",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 180
+        },
+        {
+          "secuencia": 1,
+          "material": "CPU_Ryzen7",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 320
+        },
+        {
+          "secuencia": 1,
+          "material": "RAM_16GB_DDR5",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 45
+        },
+        {
+          "secuencia": 1,
+          "material": "SSD_1TB_NVMe",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 80
+        },
+        {
+          "secuencia": 2,
+          "material": "PowerSupply_750W",
+          "planificada": 2,
+          "despachada": 0,
+          "costo": 90
+        },
+        {
+          "secuencia": 3,
+          "material": "GraphicsCard_RTX",
+          "planificada": 2,
+          "despachada": 0,
+          "costo": 450
+        }
+      ]
+    },
+    {
+      "folio": "OP-002",
+      "estatus": "LIBERADA",
+      "cantidad": 4,
+      "fecha_inicio": "2026-11-10",
+      "fecha_fin": "2026-11-20",
+      "etapas": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "run_time_min": 90,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "almacen": "ALM-01"
+        }
+      ],
+      "lineas": [
+        {
+          "secuencia": 1,
+          "material": "Motherboard_B650",
+          "planificada": 4,
+          "despachada": 4,
+          "costo": 180
+        },
+        {
+          "secuencia": 1,
+          "material": "CPU_Ryzen7",
+          "planificada": 4,
+          "despachada": 4,
+          "costo": 320
+        },
+        {
+          "secuencia": 1,
+          "material": "RAM_16GB_DDR5",
+          "planificada": 4,
+          "despachada": 4,
+          "costo": 45
+        },
+        {
+          "secuencia": 1,
+          "material": "SSD_1TB_NVMe",
+          "planificada": 4,
+          "despachada": 4,
+          "costo": 80
+        },
+        {
+          "secuencia": 2,
+          "material": "PowerSupply_750W",
+          "planificada": 4,
+          "despachada": 0,
+          "costo": 90
+        },
+        {
+          "secuencia": 3,
+          "material": "GraphicsCard_RTX",
+          "planificada": 4,
+          "despachada": 0,
+          "costo": 450
+        }
+      ]
+    },
+    {
+      "folio": "OP-003",
+      "estatus": "LIBERADA",
+      "cantidad": 1,
+      "fecha_inicio": "2026-11-10",
+      "fecha_fin": "2026-11-20",
+      "etapas": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "run_time_min": 90,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "almacen": "ALM-01"
+        }
+      ],
+      "lineas": [
+        {
+          "secuencia": 1,
+          "material": "Motherboard_B650",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 180
+        },
+        {
+          "secuencia": 1,
+          "material": "CPU_Ryzen7",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 320
+        },
+        {
+          "secuencia": 1,
+          "material": "RAM_16GB_DDR5",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 45
+        },
+        {
+          "secuencia": 1,
+          "material": "SSD_1TB_NVMe",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 80
+        },
+        {
+          "secuencia": 3,
+          "material": "GraphicsCard_RTX",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 450
+        }
+      ]
+    },
+    {
+      "folio": "OP-004",
+      "estatus": "LIBERADA",
+      "cantidad": 1,
+      "fecha_inicio": "2026-11-10",
+      "fecha_fin": "2026-11-20",
+      "etapas": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "run_time_min": 90,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "almacen": "ALM-01"
+        }
+      ],
+      "lineas": [
+        {
+          "secuencia": 1,
+          "material": "Motherboard_B650",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 180
+        },
+        {
+          "secuencia": 1,
+          "material": "CPU_Ryzen7",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 320
+        },
+        {
+          "secuencia": 1,
+          "material": "RAM_16GB_DDR5",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 45
+        },
+        {
+          "secuencia": 1,
+          "material": "SSD_1TB_NVMe",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 80
+        },
+        {
+          "secuencia": 2,
+          "material": "PowerSupply_750W",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 90
+        },
+        {
+          "secuencia": 3,
+          "material": "GraphicsCard_RTX",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 450
+        }
+      ]
+    },
+    {
+      "folio": "OP-005",
+      "estatus": "LIBERADA",
+      "cantidad": 2,
+      "fecha_inicio": "2026-11-10",
+      "fecha_fin": "2026-11-20",
+      "etapas": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "run_time_min": 90,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-10",
+          "fecha_fin": "2026-11-10",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-11",
+          "fecha_fin": "2026-11-11",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-12",
+          "fecha_fin": "2026-11-12",
+          "almacen": "ALM-01"
+        }
+      ],
+      "lineas": [
+        {
+          "secuencia": 1,
+          "material": "Motherboard_B650",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 180
+        },
+        {
+          "secuencia": 1,
+          "material": "CPU_Ryzen7",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 320
+        },
+        {
+          "secuencia": 1,
+          "material": "RAM_16GB_DDR5",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 45
+        },
+        {
+          "secuencia": 1,
+          "material": "SSD_1TB_NVMe",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 80
+        },
+        {
+          "secuencia": 2,
+          "material": "PowerSupply_750W",
+          "planificada": 2,
+          "despachada": 2,
+          "costo": 90
+        },
+        {
+          "secuencia": 3,
+          "material": "GraphicsCard_RTX",
+          "planificada": 2,
+          "despachada": 3,
+          "costo": 450
+        },
+        {
+          "secuencia": null,
+          "material": "Cable_SATA",
+          "planificada": 2,
+          "despachada": 0,
+          "costo": 5
+        }
+      ]
+    },
+    {
+      "folio": "OP-006",
+      "estatus": "LIBERADA",
+      "cantidad": 1,
+      "fecha_inicio": "2026-11-01",
+      "fecha_fin": "2026-11-10",
+      "etapas": [
+        {
+          "secuencia": 1,
+          "codigo": "Etapa_1_Base",
+          "run_time_min": 90,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-01",
+          "fecha_fin": "2026-11-01",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 2,
+          "codigo": "Etapa_2_Energia",
+          "run_time_min": 60,
+          "dias_espera": 0,
+          "fecha_inicio": "2026-11-02",
+          "fecha_fin": "2026-11-02",
+          "almacen": "ALM-01"
+        },
+        {
+          "secuencia": 3,
+          "codigo": "Etapa_3_Graficos",
+          "run_time_min": 60,
+          "dias_espera": 10,
+          "fecha_inicio": "2026-11-13",
+          "fecha_fin": "2026-11-14",
+          "almacen": "ALM-01"
+        }
+      ],
+      "lineas": [
+        {
+          "secuencia": 1,
+          "material": "Motherboard_B650",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 180
+        },
+        {
+          "secuencia": 1,
+          "material": "CPU_Ryzen7",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 320
+        },
+        {
+          "secuencia": 1,
+          "material": "RAM_16GB_DDR5",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 45
+        },
+        {
+          "secuencia": 1,
+          "material": "SSD_1TB_NVMe",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 80
+        },
+        {
+          "secuencia": 2,
+          "material": "PowerSupply_750W",
+          "planificada": 1,
+          "despachada": 1,
+          "costo": 90
+        },
+        {
+          "secuencia": 3,
+          "material": "GraphicsCard_RTX",
+          "planificada": 1,
+          "despachada": 0,
+          "costo": 450
+        }
+      ]
+    }
+  ],
+  "existencias": [
+    {
+      "almacen": "ALM-01",
+      "material": "Motherboard_B650",
+      "cantidad": 10
+    },
+    {
+      "almacen": "ALM-01",
+      "material": "CPU_Ryzen7",
+      "cantidad": 10
+    },
+    {
+      "almacen": "ALM-01",
+      "material": "RAM_16GB_DDR5",
+      "cantidad": 10
+    },
+    {
+      "almacen": "ALM-01",
+      "material": "SSD_1TB_NVMe",
+      "cantidad": 10
+    },
+    {
+      "almacen": "ALM-01",
+      "material": "PowerSupply_750W",
+      "cantidad": 5
+    },
+    {
+      "almacen": "ALM-01",
+      "material": "GraphicsCard_RTX",
+      "cantidad": 10
+    },
+    {
+      "almacen": "ALM-01",
+      "material": "Cable_SATA",
+      "cantidad": 10
+    },
+    {
+      "almacen": "ALM-02",
+      "material": "PowerSupply_750W",
+      "cantidad": 5
+    },
+    {
+      "almacen": "ALM-02",
+      "material": "GraphicsCard_RTX",
+      "cantidad": 2
+    }
+  ]
+}

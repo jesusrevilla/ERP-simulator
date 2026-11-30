@@ -1,0 +1,36 @@
+flowchart LR
+    Ing(["Ingeniería de Producto"])
+    QA(["Control de Calidad (QA)"])
+    Fin(["Finanzas / Costos"])
+    Ops(["Almacén / Compras / MRP"])
+    Ag1(["Agente: SKU Sentinel"])
+    Ag2(["Agente: ItemMaster Guardian"])
+
+    subgraph SistemaERP ["Sistema ERP - Módulo Item Master Data (Gobernanza y PLM)"]
+        UC1(["CU-01: Solicitar Alta de SKU<br>(EVT-401-CREATE)"])
+        UC2(["CU-02: Validar Calidad y Detectar Duplicados<br>(ItemDataQualityCheckEvent)"])
+        UC3(["CU-03: Validar Coherencia Financiera<br>(ListPrice >= StandardCost)"])
+        UC4(["CU-04: Aprobar y Activar Artículo<br>(ItemCreatedEvent)"])
+        UC5(["CU-05: Gestionar Cambio de Estado PLM<br>(EVT-402-PLM)"])
+        UC6(["CU-06: Verificar Dependencias BOM<br>(DFS / Model Checking)"])
+        UC7(["CU-07: Bloquear Transacciones por Obsolescencia<br>(ItemObsoletedEvent)"])
+        UC8(["CU-08: Consultar Bitácora de Auditoría<br>(Item_Master_Audit_Log)"])
+    end
+
+    Ing --> UC1
+    Ing --> UC8
+    Fin --> UC3
+    QA --> UC4
+    QA --> UC5
+    QA --> UC8
+    Ops --> UC7
+
+    Ag1 --> UC2
+    Ag1 --> UC3
+    Ag2 --> UC6
+    Ag2 --> UC7
+
+    UC1 -. "<<include>>" .-> UC2
+    UC2 -. "<<include>>" .-> UC3
+    UC5 -. "<<include>>" .-> UC6
+    UC5 -. "<<extend>>" .-> UC7

@@ -1,0 +1,57 @@
+flowchart TD
+    classDef startEvent fill:#d5e8d4,stroke:#82b366,stroke-width:2px;
+    classDef endEvent fill:#f8cecc,stroke:#b85450,stroke-width:3px;
+    classDef task fill:#dae8fc,stroke:#6c8ebf,stroke-width:1px;
+    classDef agentTask fill:#e1d5e7,stroke:#9673a6,stroke-width:2px;
+    classDef gateway fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
+
+    subgraph Ingenieria ["Ingeniería de Producto / Oficina Central de Datos"]
+        Start1(((Inicio Alta SKU))) --> CapDatos["Capturar SKU, Descripción, BaseUoM, Costo, Precio y Atributos Técnicos"]
+        CapDatos --> CorrDatos["Corregir / Enriquecer Datos o Reutilizar SKU Existente"]
+    end
+
+    subgraph AgentesIA ["Agentes Inteligentes (SKU Sentinel & ItemMaster Guardian)"]
+        ValCalidad["Ejecutar ItemDataQualityCheckEvent<br>(CSP / AC-3 + Naive Bayes / k-NN)"]
+        GwDup{"¿Duplicado o Regla<br>Financiera Inválida?"}
+        ValDeps["Ejecutar Análisis de Dependencias BOM<br>(DFS + Model Checking)"]
+        GwDeps{"¿Tiene Dependencias<br>Activas en BOM?"}
+    end
+
+    subgraph Calidad ["Control de Calidad y Procesos (QA)"]
+        RevQA["Revisar y Aprobar Liberación de Artículo"]
+        SolCambio["Solicitar Cambio de Estado PLM<br>(Activo / Suspendido / Obsoleto)"]
+        RevImpacto["Evaluar Reemplazo de Componente en BOM"]
+    end
+
+    subgraph ERP ["Sistema ERP (PostgreSQL + Auditoría MongoDB)"]
+        GuardarSKU["Persistir en Item_Master (RowVersion = 1)<br>Emitir ItemCreatedEvent"]
+        ActEstado["Actualizar LifecycleStatus y RowVersion<br>Registrar en Item_Master_Audit_Log"]
+        BloqueoObs["Emitir ItemObsoletedEvent<br>Bloquear Compras, Producción y Almacén"]
+        FinAlta(((Fin: SKU Activo)))
+        FinRechazo(((Fin: Alta Retenida)))
+        FinPLM(((Fin: Estado Actualizado)))
+    end
+
+    CapDatos --> ValCalidad
+    ValCalidad --> GwDup
+    GwDup -->|Sí| CorrDatos
+    CorrDatos --> FinRechazo
+    GwDup -->|No| RevQA
+    RevQA --> GuardarSKU
+    GuardarSKU --> FinAlta
+
+    SolCambio --> ValDeps
+    ValDeps --> GwDeps
+    GwDeps -->|Sí| RevImpacto
+    RevImpacto --> SolCambio
+    GwDeps -->|No| ActEstado
+    ActEstado --> GwObs{"¿Nuevo Estado =<br>OBSOLETE / SUSPENDED?"}
+    GwObs -->|Sí| BloqueoObs
+    BloqueoObs --> FinPLM
+    GwObs -->|No| FinPLM
+
+    class Start1 startEvent;
+    class FinAlta,FinRechazo,FinPLM endEvent;
+    class CapDatos,CorrDatos,RevQA,SolCambio,RevImpacto,GuardarSKU,ActEstado,BloqueoObs task;
+    class ValCalidad,ValDeps agentTask;
+    class GwDup,GwDeps,GwObs gateway;

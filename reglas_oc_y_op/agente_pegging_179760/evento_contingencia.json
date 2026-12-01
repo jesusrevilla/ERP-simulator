@@ -1,0 +1,11 @@
+{
+  "eventoId": "EVT-CONT-2026-001",
+  "tipoEvento": "URGENT_WO_AND_PO_DELAY",
+  "idOPCritica": "OP-URG-01",
+  "idMaterial": "MP-50",
+  "consumoPorUnidad": 4.0,
+  "cantidadAFabricar": 30.0,
+  "prioridad": 1,
+  "fechaCompromiso": "2026-12-05",
+  "motivo": "Ingreso de pedido crítico que supera el stock libre de MP-50 antes de la llegada de OC-001"
+}

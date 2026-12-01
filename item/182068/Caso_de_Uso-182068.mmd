@@ -1,0 +1,39 @@
+flowchart LR
+    %% Actores
+    Steward(["👤 Ingeniero de Datos Maestros"])
+    Prod(["👤 Ingeniero de Manufactura"])
+    MRP(["👤 Planificador MRP"])
+    Compras(["👤 Comprador / Sourcing"])
+    Almacen(["👤 Almacén"])
+    Agente(["ItemMaster Guardian (IA)"])
+
+    %% Límites del Sistema
+    subgraph Sistema_ERP [Módulo Item Master Data & ERP Inteligente]
+        UC1(UC-01: Gestionar atributos maestros<br/>y grupos de sustitución)
+        UC2(UC-02: Validar integridad y bloquear<br/>baja de SKUs con BOM activo)
+        UC3(UC-03: Vincular componentes en<br/>BOM multinivel)
+        UC4(UC-04: Detectar ciclos circulares<br/>mediante recorrido DFS)
+        UC5(UC-05: Configurar LeadTime y<br/>EarlyWarningThreshold)
+        UC6(UC-06: Disparar alertas preventivas<br/>de reabastecimiento)
+        UC7(UC-07: Ejecutar explosión MRP y<br/>consultar existencias)
+        UC8(UC-08: Recomendar sustitutos<br/>compatibles vía BFS en Neo4j)
+    end
+
+    %% Relaciones
+    Steward --> UC1
+    Steward --> UC2
+    Agente -.->|Supervisa| UC2
+
+    Prod --> UC3
+    UC3 -.->|include| UC4
+    Agente -->|Ejecuta DFS| UC4
+
+    Compras --> UC5
+    Almacen --> UC7
+    MRP --> UC7
+    UC7 -.->|extend: si hay deficit| UC8
+    Agente -->|Ejecuta BFS| UC8
+
+    UC5 -.->|alimenta| UC6
+    Almacen -.->|actualiza stock| UC6
+    UC6 --> Compras

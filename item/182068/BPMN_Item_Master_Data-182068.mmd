@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Steward [Ingeniero de Datos Maestros]
+        Start((Inicio)) --> A[Registrar / Modificar SKU<br/>Category, SubstituteGroup, LifecycleStatus]
+        A --> B[Definir SafetyStock y<br/>EarlyWarningThreshold]
+    end
+
+    subgraph Guardian [Agente IA: ItemMaster Guardian]
+        B --> C{¿Cambio de estado a<br/>Obsoleto / Baja?}
+        C -- Sí --> D[Consultar dependencias activas<br/>en bill_of_materials]
+        D --> E{¿Tiene BOM<br/>vigente?}
+        E -- Sí --> F[Bloquear modificación y<br/>notificar rechazo]
+        C -- No --> G[Validar integridad de atributos]
+        E -- No --> G
+        G --> H[Sincronizar nodo Item y<br/>relaciones en Neo4j]
+    end
+
+    subgraph ERP_DB [Motor ERP / PostgreSQL]
+        H --> I[(Actualizar Item_Master)]
+        I --> J[Monitoreo continuo de<br/>Inventory_Stock vs LeadTime]
+        J --> K{¿Stock <=<br/>EarlyWarningThreshold?}
+    end
+
+    subgraph Sourcing [Comprador / Sourcing]
+        K -- No --> L((Fin))
+        K -- Sí --> M[Generar Alerta Temprana<br/>de Reabastecimiento]
+        M --> N[Evaluar LeadTime en item_suppliers<br/>y emitir Orden de Compra]
+        N --> L
+    end
+
+    F --> L

@@ -1,0 +1,29 @@
+name: LiquiGuard AI Agent CI (184838)
+
+on:
+  push:
+    branches: [ "feature/184838" ]
+  workflow_dispatch:
+
+jobs:
+  test-liquiguard-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pytest
+        run: pip install pytest
+
+      - name: Ejecutar Demo de LiquiGuard AI
+        run: python "AR&AP/liquiguard_agent.py"
+
+      - name: Ejecutar Pruebas Unitarias (Pytest)
+        env:
+          PYTHONPATH: "AR&AP"
+        run: pytest -vv "AR&AP/test_liquiguard_184838.py"

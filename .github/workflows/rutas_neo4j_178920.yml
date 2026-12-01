@@ -19,12 +19,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/password
+        ports:
+          - 7474:7474
+          - 7687:7687
+        options: >-
+          --health-cmd="cypher-shell -u neo4j -p password 'RETURN 1'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
     env:
       ORDER_QUANTITY: ${{ github.event.inputs.order_quantity || '30' }}
-      NEO4J_URI: ${{ secrets.NEO4J_URI }}
-      NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
-      NEO4J_USER: ${{ secrets.NEO4J_USERNAME }}
-      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USERNAME: neo4j
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
 
     steps:
       - name: Checkout Repository
@@ -42,4 +56,4 @@ jobs:
 
       - name: Run Rutas Graph Script
         run: |
-          python Rutas/neo4j_rutas.py
+          python Rutas/neo4j_rutas_178920.py

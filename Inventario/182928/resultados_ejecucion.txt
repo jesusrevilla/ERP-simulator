@@ -1,0 +1,77 @@
+=== EJECUCION DEL AGENTE (python agente_dropship.py) ===
+========================================================================
+AGENTE DE ENRUTAMIENTO DE ALMACENES, BIN LOCATIONS Y DROP SHIP (182928)
+Modo de ejecución: Knowledge Graph local (compatible con grafo_almacenes.cypher)
+========================================================================
+
+>>> 1. Entrada normal a Bin Location física (ART-100, 10 u.)
+    accion: UBICADO_EN_BIN
+    item_code: ART-100
+    cantidad: 10
+    almacen: ALM-01
+    tipo_almacen: FISICO
+    bin_code: BIN-A1
+    capacidad_restante: 40
+    mensaje: Entrada aprobada: 10 u. de Monitor 24 pulgadas asignadas a ALM-01 (BIN-A1).
+
+>>> 2. Entrada grande que supera Bin física -> desvío a Recepción Temporal (ART-100, 60 u.)
+    accion: ALERTA_CAPACIDAD_DESVIO_RECEPCION
+    item_code: ART-100
+    cantidad: 60
+    almacen: ALM-REC
+    bin_code: BIN-REC-01
+    alerta: Sin capacidad suficiente en Bin Locations físicas. Mercancía desviada temporalmente a BIN-REC-01.
+
+>>> 3. Surtido de pedido desde almacén físico (ART-100, 5 u.)
+    accion: APROBADO_SURTIDO_FISICO
+    item_code: ART-100
+    cantidad: 5
+    almacen: ALM-01
+    bin_code: BIN-A2
+    stock_restante: 15
+    mensaje: Pedido aprobado desde almacén físico ALM-01 (BIN-A2).
+
+>>> 4. Pedido sin stock físico con soporte Drop Ship (ART-200, 3 u.)
+    accion: ENRUTADO_DROPSHIP
+    item_code: ART-200
+    cantidad: 3
+    almacen: ALM-DS
+    bin_code: BIN-DS-01
+    proveedor_id: PROV-01
+    proveedor_nombre: TechGlobal S.A.
+    recomendacion: Sin stock físico para Laptop Pro 15 pulgadas. Enrutar por almacén virtual ALM-DS (BIN-DS-01) para envío directo con TechGlobal S.A.
+
+>>> 5. Pedido sin stock físico con mercancía en Tránsito (ART-300, 4 u.)
+    accion: ALERTA_EN_TRANSITO
+    item_code: ART-300
+    cantidad_solicitada: 4
+    cantidad_en_transito: 15
+    almacen: ALM-TRN
+    bin_code: BIN-TRN-01
+    alerta: Sin stock físico ni Drop Ship para Teclado Mecánico, pero hay 15 u. en zona de tránsito (BIN-TRN-01). Esperar recepción.
+
+>>> 6. Pedido sin stock ni Drop Ship -> Escalamiento (ART-400, 20 u.)
+    accion: ESCALAMIENTO_DESABASTO
+    item_code: ART-400
+    cantidad: 20
+    alerta: Desabasto crítico para Tornillo Industrial M8: sin stock físico, sin stock en tránsito y sin proveedor Drop Ship disponible. Escalar a Compras.
+
+>>> 7. Integridad referencial (ID01) con artículo inexistente (ART-999, 1 u.)
+    accion: RECHAZADO_ITEM_INEXISTENTE
+    alerta: Integridad referencial (ID01): el artículo 'ART-999' no existe.
+
+========================================================================
+
+=== EJECUCION DE PRUEBAS UNITARIAS (python -m unittest test_agente.py -v) ===
+test_01_entrada_en_bin_fisica_con_capacidad (test_agente.TestAgenteAlmacenesDropShip.test_01_entrada_en_bin_fisica_con_capacidad) ... ok
+test_02_alerta_capacidad_superada_desvia_a_recepcion_temporal (test_agente.TestAgenteAlmacenesDropShip.test_02_alerta_capacidad_superada_desvia_a_recepcion_temporal) ... ok
+test_03_surtido_desde_almacen_fisico (test_agente.TestAgenteAlmacenesDropShip.test_03_surtido_desde_almacen_fisico) ... ok
+test_04_enrutamiento_automatico_a_dropship (test_agente.TestAgenteAlmacenesDropShip.test_04_enrutamiento_automatico_a_dropship) ... ok
+test_05_alerta_stock_en_zona_de_transito (test_agente.TestAgenteAlmacenesDropShip.test_05_alerta_stock_en_zona_de_transito) ... ok
+test_06_escalamiento_desabasto_sin_dropship (test_agente.TestAgenteAlmacenesDropShip.test_06_escalamiento_desabasto_sin_dropship) ... ok
+test_07_integridad_referencial_item_inexistente (test_agente.TestAgenteAlmacenesDropShip.test_07_integridad_referencial_item_inexistente) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

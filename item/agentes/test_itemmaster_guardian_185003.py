@@ -56,3 +56,13 @@ def test_hill_climbing_calibra_umbral_con_lead_time():
     assert inicial == 15
     assert optimizado == 25  # Safety(10) + Consumo(3) * LeadTime(5)
     assert "[OPTIMIZADO]" in msg
+
+
+def test_bloqueo_cantidad_cero_o_negativa():
+    agente = ItemMasterGuardian()
+    for qty in (0, -5):
+        valido, msg = agente.validar_transaccion_model_checking("MB-B650", qty)
+        assert valido is False
+        assert "Cantidad inválida" in msg
+    # El stock no debe haberse modificado
+    assert agente.catalogo["MB-B650"].stock_actual == 18

@@ -64,7 +64,11 @@ class ItemMasterGuardian:
         existe = sku in self.catalogo
         if not existe:
             return False, f"[BLOQUEO LÓGICO] SKU '{sku}' no existe en el catálogo maestro."
-
+        if cantidad_salida <= 0:
+            return False, (
+                f"[BLOQUEO LÓGICO] Cantidad inválida para {sku}: "
+                f"la salida debe ser > 0 (recibido: {cantidad_salida})."
+            )
         item = self.catalogo[sku]
         es_activo = item.estado == "Activo"
         sin_inventario_negativo = (item.stock_actual - cantidad_salida) >= 0

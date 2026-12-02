@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="LeadTime173030" targetNamespace="urn:erp:leadtime:173030">
+  <bpmn:process id="Seguimiento" name="Seguimiento de órdenes de producción" isExecutable="false">
+    <bpmn:laneSet id="Carriles">
+      <bpmn:lane id="produccion" name="Producción"><bpmn:flowNodeRef>inicio</bpmn:flowNodeRef><bpmn:flowNodeRef>registrar</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="erp" name="ERP"><bpmn:flowNodeRef>validar</bpmn:flowNodeRef><bpmn:flowNodeRef>evaluar</bpmn:flowNodeRef><bpmn:flowNodeRef>cerrada</bpmn:flowNodeRef><bpmn:flowNodeRef>cerrar</bpmn:flowNodeRef><bpmn:flowNodeRef>fin</bpmn:flowNodeRef><bpmn:flowNodeRef>riesgo</bpmn:flowNodeRef><bpmn:flowNodeRef>alertar</bpmn:flowNodeRef><bpmn:flowNodeRef>espera</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="plan" name="Planificación"><bpmn:flowNodeRef>decidir</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="inicio" name="Evento operativo">
+      <bpmn:outgoing>f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="registrar" name="Registrar evento">
+      <bpmn:incoming>f0</bpmn:incoming>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="validar" name="Validar y guardar">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="evaluar" name="Recalcular avance y riesgo">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="cerrada" name="¿Finalizada?">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="cerrar" name="Registrar cierre y métricas">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="fin" name="Orden cerrada">
+      <bpmn:incoming>f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="riesgo" name="¿Requiere atención?">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="alertar" name="Emitir o actualizar alerta">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="decidir" name="Revisar alerta y registrar decisión">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:receiveTask id="espera" name="Siguiente evento o revisión">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sequenceFlow id="f0" sourceRef="inicio" targetRef="registrar"/>
+    <bpmn:sequenceFlow id="f1" sourceRef="registrar" targetRef="validar"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="validar" targetRef="evaluar"/>
+    <bpmn:sequenceFlow id="f3" sourceRef="evaluar" targetRef="cerrada"/>
+    <bpmn:sequenceFlow id="f4" sourceRef="cerrada" targetRef="cerrar" name="Sí"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="cerrar" targetRef="fin"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="cerrada" targetRef="riesgo" name="No"/>
+    <bpmn:sequenceFlow id="f7" sourceRef="riesgo" targetRef="alertar" name="Sí"/>
+    <bpmn:sequenceFlow id="f8" sourceRef="alertar" targetRef="decidir"/>
+    <bpmn:sequenceFlow id="f9" sourceRef="decidir" targetRef="espera"/>
+    <bpmn:sequenceFlow id="f10" sourceRef="riesgo" targetRef="espera" name="No"/>
+    <bpmn:sequenceFlow id="f11" sourceRef="espera" targetRef="evaluar"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagrama">
+    <bpmndi:BPMNPlane id="Plano" bpmnElement="Seguimiento">
+      <bpmndi:BPMNShape id="produccion_di" bpmnElement="produccion"><dc:Bounds x="75" y="48" width="1040" height="125"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="erp_di" bpmnElement="erp"><dc:Bounds x="75" y="173" width="1040" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="plan_di" bpmnElement="plan"><dc:Bounds x="75" y="393" width="1040" height="130"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio"><dc:Bounds x="130" y="91" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="registrar_di" bpmnElement="registrar"><dc:Bounds x="200" y="74" width="128" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="validar_di" bpmnElement="validar"><dc:Bounds x="370" y="204" width="135" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="evaluar_di" bpmnElement="evaluar"><dc:Bounds x="545" y="204" width="155" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="cerrada_di" bpmnElement="cerrada"><dc:Bounds x="735" y="214" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="cerrar_di" bpmnElement="cerrar"><dc:Bounds x="835" y="204" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fin_di" bpmnElement="fin"><dc:Bounds x="1025" y="221" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="riesgo_di" bpmnElement="riesgo"><dc:Bounds x="735" y="300" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="alertar_di" bpmnElement="alertar"><dc:Bounds x="835" y="288" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="decidir_di" bpmnElement="decidir"><dc:Bounds x="835" y="420" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="espera_di" bpmnElement="espera"><dc:Bounds x="545" y="311" width="87" height="52"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f0_di" bpmnElement="f0"><di:waypoint x="166" y="109"/><di:waypoint x="200" y="109"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1"><di:waypoint x="328" y="109"/><di:waypoint x="353" y="109"/><di:waypoint x="353" y="239"/><di:waypoint x="370" y="239"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2"><di:waypoint x="505" y="239"/><di:waypoint x="545" y="239"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3"><di:waypoint x="700" y="239"/><di:waypoint x="735" y="239"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4"><di:waypoint x="785" y="239"/><di:waypoint x="835" y="239"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5"><di:waypoint x="985" y="239"/><di:waypoint x="1025" y="239"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6"><di:waypoint x="760" y="264"/><di:waypoint x="760" y="300"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7"><di:waypoint x="785" y="325"/><di:waypoint x="835" y="325"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8"><di:waypoint x="910" y="358"/><di:waypoint x="910" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9"><di:waypoint x="835" y="455"/><di:waypoint x="588" y="455"/><di:waypoint x="588" y="363"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="735" y="325"/><di:waypoint x="665" y="325"/><di:waypoint x="665" y="337"/><di:waypoint x="632" y="337"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="588" y="311"/><di:waypoint x="588" y="274"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

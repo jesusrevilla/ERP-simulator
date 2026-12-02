@@ -1,0 +1,49 @@
+
+name: PRICECASCADE 178508 - Price & Valuation Optimizer
+
+on:
+  push:
+    branches:
+      - feature/178508
+    paths:
+      - "PRICECASCADE_178508/**"
+      - ".github/workflows/pricecascade_178508.yml"
+
+  pull_request:
+    branches:
+      - development
+    paths:
+      - "PRICECASCADE_178508/**"
+      - ".github/workflows/pricecascade_178508.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-pricecascade:
+    name: Unit Tests and Agent Execution
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r PRICECASCADE_178508/requirements.txt
+
+      - name: Run unit tests
+        run: |
+          python -m pytest PRICECASCADE_178508/tests -v
+
+      - name: Execute PRICECASCADE Agent
+        run: |
+          python -m PRICECASCADE_178508.agent

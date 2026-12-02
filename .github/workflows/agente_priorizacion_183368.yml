@@ -1,0 +1,31 @@
+name: Agente Priorizacion AR/AP (183368)
+
+on:
+  push:
+    branches:
+      - "feature/183368"
+  pull_request:
+    branches:
+      - main
+      - master
+      - develop
+
+jobs:
+  test-agente-183368:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Ejecutar pruebas unitarias del agente 183368
+        run: pytest tests/test_agente_priorizacion_183368.py -v

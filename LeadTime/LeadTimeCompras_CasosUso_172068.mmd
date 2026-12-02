@@ -1,0 +1,45 @@
+%%{init: {'theme': 'dark', 'themeVariables': { 'darkMode': true, 'background': '#0d1117', 'primaryColor': '#1f2937', 'primaryTextColor': '#f3f4f6', 'primaryBorderColor': '#4b5563', 'lineColor': '#9ca3af', 'secondaryColor': '#111827', 'tertiaryColor': '#161b22'}}}%%
+
+flowchart LR
+    %% Definición de estilos oscuros
+    classDef actor fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+    classDef actorIA fill:#4c1d95,stroke:#a78bfa,stroke-width:2px,color:#f5f3ff
+    classDef casoUso fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc
+    classDef casoIA fill:#312e81,stroke:#818cf8,stroke-width:1.5px,color:#eef2ff
+    classDef casoCritico fill:#7f1d1d,stroke:#ef4444,stroke-width:1.5px,color:#fef2f2
+
+    %% Actores
+    Comprador((Comprador)):::actor
+    Almacen((Almacén y Calidad)):::actor
+    AgenteIA((Agente Inteligente IA)):::actorIA
+    Gerente((Gerente de Operaciones)):::actor
+
+    %% Contenedor del Sistema
+    subgraph ERP ["Módulo ERP: Lead Time de Materiales Comprados"]
+        UC1([UC-01: Configurar tiempos de compra<br/>transit, receiving, inspection, storage]):::casoUso
+        UC2([UC-02: Asignar Safety Lead Time<br/>a artículos de alta variabilidad]):::casoUso
+        UC3([UC-03: Validar integridad de datos<br/>CHECK >= 0 y SKU activo]):::casoUso
+        UC4([UC-04: Calcular Lead Time Total en MRP]):::casoUso
+        UC5([UC-05: Registrar entrada de mercancía<br/>y calcular Lead Time Real]):::casoUso
+        UC6([UC-06: Detectar desviaciones<br/>Teórico vs. Real]):::casoIA
+        UC7([UC-07: Sugerir ajuste de Safety Lead Time]):::casoIA
+        UC8([UC-08: Aprobar incremento > 15%<br/>y registrar en Bitácora de Auditoría]):::casoCritico
+    end
+
+    %% Relaciones
+    Comprador --> UC1
+    Comprador --> UC2
+    UC1 -.->|include| UC3
+    UC2 -.->|include| UC3
+    UC1 -.->|include| UC4
+
+    Almacen --> UC5
+    UC5 -.->|include| UC6
+
+    AgenteIA --> UC6
+    AgenteIA --> UC7
+    UC7 -.->|extend| UC8
+    Gerente --> UC8
+
+    %% Estilo oscuro del contenedor ERP
+    style ERP fill:#111827,stroke:#374151,stroke-width:2px,color:#e5e7eb

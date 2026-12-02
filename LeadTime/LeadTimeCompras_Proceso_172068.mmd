@@ -1,0 +1,45 @@
+%%{init: {'theme': 'dark', 'themeVariables': { 'darkMode': true, 'background': '#0d1117', 'primaryColor': '#1f2937', 'primaryTextColor': '#f3f4f6', 'primaryBorderColor': '#4b5563', 'lineColor': '#9ca3af', 'secondaryColor': '#111827', 'tertiaryColor': '#161b22'}}}%%
+
+flowchart TD
+    %% Definición de clases de estilo oscuro
+    classDef inicioFin fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+    classDef proceso fill:#1e293b,stroke:#3b82f6,stroke-width:1.5px,color:#f8fafc
+    classDef decision fill:#312e81,stroke:#818cf8,stroke-width:1.5px,color:#eef2ff
+    classDef alerta fill:#7f1d1d,stroke:#ef4444,stroke-width:1.5px,color:#fef2f2
+    classDef ia fill:#4c1d95,stroke:#a78bfa,stroke-width:2px,color:#f5f3ff
+
+    subgraph MRP ["Subproceso 1: Cálculo Preventivo de Lead Time en MRP"]
+        A([Inicio: Necesidad Bruta en MRP]):::inicioFin --> B[Consultar Parámetros de Compra del SKU]:::proceso
+        B --> C{"Validar Integridad (CHECK)<br/>¿Tiempos enteros >= 0?"}:::decision
+        C -- No --> D[Rechazar Captura y Lanzar Excepción]:::alerta
+        D --> B
+        C -- Sí --> E["Calcular Lead Time Base:<br/>transit + receiving + inspection + storage"]:::proceso
+        E --> F{"¿Material con<br/>Alta Variabilidad?"}:::decision
+        F -- Sí --> G[Sumar safety_lead_time]:::proceso
+        F -- No --> H[safety_lead_time = 0]:::proceso
+        G --> I[Obtener Lead Time Total Teórico]:::proceso
+        H --> I
+        I --> J[Programar Orden de Compra en MRP]:::proceso
+    end
+
+    subgraph VALIDACION ["Subproceso 2: Validación Cruzada Post-Entrega e IA"]
+        J --> K([Recepción, Calidad y Almacenamiento Real]):::inicioFin
+        K --> L["Calcular Lead Time Real:<br/>Fecha Almacenamiento - Fecha OC"]:::proceso
+        L --> M{"Agente IA: ¿Lead Time Real ><br/>Lead Time Teórico?"}:::ia
+        M -- No --> N[Registrar Cumplimiento en KPIs]:::proceso
+        M -- Sí --> O{"¿Desviación recurrente<br/>en últimas entregas?"}:::decision
+        O -- No --> P[Registrar Incidencia Aislada]:::alerta
+        O -- Sí --> Q[Agente IA: Sugerir ajuste de safety_lead_time]:::ia
+        Q --> R{"¿Comprador aprueba<br/>actualización?"}:::decision
+        R -- No --> N
+        R -- Sí --> S["Actualizar Parámetros y Guardar en<br/>Bitácora de Auditoría (Usuario, Fecha, Antes/Después)"]:::proceso
+    end
+
+    N --> T([Fin: Datos Sincronizados en ERP]):::inicioFin
+    P --> T
+    S --> T
+
+    %% Estilo oscuro para los contenedores (Subgraphs)
+    style MRP fill:#111827,stroke:#374151,stroke-width:2px,color:#e5e7eb
+    style VALIDACION fill:#111827,stroke:#374151,stroke-width:2px,color:#e5e7eb
+

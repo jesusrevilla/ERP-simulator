@@ -1,7 +1,7 @@
 // Tablas (nodos y relaciones) del modulo de Reglas de OC y OP en Neo4j.
 // Uso:
 //   cypher-shell -a bolt://localhost:7687 -u neo4j -p SuperPassword123 \
-//     -f reglas_oc_y_op/esquema_neo4j.cypher
+//     -f reglas_oc_y_op/esquemas_bd/esquema_neo4j.cypher
 //
 // En Neo4j Community solo existen las restricciones de UNICIDAD; las de
 // existencia y tipo son de Enterprise. Por eso al final van las consultas que
@@ -108,3 +108,15 @@ RETURN m.id AS material, disponible, m.punto_reorden AS punto_reorden;
 MATCH (pt:ProductoTerminado {id: "PT-100"})-[r:REQUIERE]->(m:Material)
 RETURN m.id AS material, r.cantidad_requerida * 10 AS necesaria,
        m.stock_fisico - m.stock_reservado AS disponible;
+
+// Ordenes de compra pendientes con su avance de recepcion
+MATCH (oc:OrdenCompra)-[i:PIDE]->(m:Material), (oc)-[:SOLICITADA_A]->(pv:Proveedor)
+WHERE oc.estado IN ["Pendiente", "Parcialmente Recibida"]
+RETURN oc.id AS orden, oc.estado AS estado, pv.nombre AS proveedor, m.id AS material,
+       i.cantidad AS pedida, i.cantidad_recibida AS recibida;
+
+// Proveedores con mayor cumplimiento: porcentaje recibido sobre lo pedido
+MATCH (pv:Proveedor)<-[:SOLICITADA_A]-(oc:OrdenCompra)-[i:PIDE]->(:Material)
+WITH pv, sum(i.cantidad_recibida) AS recibida, sum(i.cantidad) AS pedida
+RETURN pv.nombre AS proveedor, round(100.0 * recibida / pedida, 1) AS cumplimiento_pct
+ORDER BY cumplimiento_pct DESC;

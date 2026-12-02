@@ -1,0 +1,81 @@
+name: Reglas OC y OP - Bases de datos 183433
+
+on:
+  push:
+    branches:
+      - 'feature/183433'
+    paths:
+      - 'reglas_oc_y_op/esquemas_bd/**'
+      - '.github/workflows/oc_op_bd_183433.yml'
+  pull_request:
+    paths:
+      - 'reglas_oc_y_op/esquemas_bd/**'
+  workflow_dispatch:
+
+jobs:
+  esquemas-oc-op:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: erp
+          POSTGRES_PASSWORD: erp
+          POSTGRES_DB: erpdb
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U erp" --health-interval 5s --health-retries 10
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+      neo4j:
+        image: neo4j:5.22-community
+        env:
+          NEO4J_AUTH: neo4j/SuperPassword123
+        ports:
+          - 7687:7687
+
+    env:
+      PGPASSWORD: erp
+      BD: reglas_oc_y_op/esquemas_bd
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: PostgreSQL - crear tablas, vistas, procedimientos y triggers
+        run: psql -h localhost -U erp -d erpdb -v ON_ERROR_STOP=1 -f $BD/esquema_postgresql.sql
+
+      - name: PostgreSQL - no se puede pagar una OC sin recepcion
+        run: |
+          if psql -h localhost -U erp -d erpdb -v ON_ERROR_STOP=1 -c "CALL oc_op.sp_pagar_oc('OC-001')"; then
+            echo "La OC se pago sin recepcion"; exit 1
+          fi
+
+      - name: MongoDB - crear colecciones con validacion
+        run: docker run --rm --network host -v "$PWD:/w" mongo:7 mongosh mongodb://localhost:27017/erp_mrp /w/$BD/esquema_mongodb.js
+
+      - name: MongoDB - se rechaza stock negativo
+        run: |
+          docker run --rm --network host mongo:7 mongosh mongodb://localhost:27017/erp_mrp --quiet --eval '
+            try {
+              db.materiales.insertOne({ _id: "MP-99", descripcion: "Prueba", stock_fisico: -5,
+                                        stock_reservado: 0, punto_reorden: 10, unidad_medida: "PZA" });
+              quit(1);
+            } catch (e) { print("Rechazado: " + e.message); }'
+
+      - name: Neo4j - esperar a que este listo
+        run: |
+          for i in $(seq 1 30); do
+            docker run --rm --network host --entrypoint cypher-shell neo4j:5.22-community \
+              -a bolt://localhost:7687 -u neo4j -p SuperPassword123 "RETURN 1" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Neo4j - crear grafo y correr auditorias
+        run: |
+          docker run --rm --network host -v "$PWD:/w" --entrypoint cypher-shell neo4j:5.22-community \
+            -a bolt://localhost:7687 -u neo4j -p SuperPassword123 -f /w/$BD/esquema_neo4j.cypher

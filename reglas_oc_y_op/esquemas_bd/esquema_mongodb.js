@@ -3,10 +3,10 @@
 // obligatorios, estados del catalogo y cantidades nunca negativas) las aplica
 // MongoDB con $jsonSchema: strict + error rechaza el insert o el update invalido.
 //
-// Uso: mongosh "mongodb://localhost:27017/erp_mrp" reglas_oc_y_op/esquema_mongodb.js
+// Uso: mongosh "mongodb://localhost:27017/erp_mrp" reglas_oc_y_op/esquemas_bd/esquema_mongodb.js
 
 const CANTIDAD = { bsonType: ["int", "double"], minimum: 0 };          // nunca negativa
-const CANTIDAD_POSITIVA = { bsonType: ["int", "double"], exclusiveMinimum: 0 };
+const CANTIDAD_POSITIVA = { bsonType: ["int", "double"], minimum: 0, exclusiveMinimum: true };  // > 0
 
 const TABLAS = {
   // Toda OC debe tener asociado un proveedor activo
@@ -151,4 +151,28 @@ db.ordenes_compra.createIndex({ proveedor_id: 1, estado: 1 });
 db.ordenes_produccion.createIndex({ producto_id: 1, estado: 1 });
 db.forecast.createIndex({ producto_id: 1, periodo: 1 }, { unique: true });
 
-print(`\n${Object.keys(TABLAS).length} tablas del modulo OC/OP listas.`);
+// Vistas que consultan los agentes: inventario critico y ordenes de compra pendientes
+const VISTAS = {
+  v_materiales_bajo_reorden: ["materiales", [
+    { $addFields: { disponible: { $add: [
+      { $subtract: ["$stock_fisico", "$stock_reservado"] }, { $ifNull: ["$stock_transito", 0] }
+    ] } } },
+    { $match: { $expr: { $lt: ["$disponible", "$punto_reorden"] } } },
+    { $project: { descripcion: 1, disponible: 1, punto_reorden: 1,
+                  faltante: { $subtract: ["$punto_reorden", "$disponible"] } } }
+  ]],
+  v_ordenes_compra_pendientes: ["ordenes_compra", [
+    { $match: { estado: { $in: ["Pendiente", "Parcialmente Recibida"] } } },
+    { $unwind: "$items" },
+    { $project: { proveedor_id: 1, estado: 1, material_id: "$items.material_id",
+                  pedida: "$items.cantidad", recibida: { $ifNull: ["$items.cantidad_recibida", 0] } } }
+  ]]
+};
+
+for (const [nombre, [origen, pipeline]] of Object.entries(VISTAS)) {
+  if (db.getCollectionNames().includes(nombre)) db[nombre].drop();
+  db.createView(nombre, origen, pipeline);
+  print(`vista       -> ${nombre}`);
+}
+
+print(`\n${Object.keys(TABLAS).length} tablas y ${Object.keys(VISTAS).length} vistas del modulo OC/OP listas.`);

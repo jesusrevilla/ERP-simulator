@@ -1,0 +1,66 @@
+﻿=== EJECUCION DEL AGENTE ===
+========================================================================================
+ AGENTE DE CLASIFICACION ABC-XYZ, ROTACION (DIO) Y LOTES ECONOMICOS (EOQ) - 176453
+========================================================================================
+Almacen: Almacen Central Componentes (ALM-CENT-01)
+Tope Presupuestal: $1,050,000.00 | Capacidad Max: 620 unidades
+
+SKU       | Cuad | Stock |  Rotac |  DIO(d) |  EOQ | Estado          | Decision     
+------------------------------------------------------------------------------------
+GPU001    | AX   |    20 |  17.70 |    20.6 |   16 | OPTIMO          | APROBACION   
+CPU001    | AX   |    10 |  36.00 |    10.1 |   20 | COBERTURA_BAJA  | RECOMENDACION
+MB001     | AY   |    32 |  10.88 |    33.6 |   24 | OPTIMO          | RECOMENDACION
+RAM001    | AX   |   180 |   3.96 |    92.3 |   50 | SOBREINVENTARIO | RECOMENDACION
+PSU001    | BZ   |    65 |   4.92 |    74.1 |   30 | SOBREINVENTARIO | ESCALAMIENTO 
+SSD001    | BY   |    40 |   8.50 |    42.9 |   29 | OPTIMO          | APROBACION   
+COOL001   | CX   |    45 |   8.00 |    45.6 |   41 | OPTIMO          | APROBACION   
+PASTA001  | CZ   |   140 |   2.14 |   170.3 |   61 | SOBREINVENTARIO | ESCALAMIENTO 
+
+--- ALERTAS Y RECOMENDACIONES DEL SISTEMA EXPERTO ---
+[GPU001 - AX] AVISO_COSTO: Costo anual de mantenimiento elevado ($50,600.00).
+[CPU001 - AX] ALERTA_BAJA_COBERTURA: DIO (10.1 d) menor al minimo objetivo (15 d).
+[MB001 - AY] RECOMENDACION_POLITICA: Migrar de 'Min-Max Estatico' a 'EOQ con Margen de Variabilidad'.
+[RAM001 - AX] ALERTA_SOBRECOBERTURA: DIO (92.3 d) excede limite de cuadrante AX (35 d).
+[RAM001 - AX] RECOMENDACION_POLITICA: Migrar de 'Compra por Lote Grande' a 'Revision Continua EOQ'.
+[RAM001 - AX] AVISO_COSTO: Costo anual de mantenimiento elevado ($35,640.00).
+[PSU001 - BZ] ALERTA_SOBRECOBERTURA: DIO (74.1 d) excede limite de cuadrante BZ (40 d).
+[PSU001 - BZ] RECOMENDACION_POLITICA: Migrar de 'Compra por Lote Grande' a 'Compra Consolidada Bajo Pedido'.
+[PSU001 - BZ] ESCALAMIENTO_COMPRAS: Capital inmovilizado ($107,250.00) requiere revision de lotes.
+[PASTA001 - CZ] ALERTA_SOBRECOBERTURA: DIO (170.3 d) excede limite de cuadrante CZ (45 d).
+[PASTA001 - CZ] RECOMENDACION_POLITICA: Migrar de 'Compra por Lote Grande' a 'Compra Ocasional / Sin Stock Excedente'.
+[PASTA001 - CZ] ESCALAMIENTO_COMPRAS: Capital inmovilizado ($21,000.00) requiere revision de lotes.
+
+--- PLAN DE REABASTECIMIENTO BAJO RESTRICCIONES ---
+Lotes propuestos: {'GPU001': 9, 'CPU001': 20, 'MB001': 6, 'RAM001': 0, 'PSU001': 0, 'SSD001': 0, 'COOL001': 0, 'PASTA001': 0}
+Proyeccion -> Unidades: 567/620 | Capital: $1,048,850.00 / $1,050,000.00
+Cumple restricciones: True | Requiere escalamiento: True
+  * RAM001 (AX): Lote reducido a 0 por sobrecobertura (DIO=92.28d).
+  * PSU001 (BZ): Lote reducido a 0 por sobrecobertura (DIO=74.14d).
+  * PASTA001 (CZ): Lote reducido a 0 por sobrecobertura (DIO=170.33d).
+  * COOL001 (CX): Lote ajustado de 41 a 0 por restriccion de presupuesto/capacidad.
+  * SSD001 (BY): Lote ajustado de 29 a 0 por restriccion de presupuesto/capacidad.
+  * MB001 (AY): Lote ajustado de 24 a 6 por restriccion de presupuesto/capacidad.
+  * GPU001 (AX): Lote ajustado de 16 a 9 por restriccion de presupuesto/capacidad.
+
+--- ESTADO KNOWLEDGE GRAPH NEO4J ---
+Neo4j no disponible en entorno local; ejecucion completada en memoria.
+
+=== PRUEBAS UNITARIAS (PYTEST) ===
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\176453\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\176453\Downloads\examenfinal\ERP-simulator
+configfile: pytest.ini
+collecting ... collected 9 items
+
+Inventario/176453/test_agente_176453.py::test_clasificacion_xyz PASSED   [ 11%]
+Inventario/176453/test_agente_176453.py::test_calculo_eoq_formula_wilson PASSED [ 22%]
+Inventario/176453/test_agente_176453.py::test_calculo_eoq_sin_consumo_retorna_cero PASSED [ 33%]
+Inventario/176453/test_agente_176453.py::test_clasificacion_pareto_abc PASSED [ 44%]
+Inventario/176453/test_agente_176453.py::test_regla_sobreinventario_y_escalamiento_en_z PASSED [ 55%]
+Inventario/176453/test_agente_176453.py::test_regla_aprobacion_cuadrante_ax_optimo PASSED [ 66%]
+Inventario/176453/test_agente_176453.py::test_carga_y_planeacion_desde_json PASSED [ 77%]
+Inventario/176453/test_agente_176453.py::test_archivo_cypher_contiene_nodos_y_consultas PASSED [ 88%]
+Inventario/176453/test_agente_176453.py::test_integracion_neo4j_si_esta_disponible SKIPPED [100%]
+
+======================== 8 passed, 1 skipped in 0.11s =========================

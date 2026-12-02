@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "empresa": "TechAssembly S.A.",
+    "planta": "Planta San Luis Potosi",
+    "modulo": "Inventario",
+    "estandar": "ANSI/ISA-95",
+    "matricula": "176453",
+    "moneda": "MXN",
+    "dias_anio": 365
+  },
+  "almacen": {
+    "id": "ALM-CENT-01",
+    "nombre": "Almacen Central Componentes",
+    "presupuesto_maximo": 1050000.0,
+    "capacidad_maxima_unidades": 620
+  },
+  "articulos": [
+    {
+      "codigo": "GPU001",
+      "nombre": "Graphics Card RTX",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 20,
+      "costo_unitario": 11500.0,
+      "costo_orden": 950.0,
+      "tasa_mantenimiento_anual": 0.22,
+      "politica_actual": "Revision Continua EOQ",
+      "consumos_mensuales": [28, 30, 29, 31, 30, 29]
+    },
+    {
+      "codigo": "CPU001",
+      "nombre": "CPU Ryzen 7",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 10,
+      "costo_unitario": 5800.0,
+      "costo_orden": 650.0,
+      "tasa_mantenimiento_anual": 0.20,
+      "politica_actual": "Revision Continua EOQ",
+      "consumos_mensuales": [25, 32, 28, 35, 29, 31]
+    },
+    {
+      "codigo": "MB001",
+      "nombre": "Motherboard B650",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 32,
+      "costo_unitario": 3400.0,
+      "costo_orden": 500.0,
+      "tasa_mantenimiento_anual": 0.18,
+      "politica_actual": "Min-Max Estatico",
+      "consumos_mensuales": [22, 34, 18, 40, 25, 35]
+    },
+    {
+      "codigo": "RAM001",
+      "nombre": "RAM 16GB DDR5",
+      "producto_padre": "PC001",
+      "cantidad_bom": 2,
+      "stock_actual": 180,
+      "costo_unitario": 1100.0,
+      "costo_orden": 350.0,
+      "tasa_mantenimiento_anual": 0.18,
+      "politica_actual": "Compra por Lote Grande",
+      "consumos_mensuales": [56, 60, 58, 62, 59, 61]
+    },
+    {
+      "codigo": "SSD001",
+      "nombre": "SSD 1TB NVMe",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 40,
+      "costo_unitario": 1450.0,
+      "costo_orden": 320.0,
+      "tasa_mantenimiento_anual": 0.18,
+      "politica_actual": "Min-Max Dinamico",
+      "consumos_mensuales": [15, 38, 22, 42, 19, 34]
+    },
+    {
+      "codigo": "PSU001",
+      "nombre": "Power Supply 750W",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 65,
+      "costo_unitario": 1650.0,
+      "costo_orden": 380.0,
+      "tasa_mantenimiento_anual": 0.16,
+      "politica_actual": "Compra por Lote Grande",
+      "consumos_mensuales": [10, 45, 8, 50, 12, 35]
+    },
+    {
+      "codigo": "COOL001",
+      "nombre": "Disipador Torre ARGB",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 45,
+      "costo_unitario": 620.0,
+      "costo_orden": 220.0,
+      "tasa_mantenimiento_anual": 0.15,
+      "politica_actual": "Suministro Programado Estandar",
+      "consumos_mensuales": [29, 30, 31, 28, 30, 32]
+    },
+    {
+      "codigo": "PASTA001",
+      "nombre": "Pasta Termica 4g",
+      "producto_padre": "PC001",
+      "cantidad_bom": 1,
+      "stock_actual": 140,
+      "costo_unitario": 150.0,
+      "costo_orden": 140.0,
+      "tasa_mantenimiento_anual": 0.15,
+      "politica_actual": "Compra por Lote Grande",
+      "consumos_mensuales": [5, 42, 10, 60, 8, 25]
+    }
+  ],
+  "eventos_isa95": [
+    {
+      "event_id": "EVT-INV-176453-001",
+      "timestamp_utc": "2026-12-01T08:30:00Z",
+      "event_type": "INVENTORY_COVERAGE_AUDIT",
+      "origin_isa95_level": 4,
+      "destination_isa95_level": 3,
+      "process_segment": "Control de Inventario y Politicas ABC-XYZ",
+      "warehouse_id": "ALM-CENT-01"
+    },
+    {
+      "event_id": "EVT-INV-176453-002",
+      "timestamp_utc": "2026-12-01T09:00:00Z",
+      "event_type": "EOQ_POLICY_REBALANCE_REQUEST",
+      "origin_isa95_level": 4,
+      "destination_isa95_level": 4,
+      "process_segment": "Planeacion Financiera de Inventario",
+      "warehouse_id": "ALM-CENT-01"
+    }
+  ]
+}

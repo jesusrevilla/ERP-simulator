@@ -1,0 +1,60 @@
+name: BD Demand Forecasts - 182698
+
+on:
+  push:
+    paths:
+      - "Business-Partners/sql/demand_forecasts.sql"
+      - "Business-Partners/sql/test_demand_forecasts.sql"
+      - ".github/workflows/bd_demand_forecasts_182698.yml"
+  pull_request:
+    paths:
+      - "Business-Partners/sql/demand_forecasts.sql"
+      - "Business-Partners/sql/test_demand_forecasts.sql"
+  workflow_dispatch:
+
+jobs:
+  demand-forecasts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: erp
+          POSTGRES_PASSWORD: erp
+          POSTGRES_DB: erp_forecasts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U erp -d erp_forecasts"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: erp
+      PGPASSWORD: erp
+      PGDATABASE: erp_forecasts
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Crear tablas, vistas, triggers y ejecutar consultas
+        run: psql -v ON_ERROR_STOP=1 -f Business-Partners/sql/demand_forecasts.sql
+
+      - name: Verificar objetos creados
+        run: |
+          for t in demand_forecasts demand_forecasts_audit demand_actuals; do
+            psql -At -c "SELECT to_regclass('public.$t') IS NOT NULL" | grep -qx t || { echo "Falta la tabla $t"; exit 1; }
+          done
+          for v in v_demand_forecasts_current v_demand_forecasts_pending; do
+            psql -At -c "SELECT to_regclass('public.$v') IS NOT NULL" | grep -qx t || { echo "Falta la vista $v"; exit 1; }
+          done
+          psql -At -c "SELECT count(*) || ' triggers' FROM pg_trigger WHERE NOT tgisinternal"
+          psql -At -c "SELECT count(*) || ' indices' FROM pg_indexes WHERE schemaname = 'public'"
+
+      - name: Ejecutar pruebas de restricciones, triggers y vistas
+        run: psql -v ON_ERROR_STOP=1 -f Business-Partners/sql/test_demand_forecasts.sql
+
+      - name: Resultado
+        run: echo "OK - BD 182698 - tablas, triggers, vistas y pruebas validados"

@@ -1,0 +1,53 @@
+# Diagrama BPMN - Gestión de Recibos y Entregas
+
+## Modelado del Proceso de Negocio
+
+```mermaid
+graph TD
+    subgraph Almacen ["Piscina: Gestión de Recibos y Entregas (ERP)"]
+        subgraph ModuloRecibos ["Carril: Módulo de Recibos (Entradas)"]
+            SR(("● Inicio:<br/>Llegada de mercancía")) --> R1["Vincular con Orden de Compra"]
+            R1 --> R2{"¿Proveedor activo?"}
+            R2 -- No --> FR1(("● Fin:<br/>Recibo rechazado"))
+            R2 -- Sí --> R3["Registrar condición:<br/>Exacta / Faltante / Dañada"]
+            R3 --> R4{"¿Cantidad <= OC o<br/>autorización especial?"}
+            R4 -- No --> FR2(("● Fin:<br/>Exceso no autorizado"))
+            R4 -- Sí --> R5["Aprobar recibo"]
+            R5 --> R6["Sumar entradas al inventario<br/>y cerrar registro"]
+            R6 -.-> BD[("Almacén de Datos / Kardex:<br/>Entradas - Salidas = Stock actual")]
+            R6 --> FR3(("● Fin:<br/>Recibo aprobado"))
+        end
+
+        subgraph ModuloEntregas ["Carril: Módulo de Entregas (Salidas)"]
+            SE(("● Inicio:<br/>Solicitud de despacho")) --> E1{"¿Pedido aprobado y<br/>pagado/crédito?"}
+            E1 -- No --> FE1(("● Fin:<br/>Entrega bloqueada"))
+            E1 -- Sí --> E2["Seleccionar productos<br/>para paquete de envío"]
+            E2 --> E3{"¿Stock físico<br/>suficiente?"}
+            E3 -- No --> FE2(("● Fin:<br/>Sin stock suficiente"))
+            E3 -- Sí --> E4["Generar comprobante /<br/>nota de salida"]
+            E4 --> E5["Restar salidas del inventario<br/>y cerrar registro"]
+            E5 -.-> BD
+            E5 --> FE3(("● Fin:<br/>Entrega confirmada"))
+        end
+    end
+
+    classDef startEvent fill:#85e3a5,stroke:#2e7d32,stroke-width:2px,color:#000;
+    classDef endEvent fill:#f8bbd0,stroke:#c62828,stroke-width:3px,color:#000;
+    classDef activity fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#000,rx:5px,ry:5px;
+    classDef gateway fill:#fff9c4,stroke:#fbc02d,stroke-width:2px,color:#000;
+    classDef dataStore fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px,color:#000;
+
+    class SR,SE startEvent;
+    class FR1,FR2,FR3,FE1,FE2,FE3 endEvent;
+    class R1,R3,R5,R6,E2,E4,E5 activity;
+    class R2,R4,E1,E3 gateway;
+    class BD dataStore;
+```
+
+## Elementos BPMN Representados
+
+- **Piscina y Carriles (Swimlanes):** Separan las responsabilidades operativas dentro del Sistema de Gestión de Almacén entre el **Módulo de Recibos** y el **Módulo de Entregas**.
+- **Eventos de Inicio y Fin:** Indican los disparadores (llegada de mercancía y solicitud de despacho) y los estados terminales (movimiento aprobado/confirmado o detenido por regla de negocio).
+- **Actividades (Tareas):** Representan acciones concretas como vincular con orden de compra, anotar cantidades exactas/faltantes/dañadas, armar paquete de envío, generar nota de salida y actualizar el inventario.
+- **Compuertas de Decisión:** Evalúan las reglas de negocio bloqueantes antes de afectar el stock.
+- **Objeto / Almacén de Datos:** Refleja la actualización atómica y el resguardo de registros cerrados bajo la ecuación $\text{Entradas} - \text{Salidas} = \text{Stock actual}$.

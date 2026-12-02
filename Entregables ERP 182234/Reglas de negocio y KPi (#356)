@@ -1,0 +1,29 @@
+# Reglas de Negocio e Indicadores de Desempeño (KPIs)
+
+## Reglas de Negocio
+
+### Reglas para el Módulo de Recibos
+- **RN-01 (No recibir de más):** No se puede aceptar en el almacén una cantidad mayor a la que se pidió originalmente en la orden de compra, a menos que exista una autorización especial del gerente.
+- **RN-02 (Proveedor activo):** No se puede registrar ni aprobar un recibo de mercancía si el proveedor está dado de baja o suspendido en el sistema.
+- **RN-03 (Registro de incidencias y actualización al aprobar):** Todo recibo debe documentar si llegó la cantidad exacta, si faltaron piezas o si llegó producto dañado, y el inventario solo se incrementa en el momento en que el recibo es aprobado.
+
+### Reglas para el Módulo de Entregas
+- **RN-04 (Validación de inventario):** No se puede confirmar una entrega si el almacén no cuenta con la cantidad física suficiente del producto, evitando comprometer o vender mercancía inexistente.
+- **RN-05 (Estado del pedido):** Solo se pueden despachar productos de pedidos que estén previamente aprobados y pagados, o que cuenten con crédito autorizado.
+- **RN-06 (Comprobante y descuento al confirmar):** Toda entrega confirmada debe generar un comprobante o nota de salida y restar automáticamente los productos entregados del inventario.
+
+### Reglas de Integridad de Datos
+- **RN-07 (Cuadre matemático de inventario):** El sistema debe garantizar en todo momento que la relación $\text{Entradas} - \text{Salidas} = \text{Stock actual}$ se cumpla sin desfases.
+- **RN-08 (Inmutabilidad de registros cerrados):** Los recibos aprobados y las entregas confirmadas se consideran registros cerrados y no pueden borrarse ni alterarse posteriormente.
+
+---
+
+## Indicadores de Desempeño (KPIs)
+
+| KPI | Definición / Fórmula | Objetivo |
+| :--- | :--- | :--- |
+| **Exactitud de Inventario** | $\frac{\text{Artículos con } (\text{Entradas} - \text{Salidas} = \text{Stock actual})}{\text{Total de artículos evaluados}} \times 100$ | $100\%$ de cuadre entre movimientos y stock actual. |
+| **Tiempo de Ciclo** | $\text{Tiempo promedio desde inicio de registro hasta aprobación de recibo o confirmación de entrega}$ | Reducir tiempos muertos y validaciones manuales. |
+| **Nivel de Servicio** | $\frac{\text{Pedidos entregados completos y a tiempo}}{\text{Total de pedidos aprobados para despacho}} \times 100$ | Evitar quiebres de stock y retrasos en entregas. |
+| **Tasa de Incidencias / Rechazos** | $\frac{\text{Movimientos con faltantes, daños o bloqueados por regla}}{\text{Total de movimientos registrados}} \times 100$ | Detectar tempranamente desviaciones de proveedores o inventario. |
+| **Rotación de Inventario** | $\frac{\text{Total de salidas en el periodo}}{\text{Stock promedio del periodo}}$ | Medir el flujo efectivo de entradas y salidas del almacén. |

@@ -1,0 +1,67 @@
+# Documentación Funcional: Gestión de Recibos y Entregas
+
+## 1. Alcance y Descripción Funcional
+
+Este documento especifica el funcionamiento, reglas de control, pruebas e integración tecnológica de los módulos de **Recibos** y **Entregas** dentro del simulador ERP (`ERP-simulator`), alineado con los archivos del repositorio (`Recibos y las entregas/`, `Recibos_Entregas/`, `Recibos_y_entregas/`, `schema_recibos_entregas.sql`, `mongodb_recibos_entregas.py`, `neo4j_recibos_entregas.cypher` y `test_recibos_entregas_177576.py`).
+
+### Módulo de Recibos (Entradas)
+- Permite registrar la llegada de mercancía relacionándola con una orden de compra previa.
+- Permite anotar si llegó la cantidad exacta, si faltaron piezas o si llegó producto dañado.
+- Actualiza automáticamente el inventario sumando los nuevos productos recibidos en cuanto se aprueba el recibo.
+
+### Módulo de Entregas (Salidas)
+- Permite seleccionar los productos que un cliente compró para armar su paquete de envío.
+- Genera un comprobante o nota de salida de la mercancía que sale del almacén.
+- Actualiza automáticamente el inventario restando los productos que ya fueron entregados.
+
+---
+
+## 2. Estrategia de Calidad y Pruebas
+
+### Pruebas Unitarias
+Validan componentes individuales aislados antes de integrarlos al flujo completo:
+- Función de suma de inventario al aprobar un recibo.
+- Función de resta de inventario al confirmar una entrega.
+- Validaciones independientes de estatus de proveedor, tope de orden de compra, estatus de pago/crédito y stock disponible.
+
+### Pruebas Funcionales
+Simulan el proceso completo de principio a fin como lo ejecutaría un usuario:
+- **Flujo de Recibo:** Registro de llegada contra orden de compra $\rightarrow$ verificación de proveedor activo y cantidad $\rightarrow$ anotación de estado (exacto/faltante/dañado) $\rightarrow$ aprobación $\rightarrow$ verificación del aumento en inventario y bloqueo del registro cerrado.
+- **Flujo de Entrega:** Selección de pedido aprobado/pagado $\rightarrow$ validación de stock físico $\rightarrow$ armado de paquete y nota de salida $\rightarrow$ confirmación $\rightarrow$ verificación de la disminución en inventario y bloqueo del registro cerrado.
+
+### Integridad de Datos
+- Verificación continua de la ecuación $\text{Entradas} - \text{Salidas} = \text{Stock actual}$.
+- Prohibición estricta de eliminar o modificar recibos aprobados y entregas confirmadas.
+
+---
+
+## 3. Relación con Otras Materias
+
+### Relación con Bases de Datos
+
+#### Información necesaria a almacenar
+- **Órdenes de Compra y Proveedores:** ID de orden de compra, ID de proveedor, estatus del proveedor (`activo`, `suspendido`, `baja`) y cantidades solicitadas por artículo.
+- **Recibos:** ID de recibo, ID de orden de compra, cantidad recibida, condición (`exacta`, `faltante`, `dañado`), indicador de autorización especial, fecha/hora y estado (`abierto`, `aprobado`, `cerrado`).
+- **Pedidos y Entregas:** ID de entrega, ID de pedido, estatus de aprobación y pago/crédito, detalle de productos seleccionados, folio de nota de salida, fecha/hora y estado (`abierto`, `confirmada`, `cerrada`).
+- **Inventario / Kardex:** ID de producto, almacén, movimientos de entrada/salida, saldo actual y restricciones de inmutabilidad para registros cerrados.
+
+#### Consultas requeridas
+- **Verificación de cuadre de inventario:** Obtener por cada producto la suma de entradas aprobadas menos la suma de salidas confirmadas y compararla contra el stock actual.
+- **Consulta de incidencias en recibos:** Listar recepciones con faltantes, producto dañado o cantidades excedentes respecto a la orden de compra.
+- **Consulta de pedidos listos para despacho:** Filtrar pedidos aprobados y pagados (o con crédito autorizado) que cuenten con stock físico suficiente para armar su paquete.
+
+---
+
+### Relación con Inteligencia Artificial (Agentes Inteligentes)
+
+Los agentes inteligentes automatizan el monitoreo preventivo, la detección de anomalías y la gestión de excepciones sobre las reglas de negocio:
+
+1. **Agente de Auditoría e Integridad de Stock:**
+   - *Condición:* Si $\text{Entradas} - \text{Salidas} \neq \text{Stock actual}$ o se intenta alterar un registro cerrado.
+   - *Acción:* Generar alerta crítica de auditoría, registrar trazabilidad del evento y bloquear operaciones afectadas hasta su revisión.
+2. **Agente de Control de Recepciones:**
+   - *Condición:* Si la cantidad recibida supera la orden de compra sin autorización especial, o el proveedor está suspendido/dado de baja, o se detectan faltantes/daños recurrentes.
+   - *Acción:* Detener el flujo de aprobación automática y escalar notificación al Comprador/Gerente con el detalle de la discrepancia.
+3. **Agente de Priorización de Despachos:**
+   - *Condición:* Si un pedido aprobado y pagado presenta stock físico insuficiente o próximo a agotarse.
+   - *Acción:* Alertar a Almacén/Compras antes del armado del paquete y sugerir reprogramación o reabastecimiento prioritario.

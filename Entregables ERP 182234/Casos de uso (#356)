@@ -1,0 +1,76 @@
+# Casos de Uso - Gestión de Recibos y Entregas
+
+## Actores
+
+- **Almacén:** Registra recepciones, reporta incidencias, arma paquetes de envío y genera notas de salida.
+- **Proveedor:** Entrega mercancía asociada a una orden de compra previa.
+- **Comprador:** Gestiona órdenes de compra, estatus de proveedores y autorizaciones especiales de cantidad.
+- **Finanzas:** Valida que los pedidos estén aprobados y pagados (o cuenten con crédito autorizado).
+- **Cliente:** Recibe el pedido despachado.
+- **Sistema ERP / QA:** Ejecuta validaciones, actualiza inventario, protege registros cerrados y verifica pruebas unitarias y funcionales.
+
+---
+
+## Tabla Resumen de Casos de Uso
+
+| ID | Nombre del Caso de Uso | Actor Principal | Precondiciones | Resultado Esperado |
+| :--- | :--- | :--- | :--- | :--- |
+| **CU-01** | Registrar y aprobar recibo de mercancía | Almacén | Orden de compra previa existente y proveedor activo. | Se asocia el recibo a la OC, se capturan cantidades/incidencias, se valida el tope o autorización y se suma al inventario cerrando el registro. |
+| **CU-02** | Rechazar recibo por incumplimiento de reglas | Almacén / Comprador | Proveedor inactivo/suspendido o cantidad superior a la OC sin autorización especial. | El sistema bloquea la aprobación y evita alterar el inventario. |
+| **CU-03** | Armar paquete y confirmar entrega | Almacén / Finanzas | Pedido aprobado y pagado (o con crédito) y stock físico suficiente. | Se seleccionan los artículos, se emite la nota de salida, se resta del inventario y se cierra el registro. |
+| **CU-04** | Bloquear entrega por falta de validación o stock | Almacén / Finanzas | Pedido no aprobado/no pagado o existencias insuficientes. | El sistema impide confirmar la entrega para evitar despachos inválidos o ventas sin stock. |
+| **CU-05** | Verificar integridad y ejecutar pruebas | Sistema ERP / QA | Movimientos registrados en el sistema y casos de prueba configurados. | Se comprueba $\text{Entradas} - \text{Salidas} = \text{Stock actual}$, se bloquea edición/borrado de registros cerrados y pasan las pruebas unitarias y funcionales. |
+
+---
+
+## Especificación Detallada
+
+### CU-01: Registrar y aprobar recibo de mercancía
+- **Actor Principal:** Almacén (con participación de Proveedor y Comprador).
+- **Precondiciones:** Existe una orden de compra previa y el proveedor se encuentra activo.
+- **Flujo Principal:**
+  1. El personal de almacén registra la llegada de mercancía vinculándola con la orden de compra previa.
+  2. El sistema verifica que el proveedor esté activo.
+  3. El usuario registra si llegó la cantidad exacta, si faltaron piezas o si llegó producto dañado.
+  4. El sistema valida que la cantidad recibida no supere la orden de compra (o que exista autorización especial del gerente).
+  5. El usuario aprueba el recibo; el sistema suma automáticamente las unidades recibidas al inventario y marca el registro como cerrado.
+- **Flujos Alternos:**
+  - *4a.* Si el proveedor está suspendido o dado de baja, el sistema rechaza el registro (ver CU-02).
+  - *4b.* Si la cantidad recibida excede lo pedido sin autorización especial, el sistema detiene la aprobación (ver CU-02).
+
+### CU-02: Rechazar recibo por incumplimiento de reglas
+- **Actor Principal:** Almacén / Comprador.
+- **Precondiciones:** Intento de registrar o aprobar un recibo que infringe políticas de proveedor o cantidad.
+- **Flujo Principal:**
+  1. El sistema detecta proveedor inactivo o exceso de cantidad sin autorización especial.
+  2. El sistema impide aprobar el recibo y no realiza movimientos en el inventario.
+  3. Se registra el motivo del rechazo o excepción para seguimiento del comprador.
+
+### CU-03: Armar paquete y confirmar entrega
+- **Actor Principal:** Almacén (con validación de Finanzas y entrega a Cliente).
+- **Precondiciones:** Pedido previamente aprobado y pagado (o con crédito autorizado) y existencia física suficiente.
+- **Flujo Principal:**
+  1. El sistema verifica que el pedido esté aprobado y pagado o con crédito autorizado.
+  2. El personal de almacén selecciona los productos comprados para armar el paquete de envío.
+  3. El sistema valida que exista cantidad física suficiente en almacén.
+  4. Se genera el comprobante o nota de salida de la mercancía.
+  5. Al confirmar la entrega, el sistema resta automáticamente los productos entregados del inventario y cierra el registro.
+- **Flujos Alternos:**
+  - *1a.* Si el pedido no está aprobado o no cuenta con pago/crédito autorizado, el sistema bloquea el despacho (ver CU-04).
+  - *3a.* Si el stock físico es insuficiente, el sistema impide confirmar la entrega (ver CU-04).
+
+### CU-04: Bloquear entrega por falta de validación o stock
+- **Actor Principal:** Almacén / Finanzas.
+- **Precondiciones:** Pedido sin aprobación/pago/crédito o sin disponibilidad física suficiente.
+- **Flujo Principal:**
+  1. El sistema evalúa el estado del pedido y el saldo de inventario.
+  2. Al detectar incumplimiento, bloquea la generación de salida y el descuento de stock.
+  3. Se informa al operador el motivo exacto del bloqueo.
+
+### CU-05: Verificar integridad y ejecutar pruebas
+- **Actor Principal:** Sistema ERP / QA.
+- **Precondiciones:** Operaciones registradas en base de datos y suite de pruebas disponible.
+- **Flujo Principal:**
+  1. Se ejecutan pruebas unitarias sobre componentes aislados (cálculo de sumas/restas de inventario y validaciones individuales).
+  2. Se ejecutan pruebas funcionales de principio a fin (registro de recibo hasta aumento de stock; armado de entrega hasta descuento de stock).
+  3. El sistema verifica que $\text{Entradas} - \text{Salidas} = \text{Stock actual}$ y rechaza cualquier intento de editar o eliminar registros cerrados.

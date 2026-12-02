@@ -1,0 +1,103 @@
+{
+  "estandar_referencia": "ISA-95 (IEC 62264)",
+  "timestamp_lote": "2026-11-26T22:50:00Z",
+  "flujo_proceso": "Agente IA - Validación de Reglas OC y OP (TechAssembly)",
+  "agente": "AgenteReglasOCyOP",
+  "eventos_transaccionales": [
+    {
+      "secuencia": 1,
+      "id_evento": "EVT-MRP-AG-001",
+      "timestamp": "2026-11-26T22:50:01Z",
+      "nivel_isa95": "Nivel 4 - Planificación Empresarial (ERP)",
+      "categoria_isa95": "Material Requirements Planning",
+      "modulo": "Motor MRP",
+      "regla_codigo": "RF-02",
+      "mensajes": {
+        "exito": {
+          "tipo": "INFO",
+          "codigo_estado": "NET_REQUIREMENT_CALCULATED",
+          "mensaje": "Requerimiento neto calculado. Demanda 120 - Stock 30 = 90. Se propone OC ajustada por MOQ/MPQ."
+        }
+      }
+    },
+    {
+      "secuencia": 2,
+      "id_evento": "EVT-OC-AG-001",
+      "timestamp": "2026-11-26T22:50:02Z",
+      "nivel_isa95": "Nivel 4 - Gestión de Compras (ERP)",
+      "categoria_isa95": "Supplier Qualification & Lot Sizing",
+      "modulo": "Órdenes de Compra",
+      "regla_codigo": "RN-OC-01 / RN-OC-02",
+      "mensajes": {
+        "exito": {
+          "tipo": "INFO",
+          "codigo_estado": "PO_CREATED_VALIDATED",
+          "mensaje": "OC generada. Proveedor activo y homologado. Cantidad ajustada a MOQ/MPQ."
+        },
+        "error": {
+          "tipo": "ERROR",
+          "codigo_estado": "SUPPLIER_BLOCKED_OR_INACTIVE",
+          "mensaje": "RN-OC-02: Rechazo. Proveedor inactivo, bloqueado o sin homologación."
+        }
+      }
+    },
+    {
+      "secuencia": 3,
+      "id_evento": "EVT-ALM-AG-001",
+      "timestamp": "2026-11-26T22:50:03Z",
+      "nivel_isa95": "Interfaz Nivel 4 a Nivel 3 - Inventario (WMS)",
+      "categoria_isa95": "Material Receipt & Tolerance",
+      "modulo": "Almacén",
+      "regla_codigo": "RN-OC-03",
+      "mensajes": {
+        "exito": {
+          "tipo": "INFO",
+          "codigo_estado": "RECEIPT_WITHIN_TOLERANCE",
+          "mensaje": "Recepción dentro de tolerancia. Kardex actualizado de forma atómica."
+        },
+        "error": {
+          "tipo": "ERROR",
+          "codigo_estado": "RECEIPT_TOLERANCE_EXCEEDED",
+          "mensaje": "RN-OC-03: Recepción rechazada por exceso sobre tolerancia permitida."
+        }
+      }
+    },
+    {
+      "secuencia": 4,
+      "id_evento": "EVT-OP-AG-001",
+      "timestamp": "2026-11-26T22:50:04Z",
+      "nivel_isa95": "Nivel 4 / Nivel 3 - Producción (MES)",
+      "categoria_isa95": "Production Order Release",
+      "modulo": "Órdenes de Producción",
+      "regla_codigo": "RN-OP-02",
+      "mensajes": {
+        "exito": {
+          "tipo": "INFO",
+          "codigo_estado": "STOCK_RESERVED",
+          "mensaje": "Stock suficiente. Materiales reservados con control de concurrencia. OP liberada."
+        },
+        "error": {
+          "tipo": "BLOCKER",
+          "codigo_estado": "INSUFFICIENT_STOCK",
+          "mensaje": "RN-OP-02: Liberación bloqueada. Stock libre insuficiente para los componentes del BOM."
+        }
+      }
+    },
+    {
+      "secuencia": 5,
+      "id_evento": "EVT-OP-AG-002",
+      "timestamp": "2026-11-26T22:50:05Z",
+      "nivel_isa95": "Nivel 3 - Ejecución de Producción (MES)",
+      "categoria_isa95": "Production Order Close",
+      "modulo": "Órdenes de Producción",
+      "regla_codigo": "RN-OP-06",
+      "mensajes": {
+        "exito": {
+          "tipo": "INFO",
+          "codigo_estado": "OP_CLOSED",
+          "mensaje": "RN-OP-06: OP cerrada. Entrada de producto terminado registrada en transacción ACID."
+        }
+      }
+    }
+  ]
+}

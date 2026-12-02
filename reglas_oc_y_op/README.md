@@ -56,3 +56,17 @@ Reúne las notas de auditoría, retroalimentación cruzada y hallazgos de integr
 * **[`team_feedback_182483.md`](./feedback_y_revisiones/team_feedback_182483.md):** Nota sobre componentes pendientes y su relación con `04_integridad_ordenes.md`.
 * **[`feedback183060.md`](./feedback_y_revisiones/feedback183060.md):** Observación inicial sobre la integración con el módulo de integridad transaccional.
 
+### 5. [`entrega_183060/`]
+Documentación funcional, modelado y entregables finales del módulo MRP (Matrícula 183060):
+
+01_documentacion_funcional.md : Alcance, entidades de datos e integración con Bases de Datos e Inteligencia Artificial.
+
+02_diagramas_bpmn.md : Diagrama BPMN con carriles para Planeación/Producción, Sistema MRP y Compras.
+
+03_diagramas_flujo.md : Flujos operativos de Forecast Consumption y validación estricta de pago de OC.
+
+04_casos_de_uso.md : Diagrama y especificación de casos de uso con segregación de funciones (RBAC).
+
+05_reglas_de_negocio.md : Catálogo de reglas operativas (RN-01 a RN-10), atomicidad e inmutabilidad.
+
+06_kpis_y_pruebas.md : Indicadores de desempeño (KPIs) y matriz de pruebas unitarias y funcionales.

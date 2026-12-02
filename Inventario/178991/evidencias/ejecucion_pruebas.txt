@@ -1,0 +1,39 @@
+﻿=== EJECUCION DEL AGENTE (Inventario/178991/agente_valuacion_178991.py) ===
+Ejecucion del Agente de Valuacion FIFO y Conciliacion Inmutable (178991)
+------------------------------------------------------------------------
+[Caso 1 - Salida FIFO multi-capa]: {'aprobado': True, 'estado': 'APLICADO', 'folio': 'MOV-1001', 'metodo': 'FIFO', 'costo_total': 63700.0, 'capas_consumidas': [('CAPA-GPU-01', 4, 10400.0), ('CAPA-GPU-02', 2, 11050.0)], 'variacion_vs_estandar': 700.0, 'stock_restante_almacen': 6}
+[Caso 2 - Entrada con alerta de sobrecosto]: {'aprobado': True, 'estado': 'APLICADO', 'folio': 'MOV-1002', 'id_capa': 'CAPA-SSD-11', 'costo_total': 16200.0, 'nuevo_costo_promedio': 1462.5, 'alerta': 'ALERTA_SOBRECOSTO: compra supera en 20.0% el costo estandar'}
+[Caso 2 - Salida Promedio Movil]: {'aprobado': True, 'estado': 'APLICADO', 'folio': 'MOV-1003', 'metodo': 'PROMEDIO_MOVIL', 'costo_total': 11700.0, 'capas_consumidas': [('CAPA-SSD-01', 8, 1462.5)], 'variacion_vs_estandar': 240.0, 'stock_restante_almacen': 32}
+[Caso 3 - Intento edicion directa RN03]: {'aprobado': False, 'estado': 'BLOQUEADO_RN03', 'mensaje': 'el movimiento MOV-1001 es inmutable (RN03); no se permite editar cantidad a 2, debe generarse un documento de reversion'}
+[Caso 3 - Reversion inmutable RN03]: {'aprobado': True, 'estado': 'REVERTIDO_CON_DOCUMENTO', 'folio_reversion': 'REV-2001', 'folio_original': 'MOV-1001', 'monto_revertido': 63700.0, 'stock_actual_almacen': 12}
+[Caso 4 - Conteo dentro de tolerancia]: {'aprobado': True, 'estado': 'AJUSTE_APLICADO', 'folio': 'MOV-1004', 'diferencia': -1, 'desviacion_pct': 4.17, 'plan_aplicado': [('CAPA-RAM-01', 1, 1180.0)], 'monto_ajuste': 1180.0, 'nuevo_stock': 23}
+[Caso 4 - Conteo escalado a supervision]: {'aprobado': False, 'estado': 'ESCALADO_SUPERVISION', 'sku': 'GPU-RTX-4070', 'almacen': 'ALM-CENTRAL', 'stock_sistema': 12, 'cantidad_contada': 9, 'diferencia': -3, 'desviacion_pct': 25.0, 'plan_propuesto': [('CAPA-GPU-01', 3, 10400.0)], 'monto_estimado': 31200.0, 'mensaje': 'diferencia de 25.0% supera tolerancia (5.0%); requiere aprobacion de supervisor'}
+[Caso 5 - Validacion contable ID03]: {'aprobado': False, 'estado': 'ROLLBACK_ID03', 'mensaje': 'DESCUADRE_ID03: cargo (1180.0) distinto de abono (900.0)'}
+[Modo local sin servidor Neo4j activo]
+
+=== PRUEBAS UNITARIAS (unittest -v) ===
+python : test_01_salida_fifo_consume_capas_por_antiguedad 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+En línea: 6 Carácter: 9
++ $out2 = python -m unittest Inventario/178991/test_agente_valuacion_17 ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_salida_...entario) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_entrada_recalcula_promedio_movil_y_alerta_sobrecosto 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+test_03_bloquea_edicion_directa_y_aplica_reversion_inmutable_rn03 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+test_04_rechaza_articulo_inexistente_inactivo_y_stock_negativo_id01 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+test_05_rollback_si_poliza_contable_esta_descuadrada_id03 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+test_06_conciliacion_conteo_fisico_aplica_o_escala_segun_tolerancia 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+test_07_archivo_cypher_contiene_modelo_y_consultas 
+(Inventario.178991.test_agente_valuacion_178991.TestAgenteValuacionInventario) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

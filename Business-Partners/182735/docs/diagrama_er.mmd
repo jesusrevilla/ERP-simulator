@@ -1,0 +1,118 @@
+erDiagram
+    partner_groups ||--o{ business_partners : agrupa
+    currencies ||--o{ business_partners : moneda
+    payment_terms ||--o{ business_partners : condiciones
+    currencies ||--o{ exchange_rates : tipo_cambio
+    business_partners ||--o{ partner_addresses : tiene
+    business_partners ||--o{ partner_contacts : tiene
+    business_partners ||--o{ supplier_item_rules : "surte (V)"
+    supplier_item_rules ||--o{ supplier_certificates : "CoA por lote"
+    supplier_item_rules ||--o{ purchase_orders : "condiciona"
+    business_partners ||--o{ purchase_orders : recibe
+    business_partners ||--o{ customer_packaging_specs : "especifica (C)"
+    business_partners ||--o{ customer_orders : "coloca (C)"
+    partner_addresses ||--o{ customer_orders : "ship_to"
+    customer_orders ||--|{ customer_order_lines : contiene
+    business_partners ||--o{ document_attempts : "bitácora"
+
+    business_partners {
+        varchar card_code PK "BP-C|V|L-000"
+        varchar card_name
+        char card_type "C V L"
+        varchar tax_id "RFC"
+        smallint group_code FK
+        char currency_code FK
+        varchar terms_code FK
+        numeric credit_limit
+        numeric account_balance
+        varchar status "ACTIVE INACTIVE"
+        boolean blocked_all
+        boolean blocked_sales
+        boolean blocked_purchases
+        varchar block_reason
+        date valid_from
+        date valid_to
+    }
+    supplier_item_rules {
+        serial rule_id PK
+        varchar card_code FK
+        varchar item_code
+        boolean is_preferred
+        smallint lead_time_days
+        int moq
+        int order_multiple
+        numeric unit_price
+        boolean requires_coa
+    }
+    supplier_certificates {
+        serial coa_id PK
+        varchar card_code FK
+        varchar item_code FK
+        varchar lot_number
+        varchar coa_status
+        varchar reviewed_by
+    }
+    purchase_orders {
+        serial po_id PK
+        varchar card_code FK
+        varchar item_code FK
+        int quantity
+        date planned_release_date
+        date expected_delivery
+        date received_date
+        varchar po_status
+        varchar source "MANUAL MRP"
+        int mrp_recommendation_id
+    }
+    customer_orders {
+        varchar customer_order_id PK
+        varchar card_code FK
+        int ship_to_address_id FK
+        date delivery_window_start
+        date delivery_window_end
+        varchar order_status
+        numeric total_amount
+    }
+    customer_order_lines {
+        varchar customer_order_id PK
+        smallint line_no PK
+        varchar item_code
+        int quantity
+        numeric unit_price
+        numeric line_total "generada"
+    }
+    partner_addresses {
+        serial address_id PK
+        varchar card_code FK
+        varchar address_type "BILL_TO SHIP_TO"
+        varchar postal_code
+        boolean is_default
+    }
+    partner_contacts {
+        serial contact_id PK
+        varchar card_code FK
+        varchar full_name
+        varchar email
+        boolean is_primary
+    }
+    customer_packaging_specs {
+        serial spec_id PK
+        varchar card_code FK
+        varchar item_code
+        varchar packaging_type
+        int units_per_package
+    }
+    document_attempts {
+        bigserial attempt_id PK
+        varchar card_code
+        varchar doc_type
+        varchar decision
+        varchar reason
+    }
+    audit_log {
+        bigserial audit_id PK
+        varchar table_name
+        varchar record_key
+        jsonb old_data
+        jsonb new_data
+    }

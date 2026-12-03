@@ -1,0 +1,2 @@
+Nodos esperados: {"DLCertificate": 9, "DLCustomerOrder": 4, "DLItem": 5, "DLPartner": 9, "DLPurchaseOrder": 11}
+Plan de carga: 13 sentencias Cypher (no se conectó a Neo4j)

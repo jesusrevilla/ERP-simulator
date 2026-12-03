@@ -1,0 +1,514 @@
+{
+  "partners": [
+    {
+      "card_code": "BP-C-001",
+      "card_name": "Distribuidora Potosina de Cómputo S.A. de C.V.",
+      "card_type": "C",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": true,
+      "can_buy_from": false,
+      "sales_reason": "Socio elegible",
+      "purchase_reason": "Solo proveedores (V) pueden recibir órdenes de compra; BP-C-001 es tipo C",
+      "group_name": "Distribuidores nacionales"
+    },
+    {
+      "card_code": "BP-C-002",
+      "card_name": "Colegio Tecnológico de San Luis A.C.",
+      "card_type": "C",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": true,
+      "can_buy_from": false,
+      "sales_reason": "Socio elegible",
+      "purchase_reason": "Solo proveedores (V) pueden recibir órdenes de compra; BP-C-002 es tipo C",
+      "group_name": "Instituciones educativas"
+    },
+    {
+      "card_code": "BP-C-003",
+      "card_name": "Comercializadora Huasteca S.A. de C.V.",
+      "card_type": "C",
+      "status": "INACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": false,
+      "can_buy_from": false,
+      "sales_reason": "Socio inactivo",
+      "purchase_reason": "Socio inactivo",
+      "group_name": "Distribuidores nacionales"
+    },
+    {
+      "card_code": "BP-C-004",
+      "card_name": "Retail Digital del Norte S.A. de C.V.",
+      "card_type": "C",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": true,
+      "blocked_purchases": false,
+      "block_reason": "Facturas vencidas a más de 90 días",
+      "can_sell_to": false,
+      "can_buy_from": false,
+      "sales_reason": "Cliente bloqueado para ventas: Facturas vencidas a más de 90 días",
+      "purchase_reason": "Solo proveedores (V) pueden recibir órdenes de compra; BP-C-004 es tipo C",
+      "group_name": "Distribuidores nacionales"
+    },
+    {
+      "card_code": "BP-L-001",
+      "card_name": "Norte Digital S.A. de C.V.",
+      "card_type": "L",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": false,
+      "can_buy_from": false,
+      "sales_reason": "Solo clientes (C) pueden recibir pedidos de venta; BP-L-001 es tipo L",
+      "purchase_reason": "Solo proveedores (V) pueden recibir órdenes de compra; BP-L-001 es tipo L",
+      "group_name": "Prospectos empresariales"
+    },
+    {
+      "card_code": "BP-V-001",
+      "card_name": "Delta Componentes S.A. de C.V.",
+      "card_type": "V",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": false,
+      "can_buy_from": true,
+      "sales_reason": "Solo clientes (C) pueden recibir pedidos de venta; BP-V-001 es tipo V",
+      "purchase_reason": "Socio elegible",
+      "group_name": "Proveedores de hardware"
+    },
+    {
+      "card_code": "BP-V-002",
+      "card_name": "Memorias del Bajío S.A. de C.V.",
+      "card_type": "V",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": false,
+      "can_buy_from": true,
+      "sales_reason": "Solo clientes (C) pueden recibir pedidos de venta; BP-V-002 es tipo V",
+      "purchase_reason": "Socio elegible",
+      "group_name": "Proveedores de hardware"
+    },
+    {
+      "card_code": "BP-V-003",
+      "card_name": "Almacenamiento Norte S.A. de C.V.",
+      "card_type": "V",
+      "status": "ACTIVE",
+      "currency_code": "MXN",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": true,
+      "block_reason": "CoA rechazado en dos lotes consecutivos",
+      "can_sell_to": false,
+      "can_buy_from": false,
+      "sales_reason": "Solo clientes (C) pueden recibir pedidos de venta; BP-V-003 es tipo V",
+      "purchase_reason": "Proveedor bloqueado para compras: CoA rechazado en dos lotes consecutivos",
+      "group_name": "Proveedores de hardware"
+    },
+    {
+      "card_code": "BP-V-004",
+      "card_name": "Global Storage Inc.",
+      "card_type": "V",
+      "status": "ACTIVE",
+      "currency_code": "USD",
+      "blocked_all": false,
+      "blocked_sales": false,
+      "blocked_purchases": false,
+      "block_reason": null,
+      "can_sell_to": false,
+      "can_buy_from": true,
+      "sales_reason": "Solo clientes (C) pueden recibir pedidos de venta; BP-V-004 es tipo V",
+      "purchase_reason": "Socio elegible",
+      "group_name": "Proveedores extranjeros"
+    }
+  ],
+  "supplier_rules": [
+    {
+      "card_code": "BP-V-001",
+      "item_code": "CPU-RYZEN7",
+      "is_preferred": true,
+      "lead_time_days": 14,
+      "moq": 10,
+      "order_multiple": 5,
+      "unit_price": 4200.0,
+      "currency_code": "MXN",
+      "requires_coa": true
+    },
+    {
+      "card_code": "BP-V-002",
+      "item_code": "CPU-RYZEN7",
+      "is_preferred": false,
+      "lead_time_days": 21,
+      "moq": 5,
+      "order_multiple": 1,
+      "unit_price": 4350.0,
+      "currency_code": "MXN",
+      "requires_coa": true
+    },
+    {
+      "card_code": "BP-V-001",
+      "item_code": "MB-B650",
+      "is_preferred": true,
+      "lead_time_days": 10,
+      "moq": 5,
+      "order_multiple": 5,
+      "unit_price": 2800.0,
+      "currency_code": "MXN",
+      "requires_coa": true
+    },
+    {
+      "card_code": "BP-V-002",
+      "item_code": "PSU-650W",
+      "is_preferred": true,
+      "lead_time_days": 12,
+      "moq": 1,
+      "order_multiple": 50,
+      "unit_price": 1100.0,
+      "currency_code": "MXN",
+      "requires_coa": false
+    },
+    {
+      "card_code": "BP-V-001",
+      "item_code": "RAM-16DDR5",
+      "is_preferred": true,
+      "lead_time_days": 7,
+      "moq": 20,
+      "order_multiple": 10,
+      "unit_price": 900.0,
+      "currency_code": "MXN",
+      "requires_coa": true
+    },
+    {
+      "card_code": "BP-V-002",
+      "item_code": "RAM-16DDR5",
+      "is_preferred": false,
+      "lead_time_days": 5,
+      "moq": 50,
+      "order_multiple": 25,
+      "unit_price": 870.0,
+      "currency_code": "MXN",
+      "requires_coa": true
+    },
+    {
+      "card_code": "BP-V-003",
+      "item_code": "SSD-1TB",
+      "is_preferred": true,
+      "lead_time_days": 10,
+      "moq": 10,
+      "order_multiple": 10,
+      "unit_price": 1300.0,
+      "currency_code": "MXN",
+      "requires_coa": true
+    },
+    {
+      "card_code": "BP-V-004",
+      "item_code": "SSD-1TB",
+      "is_preferred": false,
+      "lead_time_days": 25,
+      "moq": 50,
+      "order_multiple": 50,
+      "unit_price": 68.0,
+      "currency_code": "USD",
+      "requires_coa": true
+    }
+  ],
+  "certificates": [
+    {
+      "coa_id": 1,
+      "card_code": "BP-V-001",
+      "item_code": "CPU-RYZEN7",
+      "lot_number": "L-CPU-001",
+      "coa_status": "APPROVED",
+      "issued_at": "2026-08-12"
+    },
+    {
+      "coa_id": 2,
+      "card_code": "BP-V-001",
+      "item_code": "RAM-16DDR5",
+      "lot_number": "L-RAM-001",
+      "coa_status": "APPROVED",
+      "issued_at": "2026-08-26"
+    },
+    {
+      "coa_id": 3,
+      "card_code": "BP-V-001",
+      "item_code": "CPU-RYZEN7",
+      "lot_number": "L-CPU-002",
+      "coa_status": "APPROVED",
+      "issued_at": "2026-10-06"
+    },
+    {
+      "coa_id": 4,
+      "card_code": "BP-V-001",
+      "item_code": "MB-B650",
+      "lot_number": "L-MB-001",
+      "coa_status": "PENDING",
+      "issued_at": "2026-10-22"
+    },
+    {
+      "coa_id": 5,
+      "card_code": "BP-V-002",
+      "item_code": "CPU-RYZEN7",
+      "lot_number": "L-CPU-101",
+      "coa_status": "APPROVED",
+      "issued_at": "2026-08-30"
+    },
+    {
+      "coa_id": 6,
+      "card_code": "BP-V-002",
+      "item_code": "RAM-16DDR5",
+      "lot_number": "L-RAM-101",
+      "coa_status": "REJECTED",
+      "issued_at": "2026-09-18"
+    },
+    {
+      "coa_id": 7,
+      "card_code": "BP-V-003",
+      "item_code": "SSD-1TB",
+      "lot_number": "L-SSD-001",
+      "coa_status": "REJECTED",
+      "issued_at": "2026-09-08"
+    },
+    {
+      "coa_id": 8,
+      "card_code": "BP-V-003",
+      "item_code": "SSD-1TB",
+      "lot_number": "L-SSD-002",
+      "coa_status": "REJECTED",
+      "issued_at": "2026-10-17"
+    },
+    {
+      "coa_id": 9,
+      "card_code": "BP-V-004",
+      "item_code": "SSD-1TB",
+      "lot_number": "L-SSD-901",
+      "coa_status": "APPROVED",
+      "issued_at": "2026-10-18"
+    }
+  ],
+  "customer_orders": [
+    {
+      "customer_order_id": "SO-0001",
+      "card_code": "BP-C-002",
+      "order_status": "OPEN",
+      "delivery_window_start": "2026-11-29",
+      "delivery_window_end": "2026-12-02",
+      "total_amount": 190000.0,
+      "currency_code": "MXN",
+      "delivery_risk": "EN_RIESGO"
+    },
+    {
+      "customer_order_id": "SO-0002",
+      "card_code": "BP-C-002",
+      "order_status": "OPEN",
+      "delivery_window_start": "2026-12-22",
+      "delivery_window_end": "2026-12-27",
+      "total_amount": 63000.0,
+      "currency_code": "MXN",
+      "delivery_risk": "A_TIEMPO"
+    },
+    {
+      "customer_order_id": "SO-0003",
+      "card_code": "BP-C-002",
+      "order_status": "IN_PRODUCTION",
+      "delivery_window_start": "2026-11-17",
+      "delivery_window_end": "2026-11-24",
+      "total_amount": 47500.0,
+      "currency_code": "MXN",
+      "delivery_risk": "VENCIDO"
+    },
+    {
+      "customer_order_id": "SO-0004",
+      "card_code": "BP-C-003",
+      "order_status": "DELIVERED",
+      "delivery_window_start": "2026-05-21",
+      "delivery_window_end": "2026-05-26",
+      "total_amount": 39000.0,
+      "currency_code": "MXN",
+      "delivery_risk": "CERRADO"
+    }
+  ],
+  "order_lines": [
+    {
+      "customer_order_id": "SO-0001",
+      "line_no": 1,
+      "item_code": "CPU-RYZEN7",
+      "quantity": 20,
+      "unit_price": 6500.0
+    },
+    {
+      "customer_order_id": "SO-0001",
+      "line_no": 2,
+      "item_code": "RAM-16DDR5",
+      "quantity": 40,
+      "unit_price": 1500.0
+    },
+    {
+      "customer_order_id": "SO-0002",
+      "line_no": 1,
+      "item_code": "SSD-1TB",
+      "quantity": 30,
+      "unit_price": 2100.0
+    },
+    {
+      "customer_order_id": "SO-0003",
+      "line_no": 1,
+      "item_code": "PSU-650W",
+      "quantity": 25,
+      "unit_price": 1900.0
+    },
+    {
+      "customer_order_id": "SO-0004",
+      "line_no": 1,
+      "item_code": "MB-B650",
+      "quantity": 10,
+      "unit_price": 3900.0
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_id": 1,
+      "card_code": "BP-V-001",
+      "item_code": "CPU-RYZEN7",
+      "quantity": 20,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-08-13",
+      "received_date": "2026-08-12",
+      "on_time": true
+    },
+    {
+      "po_id": 2,
+      "card_code": "BP-V-001",
+      "item_code": "RAM-16DDR5",
+      "quantity": 40,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-08-26",
+      "received_date": "2026-08-26",
+      "on_time": true
+    },
+    {
+      "po_id": 3,
+      "card_code": "BP-V-001",
+      "item_code": "CPU-RYZEN7",
+      "quantity": 15,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-10-02",
+      "received_date": "2026-10-06",
+      "on_time": false
+    },
+    {
+      "po_id": 4,
+      "card_code": "BP-V-001",
+      "item_code": "MB-B650",
+      "quantity": 10,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-10-23",
+      "received_date": "2026-10-22",
+      "on_time": true
+    },
+    {
+      "po_id": 5,
+      "card_code": "BP-V-002",
+      "item_code": "CPU-RYZEN7",
+      "quantity": 8,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-08-30",
+      "received_date": "2026-08-30",
+      "on_time": true
+    },
+    {
+      "po_id": 6,
+      "card_code": "BP-V-002",
+      "item_code": "RAM-16DDR5",
+      "quantity": 50,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-09-13",
+      "received_date": "2026-09-18",
+      "on_time": false
+    },
+    {
+      "po_id": 7,
+      "card_code": "BP-V-002",
+      "item_code": "PSU-650W",
+      "quantity": 100,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-10-10",
+      "received_date": "2026-10-17",
+      "on_time": false
+    },
+    {
+      "po_id": 8,
+      "card_code": "BP-V-003",
+      "item_code": "SSD-1TB",
+      "quantity": 30,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-09-08",
+      "received_date": "2026-09-08",
+      "on_time": true
+    },
+    {
+      "po_id": 9,
+      "card_code": "BP-V-003",
+      "item_code": "SSD-1TB",
+      "quantity": 20,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-10-18",
+      "received_date": "2026-10-17",
+      "on_time": true
+    },
+    {
+      "po_id": 10,
+      "card_code": "BP-V-004",
+      "item_code": "SSD-1TB",
+      "quantity": 100,
+      "po_status": "RECEIVED",
+      "source": "MANUAL",
+      "expected_delivery": "2026-10-18",
+      "received_date": "2026-10-18",
+      "on_time": true
+    },
+    {
+      "po_id": 11,
+      "card_code": "BP-V-001",
+      "item_code": "RAM-16DDR5",
+      "quantity": 30,
+      "po_status": "OPEN",
+      "source": "MANUAL",
+      "expected_delivery": "2026-12-04",
+      "received_date": null,
+      "on_time": false
+    }
+  ]
+}

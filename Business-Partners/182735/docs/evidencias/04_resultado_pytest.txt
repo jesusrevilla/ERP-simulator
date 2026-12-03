@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/iso
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 12 items
+
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_snapshot_tiene_todas_las_secciones PASSED [  8%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_items_sin_repetir_y_ordenados PASSED [ 16%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_plan_empieza_con_constraints_y_reset PASSED [ 25%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_plan_sin_reset PASSED [ 33%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_todas_las_cargas_usan_scope_y_unwind PASSED [ 41%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_seccion_faltante_lanza_error PASSED [ 50%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_conteos_esperados PASSED [ 58%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_proveedor_bloqueado_viene_marcado PASSED [ 66%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_un_solo_preferente_por_articulo PASSED [ 75%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_cli_offline_dry_run PASSED [ 83%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_archivo_cypher_se_separa_en_8_consultas PASSED [ 91%]
+Business-Partners/182735/tests/test_bp_graph_182735.py::test_tipos_convertibles PASSED [100%]
+
+============================== 12 passed in 0.04s ==============================

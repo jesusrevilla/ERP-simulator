@@ -1,0 +1,60 @@
+SET
+BEGIN
+SET
+
+================ RESULTADOS DE PRUEBAS - 182735 ================
+ id  | resultado |                                  prueba                                   |                                                    detalle                                                     
+-----+-----------+---------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------
+ U01 | PASS      | CardCode duplicado se rechaza                                             | [23505] duplicate key value violates unique constraint "business_partners_pkey"
+ U02 | PASS      | RFC (tax_id) obligatorio                                                  | [23502] null value in column "tax_id" of relation "business_partners" violates not-null constraint
+ U03 | PASS      | RFC con formato inválido se rechaza                                       | [23514] new row for relation "business_partners" violates check constraint "business_partners_tax_id_check"
+ U04 | PASS      | Grupo inexistente viola la llave foránea                                  | [23503] insert or update on table "business_partners" violates foreign key constraint "business_partners_group
+ U05 | PASS      | Un Lead no puede tener límite de crédito                                  | [23514] new row for relation "business_partners" violates check constraint "ck_bp_lead_without_credit"
+ U06 | PASS      | Bloqueo sin motivo se rechaza                                             | [23514] new row for relation "business_partners" violates check constraint "ck_bp_block_reason"
+ U07 | PASS      | Solo un proveedor preferente por artículo                                 | [23505] duplicate key value violates unique constraint "ux_rule_one_preferred"
+ U08 | PASS      | Regla de compra solo para proveedores (V)                                 | [23514] La tabla supplier_item_rules requiere un socio tipo V, pero BP-C-001 es tipo C
+ U09 | PASS      | Solo una dirección predeterminada por tipo                                | [23505] duplicate key value violates unique constraint "ux_addr_one_default"
+ U10 | PASS      | Código postal mexicano de 5 dígitos                                       | [23514] new row for relation "partner_addresses" violates check constraint "ck_addr_cp_mx"
+ U11 | PASS      | Correo de contacto con formato inválido                                   | [23514] new row for relation "partner_contacts" violates check constraint "partner_contacts_email_check"
+ U12 | PASS      | CoA aprobado exige revisor y fecha                                        | [23514] new row for relation "supplier_certificates" violates check constraint "ck_coa_review"
+ U13 | PASS      | Ventana de entrega con fin antes del inicio                               | [23514] new row for relation "customer_orders" violates check constraint "ck_so_window"
+ U14 | PASS      | Dirección de entrega de otro socio se rechaza                             | [23503] insert or update on table "customer_orders" violates foreign key constraint "fk_so_ship_to"
+ U15 | PASS      | No se borra un socio con historial de documentos                          | [23503] update or delete on table "business_partners" violates foreign key constraint "customer_orders_card_co
+ U16 | PASS      | Cambio de tipo Proveedor -> Cliente prohibido                             | [23514] Cambio de tipo V -> C no permitido para BP-V-002; solo Lead -> Cliente
+ F01 | PASS      | BP-01: crédito excedido (8,500 + 2,500 > 10,000) bloquea la línea         | [23514] Línea 1 del pedido SO-9100 rechazada: Límite de crédito excedido: exposición 11000.00 > límite 10000.0
+ F02 | PASS      | Dentro del crédito (8,500 + 1,000) sí se acepta y el total se recalcula   | total=1000.00
+ F03 | PASS      | La exposición ahora incluye el pedido abierto                             | exposure=9500.00 available=500.00
+ F04 | PASS      | Cliente bloqueado para ventas no recibe pedidos                           | [23514] Pedido SO-9101 rechazado: Cliente bloqueado para ventas: Facturas vencidas a más de 90 días
+ F05 | PASS      | Cliente inactivo no recibe pedidos                                        | [23514] Pedido SO-9102 rechazado: Socio inactivo
+ F06 | PASS      | Moneda del pedido distinta a la del cliente                               | [23514] Pedido SO-9103 rechazado: Moneda USD distinta a la del socio (MXN)
+ F07 | PASS      | Un Lead no puede recibir pedidos de venta                                 | [23514] Pedido SO-9104 rechazado: Solo clientes (C) pueden recibir pedidos de venta; BP-L-001 es tipo L
+ F08 | PASS      | Un pedido en producción ya no admite líneas                               | [23514] El pedido SO-0003 está en estado IN_PRODUCTION y ya no admite cambios
+ F09 | PASS      | Lead convertido a Cliente conserva direcciones y contactos                | tipo=C, 2 direcciones, 1 contacto
+ F10 | PASS      | El cliente convertido ya puede recibir pedidos                            | SO-9105 creado
+ F11 | PASS      | Un Cliente no puede regresar a Lead                                       | [23514] Cambio de tipo C -> L no permitido para BP-L-001; solo Lead -> Cliente
+ F12 | PASS      | BP-SUPP-01: se necesitan 15 y el múltiplo es 50 -> sugiere 50             | BP-V-002 x 50
+ F13 | PASS      | Lead time: liberación = necesidad - 14 días; 23 piezas -> 25 (múltiplo 5) | BP-V-001 x 25 liberar 2026-12-14
+ F14 | PASS      | Preferente bloqueado -> usa alternativo elegible (BP-V-004, MOQ 50)       | Alternativo: el preferente BP-V-003 no es elegible (Proveedor bloqueado para compras: CoA rechazado en dos lot
+ F15 | PASS      | Orden de compra a proveedor bloqueado se rechaza                          | [23514] Orden de compra rechazada: Proveedor bloqueado para compras: CoA rechazado en dos lotes consecutivos
+ F16 | PASS      | Orden de compra debajo del MOQ se rechaza                                 | [23514] Cantidad 5 menor al MOQ 10 de BP-V-001 para CPU-RYZEN7
+ F17 | PASS      | Orden de compra que no es múltiplo se rechaza                             | [23514] Cantidad 12 no es múltiplo de 5 (BP-V-001/CPU-RYZEN7)
+ F18 | PASS      | Orden de compra sin regla proveedor-artículo se rechaza                   | [23503] El proveedor BP-V-004 no tiene regla de compra para CPU-RYZEN7
+ F19 | PASS      | MRP genera OC heredando precio y fecha esperada del acuerdo               | OC 16
+ F20 | PASS      | BP-SUPP-03: lote sin CoA aprobado no se libera; con CoA aprobado sí       | L-MB-001 retenido, L-CPU-001 liberado, PSU sin CoA requerido
+ T01 | PASS      | La auditoría guarda valor anterior y nuevo                                | credit_limit 10000 -> 12000
+ T02 | PASS      | Intento rechazado queda registrado con su motivo                          | Cliente bloqueado para ventas: Facturas vencidas a más de 90 días
+ T03 | PASS      | Vista de riesgo detecta pedido vencido y en riesgo                        | SO-0003 VENCIDO, SO-0001 EN_RIESGO
+ T04 | PASS      | Scorecard: BP-V-001 tiene 75% de puntualidad                              | on_time_pct=75.0
+ I01 | PASS      | Recomendación válida del MRP -> OC aprobada                               | Orden de compra generada
+ I02 | PASS      | Recomendación con proveedor bloqueado -> rechazada                        | Proveedor bloqueado para compras: CoA rechazado en dos lotes consecutivos
+ I03 | PASS      | Recomendación debajo del MOQ -> rechazada                                 | Cantidad menor al MOQ (20)
+ I04 | PASS      | supplier_code sin CardCode -> rechazada                                   | supplier_code no existe como CardCode
+(44 rows)
+
+ total | aprobadas | fallidas 
+-------+-----------+----------
+    44 |        44 |        0
+(1 row)
+
+DO
+ROLLBACK

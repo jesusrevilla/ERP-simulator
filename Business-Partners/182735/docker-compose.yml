@@ -1,0 +1,27 @@
+# Entorno local del componente 182735 (PostgreSQL 16 + Neo4j 5)
+# Uso (desde esta carpeta):  docker compose up -d   y luego   bash ejecutar_todo.sh
+services:
+  postgres-bp:
+    image: postgres:16
+    container_name: bp182735_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: erp_bp
+    ports:
+      - "5433:5432"          # 5433 para no chocar con el docker-compose de la raíz
+    volumes:
+      - ./:/workspace/182735:ro          # solo la carpeta del componente
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 20
+
+  neo4j-bp:
+    image: neo4j:5.26-community
+    container_name: bp182735_neo4j
+    environment:
+      NEO4J_AUTH: neo4j/password
+    ports:
+      - "7474:7474"          # Neo4j Browser: http://localhost:7474
+      - "7687:7687"

@@ -1,0 +1,87 @@
+== Objetos creados en el esquema bp (182735)
+   tipo    | total 
+-----------+-------
+ Secuencia |     8
+ Tabla     |    15
+ Vista     |     7
+ Índice    |    38
+(4 rows)
+
+     tipo      | count 
+---------------+-------
+ Procedimiento |     1
+ Función       |    14
+(2 rows)
+
+  tipo   | count 
+---------+-------
+ Trigger |    14
+(1 row)
+
+        tipo        | count 
+--------------------+-------
+ Restricción CHECK  |    42
+ Restricción FK     |    18
+ Restricción PK     |    15
+ Restricción UNIQUE |     7
+(4 rows)
+
+== Tablas y número de registros de prueba
+          tabla           | registros 
+--------------------------+-----------
+ audit_log                |        49
+ business_partners        |         9
+ currencies               |         2
+ customer_order_lines     |         5
+ customer_orders          |         4
+ customer_packaging_specs |         3
+ document_attempts        |         3
+ exchange_rates           |         2
+ partner_addresses        |        11
+ partner_contacts         |         7
+ partner_groups           |         5
+ payment_terms            |         4
+ purchase_orders          |        11
+ supplier_certificates    |         9
+ supplier_item_rules      |         8
+(15 rows)
+
+== Funciones y procedimientos
+            nombre             |   tipo    
+-------------------------------+-----------
+ fn_approve_mrp_recommendation | FUNCTION
+ fn_attempt_document           | FUNCTION
+ fn_audit                      | FUNCTION
+ fn_check_partner_eligibility  | FUNCTION
+ fn_create_po_from_mrp         | FUNCTION
+ fn_guard_card_type            | FUNCTION
+ fn_guard_customer_order       | FUNCTION
+ fn_guard_order_line           | FUNCTION
+ fn_guard_purchase_order       | FUNCTION
+ fn_is_lot_released            | FUNCTION
+ fn_recalc_order_total         | FUNCTION
+ fn_require_partner_type       | FUNCTION
+ fn_set_updated_at             | FUNCTION
+ fn_suggest_purchase           | FUNCTION
+ sp_convert_lead               | PROCEDURE
+(15 rows)
+
+== Triggers
+          tabla           |      trigger_name       
+--------------------------+-------------------------
+ business_partners        | trg_audit_bp
+ business_partners        | trg_bp_guard_type
+ business_partners        | trg_bp_updated_at
+ customer_order_lines     | trg_sol_guard
+ customer_order_lines     | trg_sol_recalc
+ customer_orders          | trg_audit_so
+ customer_orders          | trg_so_guard
+ customer_orders          | trg_so_updated_at
+ customer_packaging_specs | trg_specs_customer_only
+ purchase_orders          | trg_audit_po
+ purchase_orders          | trg_po_guard
+ supplier_certificates    | trg_audit_coa
+ supplier_item_rules      | trg_audit_rules
+ supplier_item_rules      | trg_rules_supplier_only
+(14 rows)
+

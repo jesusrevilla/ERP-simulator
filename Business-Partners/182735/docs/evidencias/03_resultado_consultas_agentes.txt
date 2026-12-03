@@ -1,0 +1,102 @@
+SET
+Null display is "-".
+== Q1. Elegibilidad de un pedido de venta (prueba BP-01)
+ is_allowed |                                                decision_reason                                                 
+------------+----------------------------------------------------------------------------------------------------------------
+ f          | Límite de crédito excedido: exposición 11000.00 > límite 10000.00 (saldo 8500.00 + abiertos 0.00 + nuevo 2500)
+(1 row)
+
+== Q2. Sugerencia de compra para el MRP (preferente bloqueado -> alternativo)
+ card_code | suggested_qty | release_date | expected_delivery | total_amount | currency_code |                                                        selection_reason                                                        
+-----------+---------------+--------------+-------------------+--------------+---------------+--------------------------------------------------------------------------------------------------------------------------------
+ BP-V-004  |            50 | 2026-12-03   | 2026-12-28        |      3400.00 | USD           | Alternativo: el preferente BP-V-003 no es elegible (Proveedor bloqueado para compras: CoA rechazado en dos lotes consecutivos)
+(1 row)
+
+== Q3. Riesgo de abastecimiento por artículo
+ item_code  | suppliers_total | suppliers_eligible | preferred_supplier | preferred_available | sourcing_risk 
+------------+-----------------+--------------------+--------------------+---------------------+---------------
+ MB-B650    |               1 |                  1 | BP-V-001           | t                   | FUENTE_UNICA
+ PSU-650W   |               1 |                  1 | BP-V-002           | t                   | FUENTE_UNICA
+ SSD-1TB    |               2 |                  1 | BP-V-003           | f                   | FUENTE_UNICA
+ CPU-RYZEN7 |               2 |                  2 | BP-V-001           | t                   | MULTIFUENTE
+ RAM-16DDR5 |               2 |                  2 | BP-V-001           | t                   | MULTIFUENTE
+(5 rows)
+
+== Q4. Ranking de proveedores (puntualidad 60% + calidad CoA 40%)
+ ranking | card_code |             card_name             | received_pos | on_time_pct | avg_delay_days | coa_approval_pct | pending_coa | supplier_score | is_blocked 
+---------+-----------+-----------------------------------+--------------+-------------+----------------+------------------+-------------+----------------+------------
+       1 | BP-V-004  | Global Storage Inc.               |            1 |       100.0 |            0.0 |            100.0 |           0 |          100.0 | f
+       2 | BP-V-001  | Delta Componentes S.A. de C.V.    |            4 |        75.0 |            1.0 |            100.0 |           1 |           85.0 | f
+       3 | BP-V-003  | Almacenamiento Norte S.A. de C.V. |            2 |       100.0 |            0.0 |              0.0 |           0 |           60.0 | t
+       4 | BP-V-002  | Memorias del Bajío S.A. de C.V.   |            3 |        33.3 |            4.0 |             50.0 |           0 |           40.0 | f
+(4 rows)
+
+== Q5. Clientes con uso de crédito >= 80%
+ card_code |                   card_name                    | credit_limit | exposure  | available_credit | pct_used 
+-----------+------------------------------------------------+--------------+-----------+------------------+----------
+ BP-C-004  | Retail Digital del Norte S.A. de C.V.          |     80000.00 |  95000.00 |        -15000.00 |    118.8
+ BP-C-001  | Distribuidora Potosina de Cómputo S.A. de C.V. |     10000.00 |   8500.00 |          1500.00 |     85.0
+ BP-C-002  | Colegio Tecnológico de San Luis A.C.           |    500000.00 | 420500.00 |         79500.00 |     84.1
+(3 rows)
+
+== Q6. Pedidos abiertos por riesgo de entrega
+ customer_order_id |              card_name               | order_status  | delivery_window_start | delivery_window_end | days_to_window_end | delivery_risk | total_amount 
+-------------------+--------------------------------------+---------------+-----------------------+---------------------+--------------------+---------------+--------------
+ SO-0003           | Colegio Tecnológico de San Luis A.C. | IN_PRODUCTION | 2026-11-18            | 2026-11-25          |                 -3 | VENCIDO       |     47500.00
+ SO-0001           | Colegio Tecnológico de San Luis A.C. | OPEN          | 2026-11-30            | 2026-12-03          |                  5 | EN_RIESGO     |    190000.00
+ SO-0002           | Colegio Tecnológico de San Luis A.C. | OPEN          | 2026-12-23            | 2026-12-28          |                 30 | A_TIEMPO      |     63000.00
+(3 rows)
+
+== Q7. Lotes retenidos por CoA
+ card_code |             card_name             | item_code  | lot_number | coa_status | days_waiting 
+-----------+-----------------------------------+------------+------------+------------+--------------
+ BP-V-001  | Delta Componentes S.A. de C.V.    | MB-B650    | L-MB-001   | PENDING    |           36
+ BP-V-003  | Almacenamiento Norte S.A. de C.V. | SSD-1TB    | L-SSD-001  | REJECTED   |           80
+ BP-V-002  | Memorias del Bajío S.A. de C.V.   | RAM-16DDR5 | L-RAM-101  | REJECTED   |           70
+ BP-V-003  | Almacenamiento Norte S.A. de C.V. | SSD-1TB    | L-SSD-002  | REJECTED   |           41
+(4 rows)
+
+== Q8. Líneas abiertas con especificación de empaque del cliente
+ customer_order_id | card_code | item_code  | quantity |        packaging_type        | units_per_package | packages_needed |                labeling                
+-------------------+-----------+------------+----------+------------------------------+-------------------+-----------------+----------------------------------------
+ SO-0001           | BP-C-002  | CPU-RYZEN7 |       20 | Caja individual antiestática |                 1 |              20 | Etiqueta con número de inventario CTSL
+ SO-0001           | BP-C-002  | RAM-16DDR5 |       40 | Blíster                      |                 2 |              20 | -
+ SO-0002           | BP-C-002  | SSD-1TB    |       30 | -                            |                 - |               - | -
+ SO-0003           | BP-C-002  | PSU-650W   |       25 | -                            |                 - |               - | -
+(4 rows)
+
+== Q9. Cambios auditados en socios (bloqueos, estatus, crédito)
+     changed_at      | record_key | changed_by | status_before | status_after | blocked_purchases |              block_reason               
+---------------------+------------+------------+---------------+--------------+-------------------+-----------------------------------------
+ 2026-11-28 21:09:58 | BP-C-003   | postgres   | ACTIVE        | INACTIVE     | false             | -
+ 2026-11-28 21:09:58 | BP-V-003   | postgres   | ACTIVE        | ACTIVE       | true              | CoA rechazado en dos lotes consecutivos
+(2 rows)
+
+== Q10. Bitácora de decisiones (documentos permitidos / rechazados)
+ card_code |    doc_type    | decision | total |                                last_reason                                
+-----------+----------------+----------+-------+---------------------------------------------------------------------------
+ BP-V-003  | PURCHASE_ORDER | REJECTED |     1 | Proveedor bloqueado para compras: CoA rechazado en dos lotes consecutivos
+ BP-C-004  | SALES_ORDER    | REJECTED |     1 | Cliente bloqueado para ventas: Facturas vencidas a más de 90 días
+ BP-C-002  | SALES_ORDER    | ALLOWED  |     1 | Socio elegible
+(3 rows)
+
+== Q11. Recomendaciones del MRP validadas contra el CardCode (si existen)
+ recommendation_id | item_code  | supplier_code | suggested_quantity | status  | can_convert |                            validation_message                             
+-------------------+------------+---------------+--------------------+---------+-------------+---------------------------------------------------------------------------
+                 1 | CPU-RYZEN7 | BP-V-001      |                 25 | pending | t           | Lista para convertirse en orden de compra
+                 2 | RAM-16DDR5 | BP-V-001      |                 15 | pending | f           | Cantidad menor al MOQ (20)
+                 3 | SSD-1TB    | BP-V-003      |                 30 | pending | f           | Proveedor bloqueado para compras: CoA rechazado en dos lotes consecutivos
+                 4 | PSU-650W   | PROV-X99      |                 50 | pending | f           | supplier_code no existe como CardCode
+(4 rows)
+
+== Q12. Plan de ejecución de la consulta de crédito (usa ix_so_card_open)
+SET
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Index Only Scan using ix_so_card_open on customer_orders (actual rows=3 loops=1)
+         Index Cond: (card_code = 'BP-C-002'::text)
+         Heap Fetches: 3
+(4 rows)
+
+RESET

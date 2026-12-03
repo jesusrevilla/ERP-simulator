@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Diagrama BPMN AS-IS: Gestión de Despacho y Picking (proceso actual, manual) -->
+<!-- Proyecto Integrador ERP Inteligente - Issue #220 - Matrícula 181662 -->
+<!-- Fuente: Plan de Trabajo, issue #220, sección "Flujo Actual del Proceso" -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ASIS" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Muse" exporterVersion="1.0">
+  <bpmn:process id="ProcesoDespachoASIS" name="Gestión de Despacho y Picking - AS-IS" isExecutable="false">
+    <bpmn:startEvent id="evt_inicio" name="Pedido de venta confirmado">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="t_imprimir" name="Imprimir lista de artículos (Supervisor)">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_recolectar" name="Recorrer almacén y recolectar artículos (Surtidor)">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_ubicacion" name="¿Producto en ubicación indicada?">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_buscar" name="Regresar a preguntar o buscar en otros pasillos (Surtidor)">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_entregar" name="Entregar material en mesa de embalaje (Surtidor)">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_verificar" name="Verificar visualmente contra hoja impresa (Despachador)">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_verificacion" name="¿Surtido correcto?">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_empacar" name="Empacar mercancía y elaborar nota de envío manual (Despachador)">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="evt_fin" name="Pedido despachado">
+      <bpmn:incoming>f11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="evt_inicio" targetRef="t_imprimir" />
+    <bpmn:sequenceFlow id="f2" sourceRef="t_imprimir" targetRef="t_recolectar" />
+    <bpmn:sequenceFlow id="f3" sourceRef="t_recolectar" targetRef="g_ubicacion" />
+    <bpmn:sequenceFlow id="f4" name="Sí" sourceRef="g_ubicacion" targetRef="t_entregar" />
+    <bpmn:sequenceFlow id="f5" name="No" sourceRef="g_ubicacion" targetRef="t_buscar" />
+    <bpmn:sequenceFlow id="f6" sourceRef="t_buscar" targetRef="t_recolectar" />
+    <bpmn:sequenceFlow id="f7" sourceRef="t_entregar" targetRef="t_verificar" />
+    <bpmn:sequenceFlow id="f8" sourceRef="t_verificar" targetRef="g_verificacion" />
+    <bpmn:sequenceFlow id="f9" name="Sí" sourceRef="g_verificacion" targetRef="t_empacar" />
+    <bpmn:sequenceFlow id="f10" name="No" sourceRef="g_verificacion" targetRef="t_recolectar" />
+    <bpmn:sequenceFlow id="f11" sourceRef="t_empacar" targetRef="evt_fin" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ASIS">
+    <bpmndi:BPMNPlane id="BPMNPlane_ASIS" bpmnElement="ProcesoDespachoASIS">
+      <bpmndi:BPMNShape id="shape_evt_inicio" bpmnElement="evt_inicio">
+        <dc:Bounds x="30" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_imprimir" bpmnElement="t_imprimir">
+        <dc:Bounds x="100" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_recolectar" bpmnElement="t_recolectar">
+        <dc:Bounds x="280" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_g_ubicacion" bpmnElement="g_ubicacion">
+        <dc:Bounds x="460" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_buscar" bpmnElement="t_buscar">
+        <dc:Bounds x="460" y="280" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_entregar" bpmnElement="t_entregar">
+        <dc:Bounds x="560" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_verificar" bpmnElement="t_verificar">
+        <dc:Bounds x="740" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_g_verificacion" bpmnElement="g_verificacion">
+        <dc:Bounds x="920" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_empacar" bpmnElement="t_empacar">
+        <dc:Bounds x="1020" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_evt_fin" bpmnElement="evt_fin">
+        <dc:Bounds x="1200" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_f1" bpmnElement="f1">
+        <di:waypoint x="66" y="150" />
+        <di:waypoint x="100" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f2" bpmnElement="f2">
+        <di:waypoint x="230" y="150" />
+        <di:waypoint x="280" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f3" bpmnElement="f3">
+        <di:waypoint x="410" y="150" />
+        <di:waypoint x="460" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f4" bpmnElement="f4">
+        <di:waypoint x="510" y="150" />
+        <di:waypoint x="560" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f5" bpmnElement="f5">
+        <di:waypoint x="485" y="175" />
+        <di:waypoint x="485" y="315" />
+        <di:waypoint x="525" y="315" />
+        <di:waypoint x="525" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f6" bpmnElement="f6">
+        <di:waypoint x="460" y="315" />
+        <di:waypoint x="345" y="315" />
+        <di:waypoint x="345" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f7" bpmnElement="f7">
+        <di:waypoint x="690" y="150" />
+        <di:waypoint x="740" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f8" bpmnElement="f8">
+        <di:waypoint x="870" y="150" />
+        <di:waypoint x="920" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f9" bpmnElement="f9">
+        <di:waypoint x="970" y="150" />
+        <di:waypoint x="1020" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f10" bpmnElement="f10">
+        <di:waypoint x="945" y="175" />
+        <di:waypoint x="945" y="360" />
+        <di:waypoint x="345" y="360" />
+        <di:waypoint x="345" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f11" bpmnElement="f11">
+        <di:waypoint x="1150" y="150" />
+        <di:waypoint x="1200" y="150" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Diagrama BPMN TO-BE: Gestión de Despacho y Picking (proceso optimizado) -->
+<!-- Proyecto Integrador ERP Inteligente - Issue #220 - Matrícula 181662 -->
+<!-- Fuente: Plan de Trabajo, issue #220, secciones "Propuesta de Mejora" y "Objetivo" -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_TOBE" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Muse" exporterVersion="1.0">
+  <bpmn:process id="ProcesoDespachoTOBE" name="Gestión de Despacho y Picking - TO-BE" isExecutable="false">
+    <bpmn:startEvent id="evt_inicio" name="Pedido de venta confirmado">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="t_atp" name="Calcular disponibilidad ATP (RN01)">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_atp" name="¿ATP positivo?">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_backorder" name="Emitir advertencia de backorder y bloquear salida">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="evt_detenido" name="Operación detenida">
+      <bpmn:incoming>f5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="t_reservar" name="Reservar stock por ubicación: pasillo, rack, nivel (ERP)">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_agrupar" name="Agrupar pedidos por zonas y trazar ruta óptima (Agente IA)">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_recolectar" name="Ejecutar recolección con ruta optimizada (Surtidor)">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_validar" name="Validar surtido con lectura RFID y lote/serie (RN02)">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_validado" name="¿Surtido validado?">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="t_corregir" name="Corregir surtido">
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="t_rebajar" name="Rebajar existencias en tiempo real y generar documentos de salida (ERP)">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="evt_fin" name="Pedido despachado">
+      <bpmn:incoming>f13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="evt_inicio" targetRef="t_atp" />
+    <bpmn:sequenceFlow id="f2" sourceRef="t_atp" targetRef="g_atp" />
+    <bpmn:sequenceFlow id="f3" name="Sí" sourceRef="g_atp" targetRef="t_reservar" />
+    <bpmn:sequenceFlow id="f4" name="No" sourceRef="g_atp" targetRef="t_backorder" />
+    <bpmn:sequenceFlow id="f5" sourceRef="t_backorder" targetRef="evt_detenido" />
+    <bpmn:sequenceFlow id="f6" sourceRef="t_reservar" targetRef="t_agrupar" />
+    <bpmn:sequenceFlow id="f7" sourceRef="t_agrupar" targetRef="t_recolectar" />
+    <bpmn:sequenceFlow id="f8" sourceRef="t_recolectar" targetRef="t_validar" />
+    <bpmn:sequenceFlow id="f9" sourceRef="t_validar" targetRef="g_validado" />
+    <bpmn:sequenceFlow id="f10" name="Sí" sourceRef="g_validado" targetRef="t_rebajar" />
+    <bpmn:sequenceFlow id="f11" name="No" sourceRef="g_validado" targetRef="t_corregir" />
+    <bpmn:sequenceFlow id="f12" sourceRef="t_corregir" targetRef="t_recolectar" />
+    <bpmn:sequenceFlow id="f13" sourceRef="t_rebajar" targetRef="evt_fin" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TOBE">
+    <bpmndi:BPMNPlane id="BPMNPlane_TOBE" bpmnElement="ProcesoDespachoTOBE">
+      <bpmndi:BPMNShape id="shape_evt_inicio" bpmnElement="evt_inicio">
+        <dc:Bounds x="30" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_atp" bpmnElement="t_atp">
+        <dc:Bounds x="100" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_g_atp" bpmnElement="g_atp">
+        <dc:Bounds x="280" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_backorder" bpmnElement="t_backorder">
+        <dc:Bounds x="280" y="280" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_evt_detenido" bpmnElement="evt_detenido">
+        <dc:Bounds x="460" y="297" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_reservar" bpmnElement="t_reservar">
+        <dc:Bounds x="380" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_agrupar" bpmnElement="t_agrupar">
+        <dc:Bounds x="560" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_recolectar" bpmnElement="t_recolectar">
+        <dc:Bounds x="740" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_validar" bpmnElement="t_validar">
+        <dc:Bounds x="920" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_g_validado" bpmnElement="g_validado">
+        <dc:Bounds x="1100" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_corregir" bpmnElement="t_corregir">
+        <dc:Bounds x="1100" y="280" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_t_rebajar" bpmnElement="t_rebajar">
+        <dc:Bounds x="1200" y="115" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape_evt_fin" bpmnElement="evt_fin">
+        <dc:Bounds x="1380" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_f1" bpmnElement="f1">
+        <di:waypoint x="66" y="150" />
+        <di:waypoint x="100" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f2" bpmnElement="f2">
+        <di:waypoint x="230" y="150" />
+        <di:waypoint x="280" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f3" bpmnElement="f3">
+        <di:waypoint x="330" y="150" />
+        <di:waypoint x="380" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f4" bpmnElement="f4">
+        <di:waypoint x="305" y="175" />
+        <di:waypoint x="305" y="315" />
+        <di:waypoint x="345" y="315" />
+        <di:waypoint x="345" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f5" bpmnElement="f5">
+        <di:waypoint x="410" y="315" />
+        <di:waypoint x="460" y="315" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f6" bpmnElement="f6">
+        <di:waypoint x="510" y="150" />
+        <di:waypoint x="560" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f7" bpmnElement="f7">
+        <di:waypoint x="690" y="150" />
+        <di:waypoint x="740" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f8" bpmnElement="f8">
+        <di:waypoint x="870" y="150" />
+        <di:waypoint x="920" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f9" bpmnElement="f9">
+        <di:waypoint x="1050" y="150" />
+        <di:waypoint x="1100" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f10" bpmnElement="f10">
+        <di:waypoint x="1150" y="150" />
+        <di:waypoint x="1200" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f11" bpmnElement="f11">
+        <di:waypoint x="1125" y="175" />
+        <di:waypoint x="1125" y="315" />
+        <di:waypoint x="1165" y="315" />
+        <di:waypoint x="1165" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f12" bpmnElement="f12">
+        <di:waypoint x="1100" y="315" />
+        <di:waypoint x="805" y="315" />
+        <di:waypoint x="805" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_f13" bpmnElement="f13">
+        <di:waypoint x="1330" y="150" />
+        <di:waypoint x="1380" y="150" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

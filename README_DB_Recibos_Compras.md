@@ -1,6 +1,6 @@
 # Base de Datos: Compras, Recibos, Entregas e Inventario (Neo4j y MongoDB + SQL 3FN)
 
-Implementación de tablas, esquemas documentales, modelo de grafos, reglas de negocio, integridad de datos y pruebas para el módulo de **Recibos y Entregas** del simulador ERP (`TechAssembly S.A.`), alineada con [Primera entrega.md](./Primera%20entrega.md), [Schema1.sql](./Schema1.sql) y la retroalimentación del proyecto (`requirements/feedback.md`).
+Implementación de tablas, esquemas documentales, modelo de grafos, reglas de negocio, integridad de datos y pruebas para el módulo de **Recibos y Entregas** del simulador ERP (`TechAssembly S.A.`), alineada con [Primera entrega.md](./Primera%20entrega.md), [Schema1.sql](./Schema1.sql) y la retroalimentación del proyecto (`Recibos_y_entregas/177603/feedback_y_revisiones/feedback.md`).
 
 ---
 

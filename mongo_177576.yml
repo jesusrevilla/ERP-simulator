@@ -8,7 +8,7 @@ on:
       - "Recibos y las entregas/*.json"
       - "Recibos_Entregas/*.json"
       - "Recibos_y_entregas/*.json"
-      - "requirements/*.json"
+      - "Recibos_y_entregas/177603/**/*.json"
       - ".github/workflows/mongo_177576.yml"
   workflow_dispatch:
     inputs:

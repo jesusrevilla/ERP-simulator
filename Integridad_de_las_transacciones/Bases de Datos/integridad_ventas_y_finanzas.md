@@ -13,7 +13,7 @@ Esto ayuda a evitar errores como vender a un cliente bloqueado, entregar product
 - `AR&AP/AR&AP.md`
 - `Business-Partner/BusinessPartner.md`
 - `Recibos y las entregas/Primera entrega.md`
-- `requirements/requerimientos_y_diagrama_bpmn.md`
+- `Recibos_y_entregas/177603/docs_requerimientos/requerimientos_y_diagrama_bpmn.md`
 - `sql/init.sql`
 - `src/seed_data.py`
 - `src/check_shortages.py`

@@ -31,33 +31,48 @@
       "reglas_negocio": {
         "recibos": [
           "No se puede recibir mercancía si no existe una Orden de Compra previa aprobada.",
-          "Alertar si la cantidad recibida es mayor a la solicitada en la Orden de Compra (exceso de mercancía)."
+          "El proveedor asociado debe estar activo para aceptar un recibo.",
+          "La cantidad útil acumulada por producto no puede superar la cantidad solicitada en la Orden de Compra; el excedente queda como incidencia y no aumenta el stock.",
+          "El stock disponible aumenta únicamente por la cantidad útil aceptada; daños, faltantes y excedentes se registran como incidencias."
         ],
         "entregas": [
+          "Solo se confirma la entrega si el pedido está aprobado o pagado.",
           "Stock insuficiente: No se puede confirmar una entrega si el inventario actual es menor a la cantidad solicitada en el pedido.",
           "Una vez confirmada la entrega, el inventario se descuenta de forma inmediata y el registro ya no se puede modificar libremente (requiere cancelación o nota de crédito)."
         ]
       },
       "integridad_datos": {
         "relaciones": "Un recibo o una entrega siempre debe estar ligado obligatoriamente a una orden de compra o venta existente.",
-        "restricciones_valores": "Las cantidades de los productos en recibos, entregas e inventarios nunca pueden ser negativas.",
-        "transaccionalidad": "Si al registrar una entrega ocurre un error de red o de sistema a mitad del proceso, la base de datos debe revertir todo para evitar que se descuente el inventario sin que se haya generado correctamente el comprobante de entrega."
+        "restricciones_valores": "Las cantidades de recibos, entregas e inventarios nunca pueden ser negativas.",
+        "cuadre": "Por producto y almacén, entradas útiles menos salidas confirmadas debe ser igual al stock actual.",
+        "inmutabilidad": "Los registros cerrados no se actualizan ni eliminan; las correcciones se registran mediante movimientos compensatorios auditados.",
+        "transaccionalidad": "Recibo o entrega, comprobante, movimiento e inventario se confirman juntos; ante un error la base de datos revierte todos los cambios.",
+        "respaldo": "Los movimientos cerrados y el inventario se respaldan y se prueba su restauración comprobando de nuevo el cuadre."
       }
     },
     "nivel_3_gestion_operaciones_manufactura_mom": {
       "descripcion": "Nivel de MES/WMS: Ejecución de flujos operativos, seguimiento de tareas, validación funcional y automatización de procesos.",
-      "flujo_operativo_seguimiento": {
-        "proceso": "Monitoreo semanal de grupo de trabajo",
-        "evento_inicio": "Grupo de trabajo activo",
-        "evento_temporizador": "Viernes 6 PM",
-        "actividades": [
-          "Verificar el estado del grupo de trabajo",
-          "Enviar lista actual de asuntos (artefacto asociado: Lista de asuntos)"
-        ],
-        "compuerta_decision": {
-          "pregunta": "¿Grupo de trabajo continúa activo?",
-          "si": "Enviar lista actual de asuntos y regresar al ciclo (Viernes 6 PM)",
-          "no": "Fin del proceso"
+      "flujos_operativos": {
+        "recepcion_mercancia": {
+          "evento_inicio": "Llegada de mercancía asociada a una Orden de Compra",
+          "actividades": [
+            "Almacén identifica la Orden de Compra y captura el conteo físico.",
+            "ERP valida que la Orden de Compra esté aprobada y que el proveedor esté activo.",
+            "Almacén separa unidades útiles y dañadas e informa faltantes o excedentes.",
+            "ERP limita la cantidad útil al saldo autorizado, registra incidencias y actualiza stock en una transacción.",
+            "ERP verifica el cuadre y cierra el recibo; un excedente se notifica a Compras para su resolución."
+          ],
+          "rechazo": "Si la orden no está aprobada, el proveedor está inactivo o la transacción falla, no queda un movimiento confirmado ni cambia el stock."
+        },
+        "entrega_mercancia": {
+          "evento_inicio": "Pedido listo para surtir",
+          "actividades": [
+            "Finanzas confirma que el pedido está aprobado o pagado.",
+            "ERP verifica stock suficiente para todas las líneas.",
+            "ERP registra comprobante, movimiento y descuento de stock en una transacción.",
+            "ERP verifica el cuadre y cierra la entrega como inmutable."
+          ],
+          "rechazo": "Si el pedido no está aprobado ni pagado, el stock es insuficiente o la transacción falla, no cambia el stock."
         }
       },
       "pruebas_funcionales": {
@@ -67,6 +82,12 @@
         ],
         "flujo_bloqueo_stock_insuficiente": [
           "Intentar registrar una entrega de 50 piezas de un producto del cual solo hay 5 en inventario."
+        ],
+        "flujo_recibo_con_incidencias": [
+          "Registrar un recibo con unidades útiles, dañadas, faltantes y excedentes; comprobar stock útil e incidencias."
+        ],
+        "flujo_restauracion": [
+          "Restaurar un respaldo de prueba y comprobar que el cuadre de inventario se conserva."
         ]
       }
     },
@@ -84,6 +105,10 @@
         {
           "nombre": "Prueba de actualización de stock por entrega",
           "objetivo": "Verificar que se reste correctamente la cantidad del stock actual."
+        },
+        {
+          "nombre": "Pruebas de reglas e integridad",
+          "objetivo": "Verificar proveedor activo, tope de OC, incidencias, elegibilidad del pedido, cuadre, rollback e inmutabilidad."
         }
       ]
     },

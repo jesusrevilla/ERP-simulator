@@ -1,0 +1,88 @@
+name: Validación BD PostgreSQL y Neo4j - 179091
+
+on:
+  push:
+    branches: [ "feature/179091", "development" ]
+    paths:
+      - "sql/*179091*"
+      - ".github/workflows/neo4j_179091.yml"
+  pull_request:
+    branches: [ "development", "main" ]
+  workflow_dispatch:
+
+jobs:
+  validate-databases:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: erp_user
+          POSTGRES_PASSWORD: erp_password
+          POSTGRES_DB: erp_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      neo4j:
+        image: neo4j:5
+        env:
+          NEO4J_AUTH: neo4j/erp_password
+        ports:
+          - 7474:7474
+          - 7687:7687
+        options: >-
+          --health-cmd "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente PostgreSQL y driver Python Neo4j
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          pip install neo4j
+
+      - name: Ejecutar esquema y consultas PostgreSQL (179091)
+        env:
+          PGPASSWORD: erp_password
+        run: |
+          psql -h localhost -U erp_user -d erp_db -v ON_ERROR_STOP=1 -f sql/schema_179091_warehouse_batch.sql
+          psql -h localhost -U erp_user -d erp_db -v ON_ERROR_STOP=1 -f sql/queries_179091_warehouse_batch.sql
+
+      - name: Ejecutar y validar consultas Cypher en Neo4j (179091)
+        run: |
+          python3 - << 'EOF'
+          from neo4j import GraphDatabase
+
+          uri = "bolt://localhost:7687"
+          driver = GraphDatabase.driver(uri, auth=("neo4j", "erp_password"))
+
+          with open("sql/neo4j_179091_warehouse_batch.cypher", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          statements = [s.strip() for s in content.split(";") if s.strip() and not s.strip().startswith("//")]
+
+          with driver.session() as session:
+              for idx, stmt in enumerate(statements, 1):
+                  print(f"\n--- Ejecutando sentencia Cypher #{idx} ---")
+                  result = session.run(stmt)
+                  records = [dict(r) for r in result]
+                  if records:
+                      for rec in records:
+                          print(rec)
+                  else:
+                      print("OK (sin filas de retorno)")
+
+          driver.close()
+          print("\nValidación de Neo4j completada con éxito.")
+          EOF

@@ -1,0 +1,41 @@
+name: CI Pricing Costing 182843
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'Inventario/pricing_182843.sql'
+      - 'Inventario/costing_182843.sql'
+      - 'Inventario/seeds_pricing_182843.sql'
+      - 'Inventario/queries_pricing_182843.sql'
+      - 'Inventario/roles_182843.sql'
+      - 'Inventario/00_run_all_182843.sql'
+      - 'Inventario/tests/contract_test_182843.sql'
+      - '.github/workflows/ci_pricing_182843.yml'
+  workflow_dispatch:
+jobs:
+  postgres-contract-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: erp_contract_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d erp_contract_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run isolated PostgreSQL contract tests
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d erp_contract_test -v ON_ERROR_STOP=1 -f Inventario/tests/contract_test_182843.sql
+# These checks validate the documented erp.* interface in an isolated fixture.
+# They do not certify integration with the full repository schema or the external
+# sp_post_inventory_movement routine (182134), whose signature is not in this repo.

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: erp_agent_177876
+      POSTGRES_USER: erp_agent
+      POSTGRES_PASSWORD: ${PG_AGENT_PASSWORD:?Define PG_AGENT_PASSWORD en tu terminal}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_agent_177876_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_agent -d erp_agent_177876"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres_agent_177876_data:

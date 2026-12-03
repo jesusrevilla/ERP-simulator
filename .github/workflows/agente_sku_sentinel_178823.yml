@@ -1,0 +1,143 @@
+name: Agente SKU Sentinel & Data Steward (178823)
+
+on:
+  push:
+    branches:
+      - feature/178823
+    paths:
+      - "item/agentes/178823/**"
+      - "item/schema/schema.sql"
+      - ".github/workflows/agente_sku_sentinel_178823.yml"
+  pull_request:
+    paths:
+      - "item/agentes/178823/**"
+      - ".github/workflows/agente_sku_sentinel_178823.yml"
+  workflow_dispatch:
+
+jobs:
+  sku-sentinel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/testpassword123
+        ports:
+          - 7687:7687
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --quiet --eval 'db.adminCommand(\"ping\")'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PG_DSN: host=localhost port=5432 dbname=erp_item_178823 user=postgres password=postgres
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: testpassword123
+      MONGO_URI: mongodb://localhost:27017
+      MONGO_DB: erp_simulator
+
+    defaults:
+      run:
+        working-directory: item/agentes/178823
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Pruebas unitarias y de integración (PostgreSQL)
+        run: |
+          mkdir -p evidencias
+          env -u NEO4J_URI -u MONGO_URI python -m pytest -v tests | tee evidencias/pytest_178823.txt
+
+      - name: Crear base del agente con datos semilla
+        run: bash scripts/crear_bd_178823.sh
+
+      - name: Esperar a Neo4j
+        run: |
+          python - <<'PY'
+          import os, time
+          from neo4j import GraphDatabase
+          for i in range(40):
+              try:
+                  with GraphDatabase.driver(os.environ["NEO4J_URI"],
+                          auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])) as d:
+                      d.verify_connectivity()
+                  print("Neo4j listo"); break
+              except Exception as exc:
+                  print(f"esperando Neo4j ({i + 1}/40): {exc}"); time.sleep(3)
+          else:
+              raise SystemExit("Neo4j no inició")
+          PY
+
+      - name: Cargar grafo de compatibilidad en Neo4j
+        run: python -m sku_sentinel cargar-grafo | tee evidencias/carga_grafo_178823.txt
+
+      - name: Ejecutar el agente (grafo en Neo4j, bitácora en MongoDB)
+        run: python -m sku_sentinel demo | tee evidencias/ejecucion_178823.txt
+
+      - name: Consultas Cypher de verificación
+        run: |
+          python - <<'PY' | tee evidencias/cypher_178823.txt
+          import os
+          from neo4j import GraphDatabase
+          q = """
+          MATCH p = (o:Item {sku: $sku})-[:SUBSTITUTE_FOR*1..4]-(c:Item)
+          WHERE c.sku <> o.sku AND c.category = o.category AND c.status = 'Activo'
+            AND c.stock >= $cantidad AND (c)-[:COMPATIBLE_WITH]->(:Item {sku: $tarjeta})
+          WITH c, p ORDER BY length(p)
+          WITH c, collect(p)[0] AS p
+          RETURN c.sku AS sustituto, length(p) AS saltos, [n IN nodes(p) | n.sku] AS camino
+          ORDER BY saltos, sustituto"""
+          with GraphDatabase.driver(os.environ["NEO4J_URI"],
+                  auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])) as d:
+              rows = d.execute_query(q, sku="SSD-1TB-NVME", cantidad=20, tarjeta="MB-B650").records
+          for r in rows:
+              print(dict(r))
+          assert rows and rows[0]["sustituto"] == "SSD-1TB-SATA", "el BFS en Cypher debería encontrar SSD-1TB-SATA"
+          print("Cypher OK: coincide con el BFS del agente")
+          PY
+
+      - name: Consultas MongoDB sobre la bitácora
+        run: python mongo/consultas_mongo_178823.py | tee evidencias/mongo_178823.txt
+
+      - name: Consultas PostgreSQL
+        run: psql -d erp_item_178823 -f sql/03_consultas_sentinel_178823.sql | tee evidencias/postgres_178823.txt
+
+      - name: Publicar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-sku-sentinel-178823
+          path: item/agentes/178823/evidencias/

@@ -1,0 +1,112 @@
+name: CI Inventario DB - módulo completo
+
+# Levanta el esquema erp completo con Inventario/00_run_all.sql y corre las
+# pruebas de los cinco integrantes (178823, 181884, 182134, 182679, 182843).
+
+on:
+  push:
+    branches: [ "development", "feature/181884", "feature/178823", "feature/182134", "feature/182679", "feature/182843" ]
+    paths:
+      - "Inventario/**"
+      - ".github/workflows/ci_inventario_db_181884.yml"
+  pull_request:
+    branches: [ "development" ]
+    paths:
+      - "Inventario/**"
+      - ".github/workflows/ci_inventario_db_181884.yml"
+  workflow_dispatch:
+
+jobs:
+  inventario-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: erp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/testpassword123
+        ports:
+          - 7687:7687
+
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGDATABASE: erp
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      EVID: Inventario/docs/evidencias
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente psql
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias de pruebas
+        run: pip install -r Inventario/requirements.txt
+
+      - name: Levantar esquema completo y datos semilla
+        run: |
+          mkdir -p "$EVID"
+          psql -v ON_ERROR_STOP=1 -f Inventario/00_run_all.sql | tee "$EVID/00_run_all.txt"
+
+      - name: Verificar que el orquestador es re-ejecutable
+        run: psql -v ON_ERROR_STOP=1 -q -f Inventario/00_run_all.sql
+
+      - name: Pruebas pytest (182134, 181884, 182843 y requerimientos de extremo a extremo)
+        run: pytest -v Inventario/tests | tee "$EVID/pytest.txt"
+
+      - name: Pruebas SQL de trazabilidad (178823)
+        run: OUT="$EVID/pruebas_sql_178823.txt" bash Inventario/tests/178823/run_tests_178823.sh
+
+      - name: Consultas de cada integrante
+        run: |
+          for f in consultas_item_182679.sql consultas_182134.sql consultas_181884.sql; do
+            echo "===== $f" >> "$EVID/consultas.txt"
+            psql -v ON_ERROR_STOP=1 -v codigo=ART-PROM-01 -c "SET search_path = erp, public" -f "Inventario/$f" >> "$EVID/consultas.txt"
+          done
+
+      - name: Grafo de trazabilidad en Neo4j (178823)
+        env:
+          PG_DSN: host=localhost port=5432 user=postgres password=postgres dbname=erp_grafo
+          NEO4J_URI: bolt://localhost:7687
+          NEO4J_USER: neo4j
+          NEO4J_PASSWORD: testpassword123
+        run: |
+          psql -d postgres -c "CREATE DATABASE erp_grafo"
+          psql -v ON_ERROR_STOP=1 -q -d erp_grafo -f Inventario/00_run_all.sql
+          psql -v ON_ERROR_STOP=1 -q -d erp_grafo -f Inventario/tests/178823/10_seed_178823.sql
+          for i in $(seq 1 40); do
+            python -c "from neo4j import GraphDatabase as G; d=G.driver('$NEO4J_URI', auth=('$NEO4J_USER','$NEO4J_PASSWORD')); d.verify_connectivity()" && break
+            echo "esperando Neo4j ($i/40)"; sleep 3
+          done
+          python Inventario/graph/load_trazabilidad_178823.py --verify | tee "$EVID/grafo_178823.txt"
+
+      - name: Publicar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-inventario
+          path: Inventario/docs/evidencias/

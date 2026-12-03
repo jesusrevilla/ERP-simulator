@@ -1,0 +1,235 @@
+===== consultas_item_182679.sql
+SET
+SET
+   item_code    |            description             | venta | compra | inventario 
+----------------+------------------------------------+-------+--------+------------
+ ART-FIFO-01    | Taladro Inalambrico 20V            | SI    | SI     | SI
+ ART-LOTE-01    | Resina Epoxica Industrial          | SI    | SI     | SI
+ ART-PROM-01    | Caja de Tornillos M6               | SI    | SI     | SI
+ ART-PROMO-01   | Cable HDMI 2m (remate)             | SI    | SI     | SI
+ ART-SER-01     | Escaner Codigo de Barras           | SI    | SI     | SI
+ ART-STD-01     | Guantes de Seguridad               | SI    | SI     | SI
+ TST181884-FIFO | Test FIFO 181884                   | SI    | SI     | SI
+ TST181884-LOW  | Test Bajo Costo                    | SI    | SI     | SI
+ TST181884-PRC  | Test Cascada 181884                | SI    | SI     | SI
+ TST181884-PROM | Test Promedio 181884               | SI    | SI     | SI
+ TST181884-STD  | Test Estandar 181884               | SI    | SI     | SI
+ TST182134-A1   | Artículo Pruebas Posting 182134    | SI    | SI     | SI
+ TST182134-RACE | Artículo Pruebas Concurrencia ID02 | SI    | SI     | SI
+(13 rows)
+
+ de_venta | de_compra | de_inventario 
+----------+-----------+---------------
+       13 |        13 |            13
+(1 row)
+
+  item_code  |        description        | trazabilidad 
+-------------+---------------------------+--------------
+ ART-LOTE-01 | Resina Epoxica Industrial | LOTE
+ ART-SER-01  | Escaner Codigo de Barras  | SERIE
+(2 rows)
+
+ item_code | description | standard_cost 
+-----------+-------------+---------------
+(0 rows)
+
+ uom_group_id |     name      | base_uom | unidades 
+--------------+---------------+----------+----------
+            5 | TST181884_UOM | PZA      |        1
+(1 row)
+
+ uom_group_id | name 
+--------------+------
+(0 rows)
+
+    equivalencia    
+--------------------
+ 1 TARIMA = 100 PZA
+ 1 CAJA = 10 PZA
+ 1 PZA = 1 PZA
+(3 rows)
+
+ caja_a_pza | pza_a_caja 
+------------+------------
+  25.000000 |   0.700000
+(1 row)
+
+ comprado_en_pza | vendido_en_pza | saldo_pza 
+-----------------+----------------+-----------
+      100.000000 |             80 | 20.000000
+(1 row)
+
+   item_code   
+---------------
+ ART-PROMO-01
+ TST181884-LOW
+ TST181884-PRC
+ TST181884-STD
+(4 rows)
+
+===== consultas_182134.sql
+SET
+SET
+   fecha    | doc_id | tipo_documento |  estado   |    almacen    | ubicacion |    articulo    |            descripcion             | lote | uom_capturada | qty_capturada | entrada_base | salida_base | costo_unitario | saldo_acumulado_base | saldo_valorizado | usuario  
+------------+--------+----------------+-----------+---------------+-----------+----------------+------------------------------------+------+---------------+---------------+--------------+-------------+----------------+----------------------+------------------+----------
+ 2026-12-02 |      1 | ENTRADA        | PUBLICADO | ALM-01        | -         | ART-FIFO-01    | Taladro Inalambrico 20V            | -    | PZA           |     20.000000 |    20.000000 |           0 |       6.000000 |            20.000000 | 120.000000000000 | postgres
+ 2026-12-02 |      2 | SALIDA         | PUBLICADO | ALM-01        | -         | ART-FIFO-01    | Taladro Inalambrico 20V            | -    | PZA           |      5.000000 |            0 |    5.000000 |       6.000000 |            15.000000 |  90.000000000000 | postgres
+ 2026-12-02 |      1 | ENTRADA        | PUBLICADO | ALM-01        | -         | ART-PROM-01    | Caja de Tornillos M6               | -    | PZA           |     20.000000 |    20.000000 |           0 |       5.000000 |            20.000000 | 100.000000000000 | postgres
+ 2026-12-02 |      1 | ENTRADA        | PUBLICADO | ALM-01        | -         | ART-STD-01     | Guantes de Seguridad               | -    | PZA           |     20.000000 |    20.000000 |           0 |      45.000000 |            20.000000 | 900.000000000000 | postgres
+ 2026-12-02 |      3 | ENTRADA        | PUBLICADO | TST181884_WH  | -         | TST181884-FIFO | Test FIFO 181884                   | -    | PZA           |     10.000000 |    10.000000 |           0 |       5.000000 |            10.000000 |  50.000000000000 | postgres
+ 2026-12-02 |      4 | ENTRADA        | PUBLICADO | TST181884_WH  | -         | TST181884-FIFO | Test FIFO 181884                   | -    | PZA           |     10.000000 |    10.000000 |           0 |       7.000000 |            20.000000 | 120.000000000000 | postgres
+ 2026-12-02 |      5 | ENTRADA        | PUBLICADO | TST181884_WH  | -         | TST181884-PROM | Test Promedio 181884               | -    | PZA           |     10.000000 |    10.000000 |           0 |       5.000000 |            10.000000 |  50.000000000000 | postgres
+ 2026-12-02 |      6 | ENTRADA        | PUBLICADO | TST181884_WH  | -         | TST181884-PROM | Test Promedio 181884               | -    | PZA           |     10.000000 |    10.000000 |           0 |       7.000000 |            20.000000 | 120.000000000000 | postgres
+ 2026-12-02 |      7 | ENTRADA        | PUBLICADO | TST182134_WH1 | -         | TST182134-A1   | Artículo Pruebas Posting 182134    | -    | PZA           |     10.000000 |    10.000000 |           0 |      50.000000 |            10.000000 | 500.000000000000 | postgres
+ 2026-12-02 |     11 | SALIDA         | CANCELADO | TST182134_WH1 | -         | TST182134-A1   | Artículo Pruebas Posting 182134    | -    | PZA           |      4.000000 |            0 |    4.000000 |      50.000000 |             6.000000 | 300.000000000000 | postgres
+ 2026-12-02 |     12 | REVERSION      | PUBLICADO | TST182134_WH1 | -         | TST182134-A1   | Artículo Pruebas Posting 182134    | -    | PZA           |      4.000000 |     4.000000 |           0 |      50.000000 |            10.000000 | 500.000000000000 | postgres
+ 2026-12-02 |      8 | ENTRADA        | PUBLICADO | TST182134_WH1 | -         | TST182134-RACE | Artículo Pruebas Concurrencia ID02 | -    | PZA           |      1.000000 |     1.000000 |           0 |     100.000000 |             1.000000 | 100.000000000000 | postgres
+ 2026-12-02 |      9 | SALIDA         | PUBLICADO | TST182134_WH1 | -         | TST182134-RACE | Artículo Pruebas Concurrencia ID02 | -    | PZA           |      1.000000 |            0 |    1.000000 |     100.000000 |             0.000000 |   0.000000000000 | postgres
+(13 rows)
+
+ doc_original_id | tipo_original | fecha_original | asiento_original_id | doc_reversion_id | fecha_reversion | asiento_espejo_id |      motivo_reversion      | revertido_por |     timestamp_reversion      
+-----------------+---------------+----------------+---------------------+------------------+-----------------+-------------------+----------------------------+---------------+------------------------------
+              11 | SALIDA        | 2026-12-02     |                  11 |               12 | 2026-12-02      |                12 | Prueba de reversion 182134 | postgres      | 2026-12-02 09:57:39.20736-06
+(1 row)
+
+ valor_item_stock | saldo_cuenta_inventario | diferencia | estado_conciliacion 
+------------------+-------------------------+------------+---------------------
+        1830.0000 |               1830.0000 |     0.0000 | CONCILIADO
+(1 row)
+
+    dia     | usuario  | total_eventos | publicados | cancelados | reversiones | fuera_de_horario | monto_total | alerta_auditoria 
+------------+----------+---------------+------------+------------+-------------+------------------+-------------+------------------
+ 2026-12-02 | postgres |            12 |         10 |          1 |           1 |                0 |     2690.00 | NORMAL
+(1 row)
+
+ anomalia | id_registro | detalle | fecha 
+----------+-------------+---------+-------
+(0 rows)
+
+===== consultas_181884.sql
+SET
+SET
+ cliente |     nombre_cliente      |   lista_precios    |   articulo    |        descripcion        | precio_lista | descuento_pct | precio_final 
+---------+-------------------------+--------------------+---------------+---------------------------+--------------+---------------+--------------
+ CLI-001 | Ferreteria El Centro SA | Lista Base         | ART-FIFO-01   | Taladro Inalambrico 20V   |    15.000000 |       10.0000 |      13.5000
+ CLI-001 | Ferreteria El Centro SA | Lista Base         | ART-LOTE-01   | Resina Epoxica Industrial |   195.000000 |       10.0000 |     175.5000
+ CLI-001 | Ferreteria El Centro SA | Lista Base         | ART-PROM-01   | Caja de Tornillos M6      |    12.000000 |       10.0000 |      10.8000
+ CLI-001 | Ferreteria El Centro SA | Lista Base         | ART-PROMO-01  | Cable HDMI 2m (remate)    |    65.000000 |       10.0000 |      58.5000
+ CLI-001 | Ferreteria El Centro SA | Lista Base         | ART-SER-01    | Escaner Codigo de Barras  |  1350.000000 |       10.0000 |    1215.0000
+ CLI-001 | Ferreteria El Centro SA | Lista Base         | ART-STD-01    | Guantes de Seguridad      |    75.000000 |       10.0000 |      67.5000
+ CLI-001 | Ferreteria El Centro SA | Lista Distribuidor | ART-FIFO-01   | Taladro Inalambrico 20V   |    11.475000 |       10.0000 |      10.3275
+ CLI-001 | Ferreteria El Centro SA | Lista Distribuidor | ART-LOTE-01   | Resina Epoxica Industrial |   149.175000 |       10.0000 |     134.2575
+ CLI-001 | Ferreteria El Centro SA | Lista Distribuidor | ART-PROM-01   | Caja de Tornillos M6      |     9.180000 |       10.0000 |       8.2620
+ CLI-001 | Ferreteria El Centro SA | Lista Distribuidor | ART-PROMO-01  | Cable HDMI 2m (remate)    |    49.725000 |       10.0000 |      44.7525
+ CLI-001 | Ferreteria El Centro SA | Lista Distribuidor | ART-SER-01    | Escaner Codigo de Barras  |  1032.750000 |       10.0000 |     929.4750
+ CLI-001 | Ferreteria El Centro SA | Lista Distribuidor | ART-STD-01    | Guantes de Seguridad      |    57.375000 |       10.0000 |      51.6375
+ CLI-001 | Ferreteria El Centro SA | Lista Mayoreo      | ART-FIFO-01   | Taladro Inalambrico 20V   |    12.750000 |       10.0000 |      11.4750
+ CLI-001 | Ferreteria El Centro SA | Lista Mayoreo      | ART-LOTE-01   | Resina Epoxica Industrial |   165.750000 |       10.0000 |     149.1750
+ CLI-001 | Ferreteria El Centro SA | Lista Mayoreo      | ART-PROM-01   | Caja de Tornillos M6      |    10.200000 |       10.0000 |       9.1800
+ CLI-001 | Ferreteria El Centro SA | Lista Mayoreo      | ART-PROMO-01  | Cable HDMI 2m (remate)    |    55.250000 |       10.0000 |      49.7250
+ CLI-001 | Ferreteria El Centro SA | Lista Mayoreo      | ART-SER-01    | Escaner Codigo de Barras  |  1147.500000 |       10.0000 |    1032.7500
+ CLI-001 | Ferreteria El Centro SA | Lista Mayoreo      | ART-STD-01    | Guantes de Seguridad      |    63.750000 |       10.0000 |      57.3750
+ CLI-001 | Ferreteria El Centro SA | Lista Menudeo      | ART-FIFO-01   | Taladro Inalambrico 20V   |    18.000000 |       10.0000 |      16.2000
+ CLI-001 | Ferreteria El Centro SA | Lista Menudeo      | ART-LOTE-01   | Resina Epoxica Industrial |   234.000000 |       10.0000 |     210.6000
+ CLI-001 | Ferreteria El Centro SA | Lista Menudeo      | ART-PROM-01   | Caja de Tornillos M6      |    14.400000 |       10.0000 |      12.9600
+ CLI-001 | Ferreteria El Centro SA | Lista Menudeo      | ART-PROMO-01  | Cable HDMI 2m (remate)    |    78.000000 |       10.0000 |      70.2000
+ CLI-001 | Ferreteria El Centro SA | Lista Menudeo      | ART-SER-01    | Escaner Codigo de Barras  |  1620.000000 |       10.0000 |    1458.0000
+ CLI-001 | Ferreteria El Centro SA | Lista Menudeo      | ART-STD-01    | Guantes de Seguridad      |    90.000000 |       10.0000 |      81.0000
+ CLI-001 | Ferreteria El Centro SA | TST181884_BASE     | TST181884-LOW | Test Bajo Costo           |   150.000000 |       10.0000 |     135.0000
+ CLI-001 | Ferreteria El Centro SA | TST181884_BASE     | TST181884-PRC | Test Cascada 181884       |   200.000000 |       10.0000 |     180.0000
+ CLI-001 | Ferreteria El Centro SA | TST181884_HIJA     | TST181884-LOW | Test Bajo Costo           |    77.000000 |       10.0000 |      69.3000
+ CLI-001 | Ferreteria El Centro SA | TST181884_HIJA     | TST181884-PRC | Test Cascada 181884       |   160.000000 |       10.0000 |     144.0000
+ CLI-001 | Ferreteria El Centro SA | TST181884_NIETA    | TST181884-LOW | Test Bajo Costo           |    69.300000 |       10.0000 |      62.3700
+ CLI-001 | Ferreteria El Centro SA | TST181884_NIETA    | TST181884-PRC | Test Cascada 181884       |   144.000000 |       10.0000 |     129.6000
+ CLI-002 | Constructora Potosi     | Lista Base         | ART-FIFO-01   | Taladro Inalambrico 20V   |    15.000000 |        5.0000 |      14.2500
+ CLI-002 | Constructora Potosi     | Lista Base         | ART-LOTE-01   | Resina Epoxica Industrial |   195.000000 |             0 |     195.0000
+ CLI-002 | Constructora Potosi     | Lista Base         | ART-PROM-01   | Caja de Tornillos M6      |    12.000000 |             0 |      12.0000
+ CLI-002 | Constructora Potosi     | Lista Base         | ART-PROMO-01  | Cable HDMI 2m (remate)    |    65.000000 |             0 |      65.0000
+ CLI-002 | Constructora Potosi     | Lista Base         | ART-SER-01    | Escaner Codigo de Barras  |  1350.000000 |             0 |    1350.0000
+ CLI-002 | Constructora Potosi     | Lista Base         | ART-STD-01    | Guantes de Seguridad      |    75.000000 |             0 |      75.0000
+ CLI-002 | Constructora Potosi     | Lista Distribuidor | ART-FIFO-01   | Taladro Inalambrico 20V   |    11.475000 |        5.0000 |      10.9013
+ CLI-002 | Constructora Potosi     | Lista Distribuidor | ART-LOTE-01   | Resina Epoxica Industrial |   149.175000 |             0 |     149.1750
+ CLI-002 | Constructora Potosi     | Lista Distribuidor | ART-PROM-01   | Caja de Tornillos M6      |     9.180000 |             0 |       9.1800
+ CLI-002 | Constructora Potosi     | Lista Distribuidor | ART-PROMO-01  | Cable HDMI 2m (remate)    |    49.725000 |             0 |      49.7250
+ CLI-002 | Constructora Potosi     | Lista Distribuidor | ART-SER-01    | Escaner Codigo de Barras  |  1032.750000 |             0 |    1032.7500
+ CLI-002 | Constructora Potosi     | Lista Distribuidor | ART-STD-01    | Guantes de Seguridad      |    57.375000 |             0 |      57.3750
+ CLI-002 | Constructora Potosi     | Lista Mayoreo      | ART-FIFO-01   | Taladro Inalambrico 20V   |    12.750000 |        5.0000 |      12.1125
+ CLI-002 | Constructora Potosi     | Lista Mayoreo      | ART-LOTE-01   | Resina Epoxica Industrial |   165.750000 |             0 |     165.7500
+ CLI-002 | Constructora Potosi     | Lista Mayoreo      | ART-PROM-01   | Caja de Tornillos M6      |    10.200000 |             0 |      10.2000
+ CLI-002 | Constructora Potosi     | Lista Mayoreo      | ART-PROMO-01  | Cable HDMI 2m (remate)    |    55.250000 |             0 |      55.2500
+ CLI-002 | Constructora Potosi     | Lista Mayoreo      | ART-SER-01    | Escaner Codigo de Barras  |  1147.500000 |             0 |    1147.5000
+ CLI-002 | Constructora Potosi     | Lista Mayoreo      | ART-STD-01    | Guantes de Seguridad      |    63.750000 |             0 |      63.7500
+ CLI-002 | Constructora Potosi     | Lista Menudeo      | ART-FIFO-01   | Taladro Inalambrico 20V   |    18.000000 |        5.0000 |      17.1000
+ CLI-002 | Constructora Potosi     | Lista Menudeo      | ART-LOTE-01   | Resina Epoxica Industrial |   234.000000 |             0 |     234.0000
+ CLI-002 | Constructora Potosi     | Lista Menudeo      | ART-PROM-01   | Caja de Tornillos M6      |    14.400000 |             0 |      14.4000
+ CLI-002 | Constructora Potosi     | Lista Menudeo      | ART-PROMO-01  | Cable HDMI 2m (remate)    |    78.000000 |             0 |      78.0000
+ CLI-002 | Constructora Potosi     | Lista Menudeo      | ART-SER-01    | Escaner Codigo de Barras  |  1620.000000 |             0 |    1620.0000
+ CLI-002 | Constructora Potosi     | Lista Menudeo      | ART-STD-01    | Guantes de Seguridad      |    90.000000 |             0 |      90.0000
+ CLI-002 | Constructora Potosi     | TST181884_BASE     | TST181884-LOW | Test Bajo Costo           |   150.000000 |             0 |     150.0000
+ CLI-002 | Constructora Potosi     | TST181884_BASE     | TST181884-PRC | Test Cascada 181884       |   200.000000 |             0 |     200.0000
+ CLI-002 | Constructora Potosi     | TST181884_HIJA     | TST181884-LOW | Test Bajo Costo           |    77.000000 |             0 |      77.0000
+ CLI-002 | Constructora Potosi     | TST181884_HIJA     | TST181884-PRC | Test Cascada 181884       |   160.000000 |             0 |     160.0000
+ CLI-002 | Constructora Potosi     | TST181884_NIETA    | TST181884-LOW | Test Bajo Costo           |    69.300000 |             0 |      69.3000
+ CLI-002 | Constructora Potosi     | TST181884_NIETA    | TST181884-PRC | Test Cascada 181884       |   144.000000 |             0 |     144.0000
+(60 rows)
+
+   lista_precios    |   articulo    |        descripcion        | metodo_costeo  | precio_venta | costo_valuado | margen_unitario | margen_pct 
+--------------------+---------------+---------------------------+----------------+--------------+---------------+-----------------+------------
+ Lista Base         | ART-PROMO-01  | Cable HDMI 2m (remate)    | ESTANDAR       |    65.000000 |     80.000000 |        -15.0000 |     -23.08
+ Lista Base         | ART-SER-01    | Escaner Codigo de Barras  | ESTANDAR       |  1350.000000 |    850.000000 |        500.0000 |      37.04
+ Lista Base         | ART-LOTE-01   | Resina Epoxica Industrial | FIFO           |   195.000000 |    120.000000 |         75.0000 |      38.46
+ Lista Base         | ART-STD-01    | Guantes de Seguridad      | ESTANDAR       |    75.000000 |     45.000000 |         30.0000 |      40.00
+ Lista Base         | ART-PROM-01   | Caja de Tornillos M6      | PROMEDIO_MOVIL |    12.000000 |      5.000000 |          7.0000 |      58.33
+ Lista Base         | ART-FIFO-01   | Taladro Inalambrico 20V   | FIFO           |    15.000000 |      6.000000 |          9.0000 |      60.00
+ Lista Mayoreo      | ART-PROMO-01  | Cable HDMI 2m (remate)    | ESTANDAR       |    55.250000 |     80.000000 |        -24.7500 |     -44.80
+ Lista Mayoreo      | ART-SER-01    | Escaner Codigo de Barras  | ESTANDAR       |  1147.500000 |    850.000000 |        297.5000 |      25.93
+ Lista Mayoreo      | ART-LOTE-01   | Resina Epoxica Industrial | FIFO           |   165.750000 |    120.000000 |         45.7500 |      27.60
+ Lista Mayoreo      | ART-STD-01    | Guantes de Seguridad      | ESTANDAR       |    63.750000 |     45.000000 |         18.7500 |      29.41
+ Lista Mayoreo      | ART-PROM-01   | Caja de Tornillos M6      | PROMEDIO_MOVIL |    10.200000 |      5.000000 |          5.2000 |      50.98
+ Lista Mayoreo      | ART-FIFO-01   | Taladro Inalambrico 20V   | FIFO           |    12.750000 |      6.000000 |          6.7500 |      52.94
+ Lista Menudeo      | ART-PROMO-01  | Cable HDMI 2m (remate)    | ESTANDAR       |    78.000000 |     80.000000 |         -2.0000 |      -2.56
+ Lista Menudeo      | ART-SER-01    | Escaner Codigo de Barras  | ESTANDAR       |  1620.000000 |    850.000000 |        770.0000 |      47.53
+ Lista Menudeo      | ART-LOTE-01   | Resina Epoxica Industrial | FIFO           |   234.000000 |    120.000000 |        114.0000 |      48.72
+ Lista Menudeo      | ART-STD-01    | Guantes de Seguridad      | ESTANDAR       |    90.000000 |     45.000000 |         45.0000 |      50.00
+ Lista Menudeo      | ART-PROM-01   | Caja de Tornillos M6      | PROMEDIO_MOVIL |    14.400000 |      5.000000 |          9.4000 |      65.28
+ Lista Menudeo      | ART-FIFO-01   | Taladro Inalambrico 20V   | FIFO           |    18.000000 |      6.000000 |         12.0000 |      66.67
+ Lista Distribuidor | ART-PROMO-01  | Cable HDMI 2m (remate)    | ESTANDAR       |    49.725000 |     80.000000 |        -30.2750 |     -60.88
+ Lista Distribuidor | ART-SER-01    | Escaner Codigo de Barras  | ESTANDAR       |  1032.750000 |    850.000000 |        182.7500 |      17.70
+ Lista Distribuidor | ART-LOTE-01   | Resina Epoxica Industrial | FIFO           |   149.175000 |    120.000000 |         29.1750 |      19.56
+ Lista Distribuidor | ART-STD-01    | Guantes de Seguridad      | ESTANDAR       |    57.375000 |     45.000000 |         12.3750 |      21.57
+ Lista Distribuidor | ART-PROM-01   | Caja de Tornillos M6      | PROMEDIO_MOVIL |     9.180000 |      5.000000 |          4.1800 |      45.53
+ Lista Distribuidor | ART-FIFO-01   | Taladro Inalambrico 20V   | FIFO           |    11.475000 |      6.000000 |          5.4750 |      47.71
+ TST181884_BASE     | TST181884-LOW | Test Bajo Costo           | ESTANDAR       |   150.000000 |    100.000000 |         50.0000 |      33.33
+ TST181884_BASE     | TST181884-PRC | Test Cascada 181884       | ESTANDAR       |   200.000000 |     50.000000 |        150.0000 |      75.00
+ TST181884_HIJA     | TST181884-LOW | Test Bajo Costo           | ESTANDAR       |    77.000000 |    100.000000 |        -23.0000 |     -29.87
+ TST181884_HIJA     | TST181884-PRC | Test Cascada 181884       | ESTANDAR       |   160.000000 |     50.000000 |        110.0000 |      68.75
+ TST181884_NIETA    | TST181884-LOW | Test Bajo Costo           | ESTANDAR       |    69.300000 |    100.000000 |        -30.7000 |     -44.30
+ TST181884_NIETA    | TST181884-PRC | Test Cascada 181884       | ESTANDAR       |   144.000000 |     50.000000 |         94.0000 |      65.28
+(30 rows)
+
+    almacen    |     nombre_almacen     | metodo_costeo  | articulos | unidades_totales | valor_inventario 
+---------------+------------------------+----------------+-----------+------------------+------------------
+ ALM-01        | Almacen Central        | FIFO           |         1 |          15.0000 |            90.00
+ ALM-01        | Almacen Central        | PROMEDIO_MOVIL |         1 |          20.0000 |           100.00
+ ALM-01        | Almacen Central        | ESTANDAR       |         1 |          20.0000 |           900.00
+ TST181884_WH  | Almacen Pruebas 181884 | FIFO           |         1 |          20.0000 |            35.00
+ TST181884_WH  | Almacen Pruebas 181884 | PROMEDIO_MOVIL |         1 |          20.0000 |           120.00
+ TST182134_WH1 | Almacén Pruebas 182134 | PROMEDIO_MOVIL |         1 |          10.0000 |           500.00
+(6 rows)
+
+    articulo    |            descripcion             | unidades_vendidas | venta_estimada | costo_total | margen_bruto 
+----------------+------------------------------------+-------------------+----------------+-------------+--------------
+ ART-FIFO-01    | Taladro Inalambrico 20V            |            5.0000 |          75.00 |       30.00 |        45.00
+ TST182134-RACE | Artículo Pruebas Concurrencia ID02 |            1.0000 |           0.00 |      100.00 |      -100.00
+(2 rows)
+
+   lista_precios    |   articulo    |      descripcion       | metodo_costeo | precio_actual | costo_valuado | perdida_por_unidad |      alerta       
+--------------------+---------------+------------------------+---------------+---------------+---------------+--------------------+-------------------
+ TST181884_NIETA    | TST181884-LOW | Test Bajo Costo        | ESTANDAR      |     69.300000 |    100.000000 |            30.7000 | PRECIO_BAJO_COSTO
+ Lista Distribuidor | ART-PROMO-01  | Cable HDMI 2m (remate) | ESTANDAR      |     49.725000 |     80.000000 |            30.2750 | PRECIO_BAJO_COSTO
+ Lista Mayoreo      | ART-PROMO-01  | Cable HDMI 2m (remate) | ESTANDAR      |     55.250000 |     80.000000 |            24.7500 | PRECIO_BAJO_COSTO
+ TST181884_HIJA     | TST181884-LOW | Test Bajo Costo        | ESTANDAR      |     77.000000 |    100.000000 |            23.0000 | PRECIO_BAJO_COSTO
+ Lista Base         | ART-PROMO-01  | Cable HDMI 2m (remate) | ESTANDAR      |     65.000000 |     80.000000 |            15.0000 | PRECIO_BAJO_COSTO
+ Lista Menudeo      | ART-PROMO-01  | Cable HDMI 2m (remate) | ESTANDAR      |     78.000000 |     80.000000 |             2.0000 | PRECIO_BAJO_COSTO
+(6 rows)
+

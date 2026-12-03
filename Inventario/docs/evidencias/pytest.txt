@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: .
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 37 items
+
+Inventario/tests/test_inventory_181884.py::test_01_cascada_precios_y_respeto_is_manual PASSED [  2%]
+Inventario/tests/test_inventory_181884.py::test_02_bloqueo_ciclos_en_price_list PASSED [  5%]
+Inventario/tests/test_inventory_181884.py::test_03_validacion_fechas_discount_group PASSED [  8%]
+Inventario/tests/test_inventory_181884.py::test_04_fifo_entradas_10x5_y_10x7_salida_15_es_85 PASSED [ 10%]
+Inventario/tests/test_inventory_181884.py::test_05_promedio_movil_avg_6_y_salida_15_es_90 PASSED [ 13%]
+Inventario/tests/test_inventory_181884.py::test_06_costo_estandar PASSED [ 16%]
+Inventario/tests/test_inventory_181884.py::test_07_permisos_rol_erp_app_rn03 PASSED [ 18%]
+Inventario/tests/test_inventory_182134.py::test_01_entrada_10_piezas_actualiza_item_stock PASSED [ 21%]
+Inventario/tests/test_inventory_182134.py::test_02_rn03_update_delete_linea_lanza_immutable_document PASSED [ 24%]
+Inventario/tests/test_inventory_182134.py::test_03_id02_dos_sesiones_compiten_por_ultima_pieza PASSED [ 27%]
+Inventario/tests/test_inventory_182134.py::test_04_id03_asiento_descuadrado_hace_rollback_total PASSED [ 29%]
+Inventario/tests/test_inventory_182134.py::test_05_reversion_restablece_stock_y_contabilidad PASSED [ 32%]
+Inventario/tests/test_inventory_182134.py::test_06_verificacion_integridad_cero_huerfanos PASSED [ 35%]
+Inventario/tests/test_inventory_182843.py::test_atp_de_los_datos_semilla PASSED [ 37%]
+Inventario/tests/test_inventory_182843.py::test_atp_por_almacen PASSED   [ 40%]
+Inventario/tests/test_inventory_182843.py::test_stock_nunca_negativo PASSED [ 43%]
+Inventario/tests/test_inventory_182843.py::test_precio_final_con_mejor_descuento_vigente PASSED [ 45%]
+Inventario/tests/test_inventory_182843.py::test_precio_final_sin_precio_en_lista PASSED [ 48%]
+Inventario/tests/test_inventory_182843.py::test_cascada_automatica_al_cambiar_precio_base PASSED [ 51%]
+Inventario/tests/test_requerimientos_inventario.py::test_pu01_calcular_atp_stock_10_compras_5_ventas_3_es_12 PASSED [ 54%]
+Inventario/tests/test_requerimientos_inventario.py::test_rn01_orden_cerrada_ya_no_cuenta PASSED [ 56%]
+Inventario/tests/test_requerimientos_inventario.py::test_pf01_pedido_sin_stock_con_compra_abierta_se_guarda_como_backorder PASSED [ 59%]
+Inventario/tests/test_requerimientos_inventario.py::test_socio_con_rol_equivocado PASSED [ 62%]
+Inventario/tests/test_requerimientos_inventario.py::test_pu02_salida_con_lote_inexistente_invalid_batch_number PASSED [ 64%]
+Inventario/tests/test_requerimientos_inventario.py::test_rn02_entrada_de_articulo_por_lotes_exige_lote_y_caducidad PASSED [ 67%]
+Inventario/tests/test_requerimientos_inventario.py::test_pf02_entrada_seriada_sin_series_asignacion_de_serie_requerida PASSED [ 70%]
+Inventario/tests/test_requerimientos_inventario.py::test_series_entrada_salida_y_transferencia PASSED [ 72%]
+Inventario/tests/test_requerimientos_inventario.py::test_pu03_conversion_sin_perdida_de_decimales PASSED [ 75%]
+Inventario/tests/test_requerimientos_inventario.py::test_pu03_entrada_en_cajas_se_guarda_en_piezas PASSED [ 78%]
+Inventario/tests/test_requerimientos_inventario.py::test_maestro_bloquea_cambios_con_movimientos_y_borrado PASSED [ 81%]
+Inventario/tests/test_requerimientos_inventario.py::test_salida_promedio_movil_usa_costo_unitario_correcto PASSED [ 83%]
+Inventario/tests/test_requerimientos_inventario.py::test_salida_fifo_consume_capas_mas_antiguas PASSED [ 86%]
+Inventario/tests/test_requerimientos_inventario.py::test_salida_estandar PASSED [ 89%]
+Inventario/tests/test_requerimientos_inventario.py::test_rn03_documentos_inmutables_y_reversion PASSED [ 91%]
+Inventario/tests/test_requerimientos_inventario.py::test_id01_movimiento_con_articulo_inexistente PASSED [ 94%]
+Inventario/tests/test_requerimientos_inventario.py::test_id02_no_se_puede_sacar_mas_de_lo_que_hay PASSED [ 97%]
+Inventario/tests/test_requerimientos_inventario.py::test_id03_cada_movimiento_tiene_asiento_cuadrado PASSED [100%]
+
+============================== 37 passed in 0.59s ==============================

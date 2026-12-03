@@ -1,0 +1,246 @@
+Pruebas 178823 - 2026-12-02 15:57:39 UTC - PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+ post_doc 
+----------
+       35
+(1 row)
+
+ post_doc 
+----------
+       36
+(1 row)
+
+ post_doc 
+----------
+       37
+(1 row)
+
+ post_doc 
+----------
+       38
+(1 row)
+
+ post_doc 
+----------
+       39
+(1 row)
+
+ post_doc 
+----------
+       40
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_ok 
+-----------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_ok 
+-----------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_ok 
+-----------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ expect_ok 
+-----------
+ 
+(1 row)
+
+ expect_error 
+--------------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+ check 
+-------
+ 
+(1 row)
+
+
+===== RESULTADOS PRUEBAS 178823 =====
+                                prueba                                 | resultado |                                                detalle                                                
+-----------------------------------------------------------------------+-----------+-------------------------------------------------------------------------------------------------------
+ T01 PU02 salida con lote inexistente                                  | PASA      | InvalidBatchNumber: el lote no existe o no corresponde al artículo MED-001
+ T02 RN02 entrada de artículo por lotes sin lote                       | PASA      | InvalidBatchNumber: lote requerido para el artículo MED-001
+ T03 RN02 lote de otro artículo                                        | PASA      | InvalidBatchNumber: el lote no existe o no corresponde al artículo MED-002
+ T04 RN02 lote en artículo que no se gestiona por lotes                | PASA      | InvalidBatchNumber: el artículo TOR-001 no se gestiona por lotes
+ T05 RN02 lote sin fecha de caducidad                                  | PASA      | null value in column "expiry_date" of relation "batch" violates not-null constraint
+ T06 fecha de fabricación posterior a la caducidad                     | PASA      | new row for relation "batch" violates check constraint "ck_batch_dates"
+ T07 artículo que no es de inventario                                  | PASA      | ItemNotInventory: el artículo SRV-001 no es de inventario
+ T08 PF02 entrada de artículo seriado sin series                       | PASA      | SerialRequired: Asignación de serie requerida (artículo LAP-001, esperadas 2.000000, recibidas 0)
+ T09 PF02 cantidad 2 con una sola serie                                | PASA      | SerialRequired: Asignación de serie requerida (artículo LAP-001, esperadas 2.000000, recibidas 1)
+ T10 entrada seriada correcta (2 series)                               | PASA      | sin error
+ T10b series nuevas quedan EN_STOCK en ALM-CEN / A-01                  | PASA      | status y ubicación actualizados por trg_serial_movement
+ T11 entrada de una serie que ya está en stock                         | PASA      | SerialAlreadyInStock: la serie SN-0002 ya está en existencia
+ T12 salida de serie en stock                                          | PASA      | sin error
+ T12b la serie queda VENDIDO y sin almacén                             | PASA      | SN-0002
+ T13 salida de una serie ya vendida                                    | PASA      | SerialNotAvailable: la serie SN-0001 no está disponible en el almacén de salida
+ T14 salida de serie desde otro almacén                                | PASA      | SerialNotAvailable: la serie SN-0003 no está disponible en el almacén de salida
+ T15 serie de otro artículo                                            | PASA      | SerialItemMismatch: la serie SN-0003 es del artículo LAP-001, no de TOR-001
+ T16 transferencia de serie: salida ALM-CEN, entrada ALM-NTE           | PASA      | sin error
+ T16b la serie transferida queda EN_STOCK en ALM-NTE                   | PASA      | SN-0003
+ T17 serie EN_STOCK sin almacén (CHECK)                                | PASA      | new row for relation "serial_number" violates check constraint "ck_serial_location"
+ T18 movimiento físico en almacén Drop Ship                            | PASA      | DropShipNoPhysicalStock: el almacén ALM-DS es virtual (envío directo) y no admite movimientos físicos
+ T19 existencia cargada directo en Drop Ship                           | PASA      | DropShipNoPhysicalStock: un almacén de envío directo no puede tener stock físico
+ T20 convertir en Drop Ship un almacén con stock                       | PASA      | DropShipNoPhysicalStock: el almacén ALM-CEN tiene existencias y no puede volverse Drop Ship
+ T21 ubicación de otro almacén                                         | PASA      | InvalidBinLocation: la ubicación 8 no pertenece al almacén ALM-NTE
+ T22 movimiento en almacén inactivo                                    | PASA      | InactiveWarehouse: el almacén ALM-OLD está inactivo
+ T23 venta de un lote caducado                                         | PASA      | ExpiredBatch: el lote 8 caducó el 2026-11-22
+ T24 devolución a proveedor de un lote caducado                        | PASA      | sin error
+ T25 el origen del documento no se puede modificar                     | PASA      | ImmutableDocument: los documentos de inventario no pueden editarse ni eliminarse; use una reversión
+ T26 FEFO para 60 PZA de MED-001: 50 de L-2026-01 y 10 de L-2026-02    | PASA      | L-2026-01:50,L-2026-02:10
+ T27 lotes que vencen en 30 días: A-77 y L-2026-01                     | PASA      | A-77,L-2026-01
+ T28 clientes que recibieron el lote L-2026-01                         | PASA      | CLI-01:30,CLI-02:20
+ T29 proveedor de origen del lote L-2026-01                            | PASA      | trazabilidad hacia atrás
+ T30 historial de SN-0003: entrada, salida y entrada por transferencia | PASA      | ENTRADA/ENTRADA,TRANSFERENCIA/SALIDA,TRANSFERENCIA/ENTRADA
+ T31 mercancía en recepción: 500 TOR-001                               | PASA      | v_stock_transit_receiving
+(34 rows)
+
+ pasan | fallan 
+-------+--------
+    34 |      0
+(1 row)
+

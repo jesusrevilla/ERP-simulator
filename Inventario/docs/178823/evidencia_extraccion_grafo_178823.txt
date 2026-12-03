@@ -1,0 +1,10 @@
+Extrayendo de PostgreSQL...
+  items: 10
+  warehouses: 9
+  partners: 7
+  batches: 6
+  serials: 5
+  documents: 8
+  batch_moves: 7
+  serial_moves: 4
+  doc_warehouses: 8

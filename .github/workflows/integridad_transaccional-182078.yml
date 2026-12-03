@@ -1,0 +1,176 @@
+name: 182078 - Integridad Transaccional y Agentes IA (Pruebas)
+
+on:
+  pull_request:
+    branches: [ "development", "main" ]
+    paths:
+      - "Integridad_de_las_transacciones/*-182078.*"
+      - "tests/test_integridad_transaccional-182078.py"
+      - ".github/workflows/integridad_transaccional-182078.yml"
+  workflow_dispatch:
+    inputs:
+      ejecutar_demo:
+        description: "Ejecutar demostración end-to-end de los 8 Agentes IA"
+        type: boolean
+        required: true
+        default: true
+      validar_postgresql:
+        description: "Validar DDL, triggers y SP en PostgreSQL 16"
+        type: boolean
+        required: true
+        default: true
+      ejecutar_regresion_repo:
+        description: "Ejecutar pruebas offline preexistentes del repositorio (cero regresiones)"
+        type: boolean
+        required: true
+        default: true
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas-integridad-182078:
+    name: Integridad Transaccional (TU-01..05, TF-01..03, 8 Agentes IA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: erpdb
+          POSTGRES_USER: erp
+          POSTGRES_PASSWORD: erp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: erpdb
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: erp
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias de pruebas
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest psycopg2-binary
+
+      - name: Validar esquema SQLite (DDL y triggers)
+        run: |
+          python - <<'PY'
+          import pathlib, sqlite3
+          conn = sqlite3.connect(":memory:")
+          ddl = pathlib.Path("Integridad_de_las_transacciones/schema_integridad_sqlite-182078.sql").read_text(encoding="utf-8")
+          conn.executescript(ddl)
+          tablas = len(conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall())
+          triggers = len(conn.execute("SELECT name FROM sqlite_master WHERE type='trigger'").fetchall())
+          assert tablas >= 25 and triggers >= 6, f"Esquema incompleto: tablas={tablas}, triggers={triggers}"
+          print(f"SQLite DDL OK -> Tablas: {tablas}, Triggers: {triggers}")
+          PY
+
+      - name: Validar esquema PostgreSQL 16 (CHECK RFC, triggers RF-03/RF-05 y SP RF-02)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.validar_postgresql == true }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, psycopg2
+          conn = psycopg2.connect(
+              host=os.environ["POSTGRES_HOST"],
+              port=os.environ["POSTGRES_PORT"],
+              dbname=os.environ["POSTGRES_DB"],
+              user=os.environ["POSTGRES_USER"],
+              password=os.environ["POSTGRES_PASSWORD"],
+          )
+          conn.autocommit = False
+          cur = conn.cursor()
+          ddl = pathlib.Path("Integridad_de_las_transacciones/schema_integridad_postgres-182078.sql").read_text(encoding="utf-8")
+          cur.execute(ddl)
+          conn.commit()
+
+          # Verificar inmutabilidad de bitácora (RF-03) en PostgreSQL
+          cur.execute("""
+              INSERT INTO bitacora_auditoria (
+                  usuario, direccion_ip, modulo, accion, entidad, entidad_id,
+                  hash_previo, hash_registro
+              ) VALUES ('ci_182078', '127.0.0.1', 'CI', 'TEST_INMUTABILIDAD', 'bitacora', '1',
+                        repeat('0', 64), repeat('a', 64));
+          """)
+          conn.commit()
+
+          try:
+              cur.execute("DELETE FROM bitacora_auditoria WHERE usuario = 'ci_182078';")
+              raise AssertionError("El trigger RF-03 debió bloquear DELETE en bitacora_auditoria")
+          except psycopg2.Error as err:
+              conn.rollback()
+              assert "RF-03" in str(err)
+              print("PostgreSQL RF-03 trigger inmutable verificado:", str(err).splitlines()[0])
+
+          # Verificar SP de bloqueo optimista (RF-02 / TU-04) en PostgreSQL
+          cur.execute("""
+              INSERT INTO productos (sku, nombre, precio_unitario, costo_unitario, existencia_fisica, version)
+              VALUES ('PG-SKU-01', 'Producto PG', 100.00, 60.00, 10, 7) RETURNING id;
+          """)
+          pid = cur.fetchone()[0]
+          cur.execute("CALL sp_reservar_stock_optimista(%s, %s, %s);", (pid, 3, 7))
+          cur.execute("SELECT version, existencia_apartada FROM productos WHERE id = %s;", (pid,))
+          ver, apartada = cur.fetchone()
+          conn.commit()
+          assert ver == 8 and apartada == 3
+          print(f"PostgreSQL SP optimista verificado -> version={ver}, apartada={apartada}")
+          cur.close()
+          conn.close()
+          PY
+
+      - name: Ejecutar demostración del Coordinador y los 8 Agentes IA
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.ejecutar_demo == true }}
+        run: |
+          python Integridad_de_las_transacciones/coordinador_integridad-182078.py --demo
+
+      - name: Ejecutar suite completa TU-01..TU-05, TF-01..TF-03, 8 Agentes IA y RNF-01 (pytest)
+        run: |
+          python -m pytest tests/test_integridad_transaccional-182078.py -vv --junitxml=reporte_integridad-182078.xml
+
+      - name: Verificación cruzada con unittest estándar
+        run: |
+          python -m unittest tests/test_integridad_transaccional-182078.py -v
+
+      - name: Ejecutar pruebas offline preexistentes del repositorio (cero regresiones)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.ejecutar_regresion_repo == true }}
+        run: |
+          python -m pytest tests/test_erp_comercial_cristian.py Business-Partners/CristianGodinez/tests -vv
+
+      - name: Publicar resumen de verificación en GitHub Actions
+        if: always()
+        run: |
+          cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
+          ## Resumen de Integridad Transaccional (`-182078`)
+
+          - **Pruebas Unitarias Obligatorias:** `TU-01` (`UnitOfWork.Commit`), `TU-02` (`UnitOfWork.Rollback`), `TU-03` (`PolizaValidator.Validar`), `TU-04` (`StockService.Reservar`), `TU-05` (`RetryQueue.Enviar`)
+          - **Pruebas Funcionales E2E:** `TF-01` (Falla BD en recepción), `TF-02` (Venta simultánea última existencia), `TF-03` (Compensación Saga pasarela/ERP)
+          - **Agentes IA Verificados:** Validador de Pólizas (Forward Chaining), Concurrencia (Wait-For Graph + DFS), Reintentos (Exponential Backoff + Jitter), Compensaciones (FSM Saga), Anomalías (Isolation Forest), Reabastecimiento (Holt-Winters), Riesgo de Crédito (C4.5) y Conciliador Nocturno (SHA-256)
+          - **Esquemas Validados:** SQLite (`schema_integridad_sqlite-182078.sql`) y PostgreSQL 16 (`schema_integridad_postgres-182078.sql`)
+          EOF
+
+      - name: Subir reporte XML de pruebas como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-integridad-182078
+          path: reporte_integridad-182078.xml
+          if-no-files-found: ignore

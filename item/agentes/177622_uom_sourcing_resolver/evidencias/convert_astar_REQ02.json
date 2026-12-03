@@ -1,0 +1,22 @@
+{
+  "status": "OK",
+  "item": "PASTA-TERM",
+  "cantidad": "500",
+  "de": "G",
+  "a": "OZ",
+  "metodo": "astar",
+  "motivo": "",
+  "advertencias": [],
+  "resultado": "17.636981",
+  "resultado_exacto": "800000000/45359237",
+  "ruta": "G -> KG -> LB -> OZ",
+  "factores": [
+    "0.001",
+    "2.20462262",
+    "16"
+  ],
+  "saltos": 3,
+  "costo": 3,
+  "exacta": true,
+  "nodos_expandidos": 4
+}

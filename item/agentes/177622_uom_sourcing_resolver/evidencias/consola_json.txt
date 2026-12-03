@@ -1,0 +1,45 @@
+==============================================================================
+ AGENTE 5 - UoM & Sourcing Parameter Resolver | 177622
+ Run: RUN-20261201T161512Z | metodo conversion: ASTAR
+==============================================================================
+
+[1] Conversiones
+  REQ-01 3 TARIMA -> 1500 PZA  via TARIMA -> CAJA -> PZA  exacta=True 
+  REQ-02 500 G -> 17.636981 OZ  via G -> KG -> LB -> OZ  exacta=True 
+  REQ-03 2 BOBINA -> 609.6 M  via BOBINA -> FT -> M  exacta=True 
+  REQ-04 BLOQUEADO -> DIMENSION_INCOMPATIBLE: PZA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para RAM-DDR5-16
+  REQ-05 7 PZA -> 0.7 CAJA  via PZA -> CAJA  exacta=True ! CANTIDAD_NO_ENTERA: 0.7 CAJA no es un numero entero de empaques
+  REQ-06 BLOQUEADO -> DIMENSION_INCOMPATIBLE: CAJA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para SSD-NVME-1TB (existe una equivalencia registrada pero fue rechazada por no estar autorizada)
+  REQ-07 10 JERINGA -> 0.04 KG  via JERINGA -> G -> KG  exacta=True 
+
+[2] Traza MRV + Greedy
+  Paso 1 | dominios: GPU-RTX4060=0, SSD-NVME-1TB=1, CPU-R7-7700=2, MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige GPU-RTX4060
+  Paso 2 | dominios: SSD-NVME-1TB=1, CPU-R7-7700=2, MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige SSD-NVME-1TB
+          Greedy: SSD-NVME-1TB -> V002 (h=9.33); V002:h=9.33
+  Paso 3 | dominios: CPU-R7-7700=2, MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige CPU-R7-7700
+          Greedy: CPU-R7-7700 -> V001 (h=5.42); V001:h=5.42; V002:h=6.42
+  Paso 4 | dominios: MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige MB-B650
+          Greedy: MB-B650 -> V002 (h=12.81); V004:h=54.05; V002:h=12.81
+  Paso 5 | dominios: PASTA-TERM=1, RAM-DDR5-16=2, CABLE-CU-14=2 -> MRV elige PASTA-TERM
+          Greedy: PASTA-TERM -> V005 (h=16.28); V005:h=16.28
+  Paso 6 | dominios: RAM-DDR5-16=2, CABLE-CU-14=2 -> MRV elige RAM-DDR5-16
+          Greedy: RAM-DDR5-16 -> V001 (h=5.36); V001:h=5.36; V004:h=40.45
+  Paso 7 | dominios: CABLE-CU-14=2 -> MRV elige CABLE-CU-14
+          Greedy: CABLE-CU-14 -> V006 (h=5.19); V006:h=5.19; V001:h=8.00
+
+[3] Acciones
+  [ALERTA                ] (MEDIA) Equivalencia CAJA->KG (SSD-NVME-1TB) rechazada: R2: equivalencia UnidadConteo->Masa sin autorizacion para SSD-NVME-1TB
+  [BLOQUEO               ] (ALTA ) REQ-04: DIMENSION_INCOMPATIBLE: PZA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para RAM-DDR5-16
+  [ALERTA                ] (MEDIA) REQ-05: CANTIDAD_NO_ENTERA: 0.7 CAJA no es un numero entero de empaques
+  [BLOQUEO               ] (ALTA ) REQ-06: DIMENSION_INCOMPATIBLE: CAJA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para SSD-NVME-1TB (existe una equivalencia registrada pero fue rechazada por no estar autorizada)
+  [ALERTA                ] (ALTA ) Proveedor preferente V007 (Grupo Dice) esta Bloqueado para GPU-RTX4060; actualizar el maestro de compras
+  [ESCALAMIENTO          ] (ALTA ) GPU-RTX4060: requiere 27 PZA y no hay proveedor valido (V007: C1: proveedor Bloqueado; V001: C2: lead time 21 d > maximo 12 d). Escalar a Compras/Gerencia.
+  [RECOMENDACION         ] (MEDIA) SSD-NVME-1TB: pedir 2 CAJA a V002 (CT Internacional), LT 6 d, entra 100 PZA (requerido 75; sobrecompra 33.3%), costo $145,000.00 MXN. Requiere revision: sobrecompra mayor al 20%
+  [APROBACION_AUTOMATICA ] (INFO ) CPU-R7-7700: pedir 5 CAJA a V001 (Ingram Micro Mexico), LT 5 d, entra 50 PZA (requerido 48; sobrecompra 4.2%), costo $260,000.00 MXN
+  [ALERTA                ] (ALTA ) Proveedor preferente V003 (Exel del Norte) esta Bloqueado para MB-B650; actualizar el maestro de compras
+  [RECOMENDACION         ] (MEDIA) MB-B650: pedir 8 CAJA a V002 (CT Internacional), LT 9 d, entra 40 PZA (requerido 37; sobrecompra 8.1%), costo $142,400.00 MXN. Requiere revision: no es el proveedor preferente
+  [APROBACION_AUTOMATICA ] (INFO ) PASTA-TERM: pedir 35 OZ a V005 (ThermalTech USA), LT 15 d, entra 992.23 G (requerido 880; sobrecompra 12.8%), costo $6,300.00 MXN
+  [APROBACION_AUTOMATICA ] (INFO ) RAM-DDR5-16: pedir 5 CAJA a V001 (Ingram Micro Mexico), LT 4 d, entra 125 PZA (requerido 110; sobrecompra 13.6%), costo $118,750.00 MXN
+  [RECOMENDACION         ] (MEDIA) CABLE-CU-14: pedir 3 BOBINA a V006 (Cables y Conductores del Bajio), LT 3 d, entra 914.4 M (requerido 750; sobrecompra 21.9%), costo $15,600.00 MXN. Requiere revision: sobrecompra mayor al 20%
+
+Resumen: {'ALERTA': 4, 'BLOQUEO': 2, 'ESCALAMIENTO': 1, 'RECOMENDACION': 3, 'APROBACION_AUTOMATICA': 3}

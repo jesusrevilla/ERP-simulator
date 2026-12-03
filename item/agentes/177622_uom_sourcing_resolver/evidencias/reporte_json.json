@@ -1,0 +1,816 @@
+{
+  "run_id": "RUN-20261201T161512Z",
+  "agente": "UoM & Sourcing Parameter Resolver (Agente 5)",
+  "autor": "Francisco Javier Cruz Juarez - 177622",
+  "metodo_conversion": "astar",
+  "resumen_acciones": {
+    "ALERTA": 4,
+    "BLOQUEO": 2,
+    "ESCALAMIENTO": 1,
+    "RECOMENDACION": 3,
+    "APROBACION_AUTOMATICA": 3
+  },
+  "equivalencias_rechazadas": [
+    {
+      "de": "CAJA",
+      "a": "KG",
+      "scope": "SSD-NVME-1TB",
+      "motivo": "R2: equivalencia UnidadConteo->Masa sin autorizacion para SSD-NVME-1TB"
+    }
+  ],
+  "conversiones": [
+    {
+      "id": "REQ-01",
+      "contexto": "Recepcion de compra: 3 tarimas a piezas de inventario",
+      "status": "OK",
+      "item": "RAM-DDR5-16",
+      "cantidad": "3",
+      "de": "TARIMA",
+      "a": "PZA",
+      "metodo": "astar",
+      "motivo": "",
+      "advertencias": [],
+      "resultado": "1500",
+      "resultado_exacto": "1500",
+      "ruta": "TARIMA -> CAJA -> PZA",
+      "factores": [
+        "20",
+        "25"
+      ],
+      "saltos": 2,
+      "costo": 2,
+      "exacta": true,
+      "nodos_expandidos": 2
+    },
+    {
+      "id": "REQ-02",
+      "contexto": "Cotizacion a proveedor que vende en onzas",
+      "status": "OK",
+      "item": "PASTA-TERM",
+      "cantidad": "500",
+      "de": "G",
+      "a": "OZ",
+      "metodo": "astar",
+      "motivo": "",
+      "advertencias": [],
+      "resultado": "17.636981",
+      "resultado_exacto": "800000000/45359237",
+      "ruta": "G -> KG -> LB -> OZ",
+      "factores": [
+        "0.001",
+        "2.20462262",
+        "16"
+      ],
+      "saltos": 3,
+      "costo": 3,
+      "exacta": true,
+      "nodos_expandidos": 4
+    },
+    {
+      "id": "REQ-03",
+      "contexto": "Recepcion de 2 bobinas a metros de inventario",
+      "status": "OK",
+      "item": "CABLE-CU-14",
+      "cantidad": "2",
+      "de": "BOBINA",
+      "a": "M",
+      "metodo": "astar",
+      "motivo": "",
+      "advertencias": [],
+      "resultado": "609.6",
+      "resultado_exacto": "3048/5",
+      "ruta": "BOBINA -> FT -> M",
+      "factores": [
+        "1000",
+        "0.3048"
+      ],
+      "saltos": 2,
+      "costo": 2,
+      "exacta": true,
+      "nodos_expandidos": 2
+    },
+    {
+      "id": "REQ-04",
+      "contexto": "Intento de conversion entre dimensiones incompatibles",
+      "status": "BLOQUEADO",
+      "item": "RAM-DDR5-16",
+      "cantidad": "2",
+      "de": "PZA",
+      "a": "KG",
+      "metodo": "astar",
+      "motivo": "DIMENSION_INCOMPATIBLE: PZA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para RAM-DDR5-16",
+      "advertencias": []
+    },
+    {
+      "id": "REQ-05",
+      "contexto": "Venta de 7 piezas expresada en cajas",
+      "status": "OK",
+      "item": "CPU-R7-7700",
+      "cantidad": "7",
+      "de": "PZA",
+      "a": "CAJA",
+      "metodo": "astar",
+      "motivo": "",
+      "advertencias": [
+        "CANTIDAD_NO_ENTERA: 0.7 CAJA no es un numero entero de empaques"
+      ],
+      "resultado": "0.7",
+      "resultado_exacto": "7/10",
+      "ruta": "PZA -> CAJA",
+      "factores": [
+        "0.1"
+      ],
+      "saltos": 1,
+      "costo": 1,
+      "exacta": true,
+      "nodos_expandidos": 1
+    },
+    {
+      "id": "REQ-06",
+      "contexto": "Uso de equivalencia no autorizada",
+      "status": "BLOQUEADO",
+      "item": "SSD-NVME-1TB",
+      "cantidad": "1",
+      "de": "CAJA",
+      "a": "KG",
+      "metodo": "astar",
+      "motivo": "DIMENSION_INCOMPATIBLE: CAJA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para SSD-NVME-1TB (existe una equivalencia registrada pero fue rechazada por no estar autorizada)",
+      "advertencias": []
+    },
+    {
+      "id": "REQ-07",
+      "contexto": "Consumo en jeringas a kilogramos (conversion entre dimensiones autorizada)",
+      "status": "OK",
+      "item": "PASTA-TERM",
+      "cantidad": "10",
+      "de": "JERINGA",
+      "a": "KG",
+      "metodo": "astar",
+      "motivo": "",
+      "advertencias": [],
+      "resultado": "0.04",
+      "resultado_exacto": "1/25",
+      "ruta": "JERINGA -> G -> KG",
+      "factores": [
+        "4",
+        "0.001"
+      ],
+      "saltos": 2,
+      "costo": 2,
+      "exacta": true,
+      "nodos_expandidos": 2
+    }
+  ],
+  "comparacion_bfs_vs_astar": [
+    {
+      "id": "REQ-01",
+      "bfs_ruta": "TARIMA -> CAJA -> PZA",
+      "bfs_saltos": 2,
+      "bfs_exacta": true,
+      "bfs_resultado": "1500",
+      "astar_ruta": "TARIMA -> CAJA -> PZA",
+      "astar_saltos": 2,
+      "astar_exacta": true,
+      "astar_resultado": "1500"
+    },
+    {
+      "id": "REQ-02",
+      "bfs_ruta": "G -> OZ",
+      "bfs_saltos": 1,
+      "bfs_exacta": false,
+      "bfs_resultado": "17.637",
+      "astar_ruta": "G -> KG -> LB -> OZ",
+      "astar_saltos": 3,
+      "astar_exacta": true,
+      "astar_resultado": "17.636981"
+    },
+    {
+      "id": "REQ-03",
+      "bfs_ruta": "BOBINA -> FT -> M",
+      "bfs_saltos": 2,
+      "bfs_exacta": true,
+      "bfs_resultado": "609.6",
+      "astar_ruta": "BOBINA -> FT -> M",
+      "astar_saltos": 2,
+      "astar_exacta": true,
+      "astar_resultado": "609.6"
+    },
+    {
+      "id": "REQ-04",
+      "bfs_ruta": null,
+      "bfs_saltos": null,
+      "bfs_exacta": null,
+      "bfs_resultado": null,
+      "astar_ruta": null,
+      "astar_saltos": null,
+      "astar_exacta": null,
+      "astar_resultado": null
+    },
+    {
+      "id": "REQ-05",
+      "bfs_ruta": "PZA -> CAJA",
+      "bfs_saltos": 1,
+      "bfs_exacta": true,
+      "bfs_resultado": "0.7",
+      "astar_ruta": "PZA -> CAJA",
+      "astar_saltos": 1,
+      "astar_exacta": true,
+      "astar_resultado": "0.7"
+    },
+    {
+      "id": "REQ-06",
+      "bfs_ruta": null,
+      "bfs_saltos": null,
+      "bfs_exacta": null,
+      "bfs_resultado": null,
+      "astar_ruta": null,
+      "astar_saltos": null,
+      "astar_exacta": null,
+      "astar_resultado": null
+    },
+    {
+      "id": "REQ-07",
+      "bfs_ruta": "JERINGA -> G -> KG",
+      "bfs_saltos": 2,
+      "bfs_exacta": true,
+      "bfs_resultado": "0.04",
+      "astar_ruta": "JERINGA -> G -> KG",
+      "astar_saltos": 2,
+      "astar_exacta": true,
+      "astar_resultado": "0.04"
+    }
+  ],
+  "abastecimiento": [
+    {
+      "paso_mrv": 1,
+      "articulo": "GPU-RTX4060",
+      "nombre": "Tarjeta grafica RTX 4060 8GB",
+      "critico": true,
+      "unidad_inventario": "PZA",
+      "existencia": "3",
+      "punto_reorden": "10",
+      "requerido": "27",
+      "tamano_dominio": 0,
+      "estado": "ESCALADO",
+      "elegido": null,
+      "candidatos": [],
+      "descartados": [
+        {
+          "proveedor": "V007",
+          "motivo": "C1: proveedor Bloqueado"
+        },
+        {
+          "proveedor": "V001",
+          "motivo": "C2: lead time 21 d > maximo 12 d"
+        }
+      ]
+    },
+    {
+      "paso_mrv": 2,
+      "articulo": "SSD-NVME-1TB",
+      "nombre": "SSD 1TB NVMe Gen4",
+      "critico": true,
+      "unidad_inventario": "PZA",
+      "existencia": "15",
+      "punto_reorden": "30",
+      "requerido": "75",
+      "tamano_dominio": 1,
+      "estado": "REQUIERE_REVISION",
+      "elegido": {
+        "proveedor": "V002",
+        "nombre": "CT Internacional",
+        "preferente": true,
+        "lead_time_dias": 6,
+        "unidad_compra": "CAJA",
+        "moq": 1,
+        "multiplo": 1,
+        "requerido_en_unidad_compra": "1.5",
+        "cantidad_a_pedir": 2,
+        "recibido_en_unidad_inventario": "100",
+        "sobrecompra_pct": 33.33,
+        "conversion": "PZA -> CAJA",
+        "conversion_exacta": true,
+        "costo_total_mxn": 145000.0,
+        "h": 9.333
+      },
+      "candidatos": [
+        {
+          "proveedor": "V002",
+          "nombre": "CT Internacional",
+          "preferente": true,
+          "lead_time_dias": 6,
+          "unidad_compra": "CAJA",
+          "moq": 1,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "1.5",
+          "cantidad_a_pedir": 2,
+          "recibido_en_unidad_inventario": "100",
+          "sobrecompra_pct": 33.33,
+          "conversion": "PZA -> CAJA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 145000.0,
+          "h": 9.333
+        }
+      ],
+      "descartados": [
+        {
+          "proveedor": "V007",
+          "motivo": "C1: proveedor Bloqueado"
+        }
+      ]
+    },
+    {
+      "paso_mrv": 3,
+      "articulo": "CPU-R7-7700",
+      "nombre": "CPU AMD Ryzen 7 7700",
+      "critico": true,
+      "unidad_inventario": "PZA",
+      "existencia": "12",
+      "punto_reorden": "20",
+      "requerido": "48",
+      "tamano_dominio": 2,
+      "estado": "APROBACION_AUTOMATICA",
+      "elegido": {
+        "proveedor": "V001",
+        "nombre": "Ingram Micro Mexico",
+        "preferente": true,
+        "lead_time_dias": 5,
+        "unidad_compra": "CAJA",
+        "moq": 1,
+        "multiplo": 1,
+        "requerido_en_unidad_compra": "4.8",
+        "cantidad_a_pedir": 5,
+        "recibido_en_unidad_inventario": "50",
+        "sobrecompra_pct": 4.17,
+        "conversion": "PZA -> CAJA",
+        "conversion_exacta": true,
+        "costo_total_mxn": 260000.0,
+        "h": 5.417
+      },
+      "candidatos": [
+        {
+          "proveedor": "V001",
+          "nombre": "Ingram Micro Mexico",
+          "preferente": true,
+          "lead_time_dias": 5,
+          "unidad_compra": "CAJA",
+          "moq": 1,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "4.8",
+          "cantidad_a_pedir": 5,
+          "recibido_en_unidad_inventario": "50",
+          "sobrecompra_pct": 4.17,
+          "conversion": "PZA -> CAJA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 260000.0,
+          "h": 5.417
+        },
+        {
+          "proveedor": "V002",
+          "nombre": "CT Internacional",
+          "preferente": false,
+          "lead_time_dias": 3,
+          "unidad_compra": "CAJA",
+          "moq": 2,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "4.8",
+          "cantidad_a_pedir": 5,
+          "recibido_en_unidad_inventario": "50",
+          "sobrecompra_pct": 4.17,
+          "conversion": "PZA -> CAJA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 257500.0,
+          "h": 6.417
+        }
+      ],
+      "descartados": []
+    },
+    {
+      "paso_mrv": 4,
+      "articulo": "MB-B650",
+      "nombre": "Motherboard B650 ATX",
+      "critico": true,
+      "unidad_inventario": "PZA",
+      "existencia": "8",
+      "punto_reorden": "15",
+      "requerido": "37",
+      "tamano_dominio": 2,
+      "estado": "REQUIERE_REVISION",
+      "elegido": {
+        "proveedor": "V002",
+        "nombre": "CT Internacional",
+        "preferente": false,
+        "lead_time_dias": 9,
+        "unidad_compra": "CAJA",
+        "moq": 2,
+        "multiplo": 2,
+        "requerido_en_unidad_compra": "7.4",
+        "cantidad_a_pedir": 8,
+        "recibido_en_unidad_inventario": "40",
+        "sobrecompra_pct": 8.11,
+        "conversion": "PZA -> CAJA",
+        "conversion_exacta": true,
+        "costo_total_mxn": 142400.0,
+        "h": 12.811
+      },
+      "candidatos": [
+        {
+          "proveedor": "V002",
+          "nombre": "CT Internacional",
+          "preferente": false,
+          "lead_time_dias": 9,
+          "unidad_compra": "CAJA",
+          "moq": 2,
+          "multiplo": 2,
+          "requerido_en_unidad_compra": "7.4",
+          "cantidad_a_pedir": 8,
+          "recibido_en_unidad_inventario": "40",
+          "sobrecompra_pct": 8.11,
+          "conversion": "PZA -> CAJA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 142400.0,
+          "h": 12.811
+        },
+        {
+          "proveedor": "V004",
+          "nombre": "PCH Mayoreo",
+          "preferente": false,
+          "lead_time_dias": 7,
+          "unidad_compra": "TARIMA",
+          "moq": 1,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "0.185",
+          "cantidad_a_pedir": 1,
+          "recibido_en_unidad_inventario": "200",
+          "sobrecompra_pct": 440.54,
+          "conversion": "PZA -> CAJA -> TARIMA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 680000.0,
+          "h": 54.054
+        }
+      ],
+      "descartados": [
+        {
+          "proveedor": "V003",
+          "motivo": "C1: proveedor Bloqueado"
+        }
+      ]
+    },
+    {
+      "paso_mrv": 5,
+      "articulo": "PASTA-TERM",
+      "nombre": "Pasta termica de plata",
+      "critico": false,
+      "unidad_inventario": "G",
+      "existencia": "120",
+      "punto_reorden": "200",
+      "requerido": "880",
+      "tamano_dominio": 1,
+      "estado": "APROBACION_AUTOMATICA",
+      "elegido": {
+        "proveedor": "V005",
+        "nombre": "ThermalTech USA",
+        "preferente": true,
+        "lead_time_dias": 15,
+        "unidad_compra": "OZ",
+        "moq": 10,
+        "multiplo": 5,
+        "requerido_en_unidad_compra": "31.0411",
+        "cantidad_a_pedir": 35,
+        "recibido_en_unidad_inventario": "992.2333",
+        "sobrecompra_pct": 12.75,
+        "conversion": "G -> KG -> LB -> OZ",
+        "conversion_exacta": true,
+        "costo_total_mxn": 6300.0,
+        "h": 16.275
+      },
+      "candidatos": [
+        {
+          "proveedor": "V005",
+          "nombre": "ThermalTech USA",
+          "preferente": true,
+          "lead_time_dias": 15,
+          "unidad_compra": "OZ",
+          "moq": 10,
+          "multiplo": 5,
+          "requerido_en_unidad_compra": "31.0411",
+          "cantidad_a_pedir": 35,
+          "recibido_en_unidad_inventario": "992.2333",
+          "sobrecompra_pct": 12.75,
+          "conversion": "G -> KG -> LB -> OZ",
+          "conversion_exacta": true,
+          "costo_total_mxn": 6300.0,
+          "h": 16.275
+        }
+      ],
+      "descartados": [
+        {
+          "proveedor": "V002",
+          "motivo": "C4: proveedor sin capacidad de ordenes en esta corrida"
+        }
+      ]
+    },
+    {
+      "paso_mrv": 6,
+      "articulo": "RAM-DDR5-16",
+      "nombre": "Memoria Kingston Fury 16GB DDR5",
+      "critico": true,
+      "unidad_inventario": "PZA",
+      "existencia": "40",
+      "punto_reorden": "50",
+      "requerido": "110",
+      "tamano_dominio": 2,
+      "estado": "APROBACION_AUTOMATICA",
+      "elegido": {
+        "proveedor": "V001",
+        "nombre": "Ingram Micro Mexico",
+        "preferente": true,
+        "lead_time_dias": 4,
+        "unidad_compra": "CAJA",
+        "moq": 1,
+        "multiplo": 1,
+        "requerido_en_unidad_compra": "4.4",
+        "cantidad_a_pedir": 5,
+        "recibido_en_unidad_inventario": "125",
+        "sobrecompra_pct": 13.64,
+        "conversion": "PZA -> CAJA",
+        "conversion_exacta": true,
+        "costo_total_mxn": 118750.0,
+        "h": 5.364
+      },
+      "candidatos": [
+        {
+          "proveedor": "V001",
+          "nombre": "Ingram Micro Mexico",
+          "preferente": true,
+          "lead_time_dias": 4,
+          "unidad_compra": "CAJA",
+          "moq": 1,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "4.4",
+          "cantidad_a_pedir": 5,
+          "recibido_en_unidad_inventario": "125",
+          "sobrecompra_pct": 13.64,
+          "conversion": "PZA -> CAJA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 118750.0,
+          "h": 5.364
+        },
+        {
+          "proveedor": "V004",
+          "nombre": "PCH Mayoreo",
+          "preferente": false,
+          "lead_time_dias": 2,
+          "unidad_compra": "TARIMA",
+          "moq": 1,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "0.22",
+          "cantidad_a_pedir": 1,
+          "recibido_en_unidad_inventario": "500",
+          "sobrecompra_pct": 354.55,
+          "conversion": "PZA -> CAJA -> TARIMA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 460000.0,
+          "h": 40.455
+        }
+      ],
+      "descartados": []
+    },
+    {
+      "paso_mrv": 7,
+      "articulo": "CABLE-CU-14",
+      "nombre": "Cable de cobre calibre 14 AWG",
+      "critico": false,
+      "unidad_inventario": "M",
+      "existencia": "150",
+      "punto_reorden": "300",
+      "requerido": "750",
+      "tamano_dominio": 2,
+      "estado": "REQUIERE_REVISION",
+      "elegido": {
+        "proveedor": "V006",
+        "nombre": "Cables y Conductores del Bajio",
+        "preferente": true,
+        "lead_time_dias": 3,
+        "unidad_compra": "BOBINA",
+        "moq": 1,
+        "multiplo": 1,
+        "requerido_en_unidad_compra": "2.4606",
+        "cantidad_a_pedir": 3,
+        "recibido_en_unidad_inventario": "914.4",
+        "sobrecompra_pct": 21.92,
+        "conversion": "M -> FT -> BOBINA",
+        "conversion_exacta": true,
+        "costo_total_mxn": 15600.0,
+        "h": 5.192
+      },
+      "candidatos": [
+        {
+          "proveedor": "V006",
+          "nombre": "Cables y Conductores del Bajio",
+          "preferente": true,
+          "lead_time_dias": 3,
+          "unidad_compra": "BOBINA",
+          "moq": 1,
+          "multiplo": 1,
+          "requerido_en_unidad_compra": "2.4606",
+          "cantidad_a_pedir": 3,
+          "recibido_en_unidad_inventario": "914.4",
+          "sobrecompra_pct": 21.92,
+          "conversion": "M -> FT -> BOBINA",
+          "conversion_exacta": true,
+          "costo_total_mxn": 15600.0,
+          "h": 5.192
+        },
+        {
+          "proveedor": "V001",
+          "nombre": "Ingram Micro Mexico",
+          "preferente": false,
+          "lead_time_dias": 5,
+          "unidad_compra": "M",
+          "moq": 100,
+          "multiplo": 50,
+          "requerido_en_unidad_compra": "750",
+          "cantidad_a_pedir": 750,
+          "recibido_en_unidad_inventario": "750",
+          "sobrecompra_pct": 0.0,
+          "conversion": "M",
+          "conversion_exacta": true,
+          "costo_total_mxn": 14250.0,
+          "h": 8.0
+        }
+      ],
+      "descartados": []
+    }
+  ],
+  "traza_mrv": [
+    "Paso 1 | dominios: GPU-RTX4060=0, SSD-NVME-1TB=1, CPU-R7-7700=2, MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige GPU-RTX4060",
+    "Paso 2 | dominios: SSD-NVME-1TB=1, CPU-R7-7700=2, MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige SSD-NVME-1TB",
+    "        Greedy: SSD-NVME-1TB -> V002 (h=9.33); V002:h=9.33",
+    "Paso 3 | dominios: CPU-R7-7700=2, MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige CPU-R7-7700",
+    "        Greedy: CPU-R7-7700 -> V001 (h=5.42); V001:h=5.42; V002:h=6.42",
+    "Paso 4 | dominios: MB-B650=2, RAM-DDR5-16=2, CABLE-CU-14=2, PASTA-TERM=2 -> MRV elige MB-B650",
+    "        Greedy: MB-B650 -> V002 (h=12.81); V004:h=54.05; V002:h=12.81",
+    "Paso 5 | dominios: PASTA-TERM=1, RAM-DDR5-16=2, CABLE-CU-14=2 -> MRV elige PASTA-TERM",
+    "        Greedy: PASTA-TERM -> V005 (h=16.28); V005:h=16.28",
+    "Paso 6 | dominios: RAM-DDR5-16=2, CABLE-CU-14=2 -> MRV elige RAM-DDR5-16",
+    "        Greedy: RAM-DDR5-16 -> V001 (h=5.36); V001:h=5.36; V004:h=40.45",
+    "Paso 7 | dominios: CABLE-CU-14=2 -> MRV elige CABLE-CU-14",
+    "        Greedy: CABLE-CU-14 -> V006 (h=5.19); V006:h=5.19; V001:h=8.00"
+  ],
+  "acciones": [
+    {
+      "type": "ALERTA",
+      "severity": "MEDIA",
+      "message": "Equivalencia CAJA->KG (SSD-NVME-1TB) rechazada: R2: equivalencia UnidadConteo->Masa sin autorizacion para SSD-NVME-1TB",
+      "item": "SSD-NVME-1TB",
+      "vendor": null
+    },
+    {
+      "type": "BLOQUEO",
+      "severity": "ALTA",
+      "message": "REQ-04: DIMENSION_INCOMPATIBLE: PZA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para RAM-DDR5-16",
+      "item": "RAM-DDR5-16",
+      "vendor": null
+    },
+    {
+      "type": "ALERTA",
+      "severity": "MEDIA",
+      "message": "REQ-05: CANTIDAD_NO_ENTERA: 0.7 CAJA no es un numero entero de empaques",
+      "item": "CPU-R7-7700",
+      "vendor": null
+    },
+    {
+      "type": "BLOQUEO",
+      "severity": "ALTA",
+      "message": "REQ-06: DIMENSION_INCOMPATIBLE: CAJA (UnidadConteo) -> KG (Masa) sin equivalencia autorizada para SSD-NVME-1TB (existe una equivalencia registrada pero fue rechazada por no estar autorizada)",
+      "item": "SSD-NVME-1TB",
+      "vendor": null
+    },
+    {
+      "type": "ALERTA",
+      "severity": "ALTA",
+      "message": "Proveedor preferente V007 (Grupo Dice) esta Bloqueado para GPU-RTX4060; actualizar el maestro de compras",
+      "item": "GPU-RTX4060",
+      "vendor": "V007"
+    },
+    {
+      "type": "ESCALAMIENTO",
+      "severity": "ALTA",
+      "message": "GPU-RTX4060: requiere 27 PZA y no hay proveedor valido (V007: C1: proveedor Bloqueado; V001: C2: lead time 21 d > maximo 12 d). Escalar a Compras/Gerencia.",
+      "item": "GPU-RTX4060",
+      "vendor": null
+    },
+    {
+      "type": "RECOMENDACION",
+      "severity": "MEDIA",
+      "message": "SSD-NVME-1TB: pedir 2 CAJA a V002 (CT Internacional), LT 6 d, entra 100 PZA (requerido 75; sobrecompra 33.3%), costo $145,000.00 MXN. Requiere revision: sobrecompra mayor al 20%",
+      "item": "SSD-NVME-1TB",
+      "vendor": "V002"
+    },
+    {
+      "type": "APROBACION_AUTOMATICA",
+      "severity": "INFO",
+      "message": "CPU-R7-7700: pedir 5 CAJA a V001 (Ingram Micro Mexico), LT 5 d, entra 50 PZA (requerido 48; sobrecompra 4.2%), costo $260,000.00 MXN",
+      "item": "CPU-R7-7700",
+      "vendor": "V001"
+    },
+    {
+      "type": "ALERTA",
+      "severity": "ALTA",
+      "message": "Proveedor preferente V003 (Exel del Norte) esta Bloqueado para MB-B650; actualizar el maestro de compras",
+      "item": "MB-B650",
+      "vendor": "V003"
+    },
+    {
+      "type": "RECOMENDACION",
+      "severity": "MEDIA",
+      "message": "MB-B650: pedir 8 CAJA a V002 (CT Internacional), LT 9 d, entra 40 PZA (requerido 37; sobrecompra 8.1%), costo $142,400.00 MXN. Requiere revision: no es el proveedor preferente",
+      "item": "MB-B650",
+      "vendor": "V002"
+    },
+    {
+      "type": "APROBACION_AUTOMATICA",
+      "severity": "INFO",
+      "message": "PASTA-TERM: pedir 35 OZ a V005 (ThermalTech USA), LT 15 d, entra 992.23 G (requerido 880; sobrecompra 12.8%), costo $6,300.00 MXN",
+      "item": "PASTA-TERM",
+      "vendor": "V005"
+    },
+    {
+      "type": "APROBACION_AUTOMATICA",
+      "severity": "INFO",
+      "message": "RAM-DDR5-16: pedir 5 CAJA a V001 (Ingram Micro Mexico), LT 4 d, entra 125 PZA (requerido 110; sobrecompra 13.6%), costo $118,750.00 MXN",
+      "item": "RAM-DDR5-16",
+      "vendor": "V001"
+    },
+    {
+      "type": "RECOMENDACION",
+      "severity": "MEDIA",
+      "message": "CABLE-CU-14: pedir 3 BOBINA a V006 (Cables y Conductores del Bajio), LT 3 d, entra 914.4 M (requerido 750; sobrecompra 21.9%), costo $15,600.00 MXN. Requiere revision: sobrecompra mayor al 20%",
+      "item": "CABLE-CU-14",
+      "vendor": "V006"
+    }
+  ],
+  "recomendaciones_compra": [
+    {
+      "item": "SSD-NVME-1TB",
+      "vendor": "V002",
+      "orderQty": 2,
+      "purchaseUom": "CAJA",
+      "receivedQty": 100.0,
+      "overbuyPct": 33.33,
+      "heuristic": 9.333,
+      "status": "REQUIERE_REVISION"
+    },
+    {
+      "item": "CPU-R7-7700",
+      "vendor": "V001",
+      "orderQty": 5,
+      "purchaseUom": "CAJA",
+      "receivedQty": 50.0,
+      "overbuyPct": 4.17,
+      "heuristic": 5.417,
+      "status": "APROBACION_AUTOMATICA"
+    },
+    {
+      "item": "MB-B650",
+      "vendor": "V002",
+      "orderQty": 8,
+      "purchaseUom": "CAJA",
+      "receivedQty": 40.0,
+      "overbuyPct": 8.11,
+      "heuristic": 12.811,
+      "status": "REQUIERE_REVISION"
+    },
+    {
+      "item": "PASTA-TERM",
+      "vendor": "V005",
+      "orderQty": 35,
+      "purchaseUom": "OZ",
+      "receivedQty": 992.233309375,
+      "overbuyPct": 12.75,
+      "heuristic": 16.275,
+      "status": "APROBACION_AUTOMATICA"
+    },
+    {
+      "item": "RAM-DDR5-16",
+      "vendor": "V001",
+      "orderQty": 5,
+      "purchaseUom": "CAJA",
+      "receivedQty": 125.0,
+      "overbuyPct": 13.64,
+      "heuristic": 5.364,
+      "status": "APROBACION_AUTOMATICA"
+    },
+    {
+      "item": "CABLE-CU-14",
+      "vendor": "V006",
+      "orderQty": 3,
+      "purchaseUom": "BOBINA",
+      "receivedQty": 914.4,
+      "overbuyPct": 21.92,
+      "heuristic": 5.192,
+      "status": "REQUIERE_REVISION"
+    }
+  ]
+}

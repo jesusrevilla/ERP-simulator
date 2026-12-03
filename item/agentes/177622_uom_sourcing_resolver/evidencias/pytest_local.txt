@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 30 items
+
+tests/test_agent.py::test_ciclo_completo_genera_todas_las_acciones PASSED [  3%]
+tests/test_agent.py::test_alerta_preferente_bloqueado PASSED             [  6%]
+tests/test_agent.py::test_comparacion_bfs_astar_en_reporte PASSED        [ 10%]
+tests/test_agent.py::test_reporte_serializable_y_markdown PASSED         [ 13%]
+tests/test_agent.py::test_dataset_desde_filas_tipo_neo4j PASSED          [ 16%]
+tests/test_agent.py::test_cli_run_json PASSED                            [ 20%]
+tests/test_agent.py::test_cli_convert PASSED                             [ 23%]
+tests/test_agent.py::test_seed_cypher_sincronizado_con_json PASSED       [ 26%]
+tests/test_agent.py::test_consultas_cypher_parseables PASSED             [ 30%]
+tests/test_agent.py::test_integracion_neo4j_mismo_resultado_que_json SKIPPED [ 33%]
+tests/test_sourcing_selector.py::test_redondeo_moq_y_multiplo PASSED     [ 36%]
+tests/test_sourcing_selector.py::test_solo_articulos_bajo_punto_de_reorden PASSED [ 40%]
+tests/test_sourcing_selector.py::test_mrv_atiende_primero_al_mas_restringido PASSED [ 43%]
+tests/test_sourcing_selector.py::test_proveedor_bloqueado_y_lead_time_se_descartan PASSED [ 46%]
+tests/test_sourcing_selector.py::test_greedy_elige_menor_heuristica PASSED [ 50%]
+tests/test_sourcing_selector.py::test_preferente_bloqueado_usa_alternativo PASSED [ 53%]
+tests/test_sourcing_selector.py::test_forward_checking_por_capacidad PASSED [ 56%]
+tests/test_sourcing_selector.py::test_sin_restriccion_de_capacidad_pasta_iria_a_v002 PASSED [ 60%]
+tests/test_sourcing_selector.py::test_cantidad_recibida_cubre_lo_requerido PASSED [ 63%]
+tests/test_uom_converter.py::test_conversion_multinivel_tarima_a_piezas PASSED [ 66%]
+tests/test_uom_converter.py::test_equivalencias_son_propias_del_articulo PASSED [ 70%]
+tests/test_uom_converter.py::test_bfs_minimiza_saltos_pero_astar_prefiere_ruta_exacta PASSED [ 73%]
+tests/test_uom_converter.py::test_astar_resultado_exacto_vs_factor_redondeado PASSED [ 76%]
+tests/test_uom_converter.py::test_bloqueo_dimension_incompatible PASSED  [ 80%]
+tests/test_uom_converter.py::test_equivalencia_no_autorizada_es_rechazada PASSED [ 83%]
+tests/test_uom_converter.py::test_conversion_entre_dimensiones_autorizada PASSED [ 86%]
+tests/test_uom_converter.py::test_advertencia_cantidad_no_entera PASSED  [ 90%]
+tests/test_uom_converter.py::test_ida_y_vuelta_es_exacta PASSED          [ 93%]
+tests/test_uom_converter.py::test_misma_unidad PASSED                    [ 96%]
+tests/test_uom_converter.py::test_unidad_inexistente PASSED              [100%]
+
+======================== 29 passed, 1 skipped in 0.17s =========================

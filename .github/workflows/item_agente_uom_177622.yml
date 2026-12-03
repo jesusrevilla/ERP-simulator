@@ -1,0 +1,116 @@
+name: Agente 5 - UoM & Sourcing Resolver (177622)
+
+on:
+  push:
+    branches: [ "feature/177622" ]
+    paths:
+      - "item/agentes/177622_uom_sourcing_resolver/**"
+      - ".github/workflows/item_agente_uom_177622.yml"
+  pull_request:
+    paths:
+      - "item/agentes/177622_uom_sourcing_resolver/**"
+      - ".github/workflows/item_agente_uom_177622.yml"
+  workflow_dispatch:
+  schedule:
+    # Ejecucion ciclica del agente: lunes a viernes 07:17 hora del centro de Mexico (13:17 UTC)
+    - cron: "17 13 * * 1-5"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: item/agentes/177622_uom_sourcing_resolver
+
+jobs:
+  pruebas-unitarias:
+    name: Pruebas unitarias (modo JSON)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Ejecutar pytest
+        run: |
+          mkdir -p evidencias/ci
+          python -m pytest -v --junitxml=evidencias/ci/junit_unitarias.xml | tee evidencias/ci/pytest_unitarias.txt
+        shell: bash
+      - name: Ejecutar agente (fuente JSON)
+        run: python -m uom_sourcing run --source json --out evidencias/ci | tee evidencias/ci/consola_json.txt
+        shell: bash
+      - name: Publicar resumen
+        if: always()
+        run: cat evidencias/ci/reporte_json.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-json-177622
+          path: item/agentes/177622_uom_sourcing_resolver/evidencias/ci/
+
+  agente-neo4j:
+    name: Agente sobre Neo4j (Knowledge Graph)
+    runs-on: ubuntu-latest
+    needs: pruebas-unitarias
+    services:
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/password123
+        ports:
+          - 7687:7687
+          - 7474:7474
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p password123 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 12
+    env:
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password123
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Esperar a Neo4j
+        run: |
+          python - <<'EOF'
+          import time
+          from neo4j import GraphDatabase
+          for i in range(30):
+              try:
+                  d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "password123"))
+                  d.verify_connectivity(); d.close(); print("Neo4j listo"); break
+              except Exception as e:
+                  print("esperando...", e); time.sleep(5)
+          else:
+              raise SystemExit("Neo4j no respondio")
+          EOF
+      - name: Cargar grafo, ejecutar agente y escribir decisiones en Neo4j
+        run: |
+          mkdir -p evidencias/ci
+          python -m uom_sourcing run --source neo4j --seed --reset --write-back --out evidencias/ci \
+            | tee evidencias/ci/consola_neo4j.txt
+        shell: bash
+      - name: Ejecutar consultas Cypher (evidencia)
+        run: python scripts/ejecutar_consultas.py --out evidencias/ci/consultas_neo4j.md
+      - name: Prueba de integracion JSON vs Neo4j
+        run: python -m pytest -v tests/test_agent.py -k integracion | tee evidencias/ci/pytest_integracion.txt
+        shell: bash
+      - name: Publicar resumen
+        if: always()
+        run: |
+          cat evidencias/ci/reporte_neo4j.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat evidencias/ci/consultas_neo4j.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-neo4j-177622
+          path: item/agentes/177622_uom_sourcing_resolver/evidencias/ci/

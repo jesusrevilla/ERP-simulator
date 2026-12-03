@@ -1,0 +1,97 @@
+{
+  "_meta": {
+    "empresa": "TechAssembly S.A.",
+    "modulo": "Item Master Data",
+    "agente": "Agente 5 - UoM & Sourcing Parameter Resolver",
+    "autor": "Francisco Javier Cruz Juarez (177622)",
+    "nota": "Datos sinteticos de prueba. Factores como texto para conservar exactitud (fracciones/decimales)."
+  },
+  "units": [
+    {"code": "PZA",     "name": "Pieza",                 "dimension": "UnidadConteo"},
+    {"code": "CAJA",    "name": "Caja",                  "dimension": "UnidadConteo"},
+    {"code": "TARIMA",  "name": "Tarima",                "dimension": "UnidadConteo"},
+    {"code": "JERINGA", "name": "Jeringa",               "dimension": "UnidadConteo"},
+    {"code": "BOBINA",  "name": "Bobina",                "dimension": "UnidadConteo"},
+    {"code": "G",       "name": "Gramo",                 "dimension": "Masa"},
+    {"code": "KG",      "name": "Kilogramo",             "dimension": "Masa"},
+    {"code": "LB",      "name": "Libra",                 "dimension": "Masa"},
+    {"code": "OZ",      "name": "Onza",                  "dimension": "Masa"},
+    {"code": "M",       "name": "Metro",                 "dimension": "Longitud"},
+    {"code": "CM",      "name": "Centimetro",            "dimension": "Longitud"},
+    {"code": "FT",      "name": "Pie",                   "dimension": "Longitud"}
+  ],
+  "conversions": [
+    {"from": "KG",  "to": "G",   "factor": "1000",       "exact": true,  "scope": "GLOBAL"},
+    {"from": "LB",  "to": "KG",  "factor": "0.45359237", "exact": true,  "scope": "GLOBAL"},
+    {"from": "LB",  "to": "OZ",  "factor": "16",         "exact": true,  "scope": "GLOBAL"},
+    {"from": "G",   "to": "OZ",  "factor": "0.035274",   "exact": false, "scope": "GLOBAL", "nota": "Factor heredado del ERP anterior, redondeado a 6 decimales"},
+    {"from": "M",   "to": "CM",  "factor": "100",        "exact": true,  "scope": "GLOBAL"},
+    {"from": "FT",  "to": "M",   "factor": "0.3048",     "exact": true,  "scope": "GLOBAL"},
+    {"from": "M",   "to": "FT",  "factor": "3.2808",     "exact": false, "scope": "GLOBAL", "nota": "Factor heredado, redondeado a 4 decimales"},
+
+    {"from": "CAJA",    "to": "PZA",  "factor": "10",   "exact": true, "scope": "CPU-R7-7700"},
+    {"from": "CAJA",    "to": "PZA",  "factor": "5",    "exact": true, "scope": "MB-B650"},
+    {"from": "TARIMA",  "to": "CAJA", "factor": "40",   "exact": true, "scope": "MB-B650"},
+    {"from": "CAJA",    "to": "PZA",  "factor": "25",   "exact": true, "scope": "RAM-DDR5-16"},
+    {"from": "TARIMA",  "to": "CAJA", "factor": "20",   "exact": true, "scope": "RAM-DDR5-16"},
+    {"from": "CAJA",    "to": "PZA",  "factor": "50",   "exact": true, "scope": "SSD-NVME-1TB"},
+    {"from": "TARIMA",  "to": "PZA",  "factor": "30",   "exact": true, "scope": "PSU-750W"},
+    {"from": "CAJA",    "to": "PZA",  "factor": "4",    "exact": true, "scope": "GPU-RTX4060"},
+    {"from": "JERINGA", "to": "G",    "factor": "4",    "exact": true, "scope": "PASTA-TERM", "authorized": true, "nota": "Equivalencia autorizada conteo->masa (1 jeringa = 4 g)"},
+    {"from": "BOBINA",  "to": "FT",   "factor": "1000", "exact": true, "scope": "CABLE-CU-14", "authorized": true, "nota": "Equivalencia autorizada conteo->longitud (1 bobina = 1000 ft)"},
+    {"from": "CAJA",    "to": "KG",   "factor": "2",    "exact": true, "scope": "SSD-NVME-1TB", "authorized": false, "nota": "Equivalencia NO autorizada: debe ser rechazada por el agente"}
+  ],
+  "items": [
+    {"code": "CPU-R7-7700",  "name": "CPU AMD Ryzen 7 7700",          "itemType": "Componente", "category": "Procesadores",    "critical": true,  "inventoryUom": "PZA", "onHand": 12,   "reorderPoint": 20,   "maxStock": 60,   "maxLeadTimeDays": 10},
+    {"code": "MB-B650",      "name": "Motherboard B650 ATX",          "itemType": "Componente", "category": "Tarjetas madre",  "critical": true,  "inventoryUom": "PZA", "onHand": 8,    "reorderPoint": 15,   "maxStock": 45,   "maxLeadTimeDays": 10},
+    {"code": "RAM-DDR5-16",  "name": "Memoria Kingston Fury 16GB DDR5","itemType": "Componente", "category": "Memorias",       "critical": true,  "inventoryUom": "PZA", "onHand": 40,   "reorderPoint": 50,   "maxStock": 150,  "maxLeadTimeDays": 7},
+    {"code": "SSD-NVME-1TB", "name": "SSD 1TB NVMe Gen4",             "itemType": "Componente", "category": "Almacenamiento", "critical": true,  "inventoryUom": "PZA", "onHand": 15,   "reorderPoint": 30,   "maxStock": 90,   "maxLeadTimeDays": 8},
+    {"code": "PSU-750W",     "name": "Fuente de poder 750W 80+ Gold", "itemType": "Componente", "category": "Energia",        "critical": false, "inventoryUom": "PZA", "onHand": 50,   "reorderPoint": 20,   "maxStock": 80,   "maxLeadTimeDays": 15},
+    {"code": "GPU-RTX4060",  "name": "Tarjeta grafica RTX 4060 8GB",  "itemType": "Componente", "category": "Graficos",       "critical": true,  "inventoryUom": "PZA", "onHand": 3,    "reorderPoint": 10,   "maxStock": 30,   "maxLeadTimeDays": 12},
+    {"code": "PASTA-TERM",   "name": "Pasta termica de plata",        "itemType": "Consumible", "category": "Consumibles",    "critical": false, "inventoryUom": "G",   "onHand": 120,  "reorderPoint": 200,  "maxStock": 1000, "maxLeadTimeDays": 20},
+    {"code": "CABLE-CU-14",  "name": "Cable de cobre calibre 14 AWG", "itemType": "Consumible", "category": "Consumibles",    "critical": false, "inventoryUom": "M",   "onHand": 150,  "reorderPoint": 300,  "maxStock": 900,  "maxLeadTimeDays": 10}
+  ],
+  "vendors": [
+    {"code": "V001", "name": "Ingram Micro Mexico",            "status": "Activo",    "capacityOrders": 3},
+    {"code": "V002", "name": "CT Internacional",               "status": "Activo",    "capacityOrders": 2},
+    {"code": "V003", "name": "Exel del Norte",                 "status": "Bloqueado", "capacityOrders": 5},
+    {"code": "V004", "name": "PCH Mayoreo",                    "status": "Activo",    "capacityOrders": 3},
+    {"code": "V005", "name": "ThermalTech USA",                "status": "Activo",    "capacityOrders": 2},
+    {"code": "V006", "name": "Cables y Conductores del Bajio", "status": "Activo",    "capacityOrders": 2},
+    {"code": "V007", "name": "Grupo Dice",                     "status": "Bloqueado", "capacityOrders": 4}
+  ],
+  "itemVendorParams": [
+    {"item": "CPU-R7-7700",  "vendor": "V001", "preferred": true,  "leadTimeDays": 5,  "purchaseUom": "CAJA",    "moq": 1,   "orderMultiple": 1,  "unitCost": 52000},
+    {"item": "CPU-R7-7700",  "vendor": "V002", "preferred": false, "leadTimeDays": 3,  "purchaseUom": "CAJA",    "moq": 2,   "orderMultiple": 1,  "unitCost": 51500},
+
+    {"item": "MB-B650",      "vendor": "V003", "preferred": true,  "leadTimeDays": 4,  "purchaseUom": "CAJA",    "moq": 1,   "orderMultiple": 1,  "unitCost": 17500},
+    {"item": "MB-B650",      "vendor": "V004", "preferred": false, "leadTimeDays": 7,  "purchaseUom": "TARIMA",  "moq": 1,   "orderMultiple": 1,  "unitCost": 680000},
+    {"item": "MB-B650",      "vendor": "V002", "preferred": false, "leadTimeDays": 9,  "purchaseUom": "CAJA",    "moq": 2,   "orderMultiple": 2,  "unitCost": 17800},
+
+    {"item": "RAM-DDR5-16",  "vendor": "V001", "preferred": true,  "leadTimeDays": 4,  "purchaseUom": "CAJA",    "moq": 1,   "orderMultiple": 1,  "unitCost": 23750},
+    {"item": "RAM-DDR5-16",  "vendor": "V004", "preferred": false, "leadTimeDays": 2,  "purchaseUom": "TARIMA",  "moq": 1,   "orderMultiple": 1,  "unitCost": 460000},
+
+    {"item": "SSD-NVME-1TB", "vendor": "V002", "preferred": true,  "leadTimeDays": 6,  "purchaseUom": "CAJA",    "moq": 1,   "orderMultiple": 1,  "unitCost": 72500},
+    {"item": "SSD-NVME-1TB", "vendor": "V007", "preferred": false, "leadTimeDays": 1,  "purchaseUom": "PZA",     "moq": 10,  "orderMultiple": 10, "unitCost": 1400},
+
+    {"item": "PSU-750W",     "vendor": "V004", "preferred": true,  "leadTimeDays": 10, "purchaseUom": "TARIMA",  "moq": 1,   "orderMultiple": 1,  "unitCost": 54000},
+
+    {"item": "GPU-RTX4060",  "vendor": "V007", "preferred": true,  "leadTimeDays": 6,  "purchaseUom": "CAJA",    "moq": 1,   "orderMultiple": 1,  "unitCost": 25600},
+    {"item": "GPU-RTX4060",  "vendor": "V001", "preferred": false, "leadTimeDays": 21, "purchaseUom": "CAJA",    "moq": 1,   "orderMultiple": 1,  "unitCost": 25200},
+
+    {"item": "PASTA-TERM",   "vendor": "V005", "preferred": true,  "leadTimeDays": 15, "purchaseUom": "OZ",      "moq": 10,  "orderMultiple": 5,  "unitCost": 180},
+    {"item": "PASTA-TERM",   "vendor": "V002", "preferred": false, "leadTimeDays": 4,  "purchaseUom": "JERINGA", "moq": 25,  "orderMultiple": 25, "unitCost": 45},
+
+    {"item": "CABLE-CU-14",  "vendor": "V006", "preferred": true,  "leadTimeDays": 3,  "purchaseUom": "BOBINA",  "moq": 1,   "orderMultiple": 1,  "unitCost": 5200},
+    {"item": "CABLE-CU-14",  "vendor": "V001", "preferred": false, "leadTimeDays": 5,  "purchaseUom": "M",       "moq": 100, "orderMultiple": 50, "unitCost": 19}
+  ],
+  "conversionRequests": [
+    {"id": "REQ-01", "item": "RAM-DDR5-16",  "qty": "3",   "from": "TARIMA",  "to": "PZA", "contexto": "Recepcion de compra: 3 tarimas a piezas de inventario"},
+    {"id": "REQ-02", "item": "PASTA-TERM",   "qty": "500", "from": "G",       "to": "OZ",  "contexto": "Cotizacion a proveedor que vende en onzas"},
+    {"id": "REQ-03", "item": "CABLE-CU-14",  "qty": "2",   "from": "BOBINA",  "to": "M",   "contexto": "Recepcion de 2 bobinas a metros de inventario"},
+    {"id": "REQ-04", "item": "RAM-DDR5-16",  "qty": "2",   "from": "PZA",     "to": "KG",  "contexto": "Intento de conversion entre dimensiones incompatibles"},
+    {"id": "REQ-05", "item": "CPU-R7-7700",  "qty": "7",   "from": "PZA",     "to": "CAJA","contexto": "Venta de 7 piezas expresada en cajas"},
+    {"id": "REQ-06", "item": "SSD-NVME-1TB", "qty": "1",   "from": "CAJA",    "to": "KG",  "contexto": "Uso de equivalencia no autorizada"},
+    {"id": "REQ-07", "item": "PASTA-TERM",   "qty": "10",  "from": "JERINGA", "to": "KG",  "contexto": "Consumo en jeringas a kilogramos (conversion entre dimensiones autorizada)"}
+  ]
+}

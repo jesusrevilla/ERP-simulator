@@ -1,0 +1,22 @@
+{
+  "status": "OK",
+  "item": "PASTA-TERM",
+  "cantidad": "500",
+  "de": "G",
+  "a": "OZ",
+  "metodo": "bfs",
+  "motivo": "",
+  "advertencias": [
+    "CONVERSION_APROXIMADA: la ruta usa factores redondeados; el resultado puede tener error"
+  ],
+  "resultado": "17.637",
+  "resultado_exacto": "17637/1000",
+  "ruta": "G -> OZ",
+  "factores": [
+    "0.035274"
+  ],
+  "saltos": 1,
+  "costo": 6,
+  "exacta": false,
+  "nodos_expandidos": 1
+}

@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/ERP-simulator/ERP-simulator
+configfile: pytest.ini
+collecting ... collected 24 items
+
+Inventario/tests/182679/test_uom_item_182679.py::test_pu03_caja_a_pza PASSED [  4%]
+Inventario/tests/182679/test_uom_item_182679.py::test_pu03_pza_a_caja PASSED [  8%]
+Inventario/tests/182679/test_uom_item_182679.py::test_sin_perdida_de_decimales PASSED [ 12%]
+Inventario/tests/182679/test_uom_item_182679.py::test_misma_unidad_y_minusculas PASSED [ 16%]
+Inventario/tests/182679/test_uom_item_182679.py::test_unidad_ajena_al_grupo PASSED [ 20%]
+Inventario/tests/182679/test_uom_item_182679.py::test_articulo_inexistente PASSED [ 25%]
+Inventario/tests/182679/test_uom_item_182679.py::test_argumentos_nulos PASSED [ 29%]
+Inventario/tests/182679/test_uom_item_182679.py::test_unidad_base_se_inserta_con_factor_1 PASSED [ 33%]
+Inventario/tests/182679/test_uom_item_182679.py::test_fk_unidad_base_valida_al_commit PASSED [ 37%]
+Inventario/tests/182679/test_uom_item_182679.py::test_unidad_base_protegida PASSED [ 41%]
+Inventario/tests/182679/test_uom_item_182679.py::test_factor_debe_ser_positivo PASSED [ 45%]
+Inventario/tests/182679/test_uom_item_182679.py::test_checks_de_item PASSED [ 50%]
+Inventario/tests/182679/test_uom_item_182679.py::test_item_requiere_grupo_valido PASSED [ 54%]
+Inventario/tests/182679/test_uom_item_182679.py::test_articulos_no_se_borran_se_desactivan PASSED [ 58%]
+Inventario/tests/182679/test_uom_item_182679.py::test_codigo_inmutable PASSED [ 62%]
+Inventario/tests/182679/test_uom_item_182679.py::test_sin_movimientos_se_pueden_cambiar_banderas PASSED [ 66%]
+Inventario/tests/182679/test_uom_item_182679.py::test_con_movimientos_se_bloquean_banderas_y_grupo PASSED [ 70%]
+Inventario/tests/182679/test_uom_item_182679.py::test_linea_con_unidad_del_grupo PASSED [ 75%]
+Inventario/tests/182679/test_uom_item_182679.py::test_linea_con_unidad_ajena_se_rechaza PASSED [ 79%]
+Inventario/tests/182679/test_uom_item_182679.py::test_tabla_de_equivalencias PASSED [ 83%]
+Inventario/tests/182679/test_uom_item_182679.py::test_calidad_estandar_sin_costo PASSED [ 87%]
+Inventario/tests/182679/test_uom_item_182679.py::test_vista_equivalencias PASSED [ 91%]
+Inventario/tests/182679/test_uom_item_182679.py::test_vista_activos_y_trazabilidad PASSED [ 95%]
+Inventario/tests/182679/test_uom_item_182679.py::test_vista_calidad_de_datos PASSED [100%]
+
+- generated xml file: /home/runner/work/ERP-simulator/ERP-simulator/Inventario/docs/182679/evidencias/resultados_pytest.xml -
+============================== 24 passed in 0.30s ==============================

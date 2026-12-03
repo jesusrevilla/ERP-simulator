@@ -1,0 +1,43 @@
+{
+  "hoy": "2026-11-26",
+  "proveedores": [
+    {"id": "P1", "nombre": "Proveedor Puntual"},
+    {"id": "P2", "nombre": "Proveedor Variable"},
+    {"id": "P3", "nombre": "Proveedor Retrasado"}
+  ],
+  "componentes": [
+    {"id": "CPU", "nombre": "Procesador", "proveedor": "P1", "lt_prometido": 10},
+    {"id": "GPU", "nombre": "Tarjeta de video RTX", "proveedor": "P2", "lt_prometido": 10},
+    {"id": "RAM", "nombre": "Memoria RAM", "proveedor": "P3", "lt_prometido": 7}
+  ],
+  "historial": [
+    {"oc": "H01", "componente": "CPU", "proveedor": "P1", "emision": "2026-05-04", "prometida": "2026-05-14", "recibida": "2026-05-14"},
+    {"oc": "H02", "componente": "CPU", "proveedor": "P1", "emision": "2026-05-18", "prometida": "2026-05-28", "recibida": "2026-05-28"},
+    {"oc": "H03", "componente": "CPU", "proveedor": "P1", "emision": "2026-06-01", "prometida": "2026-06-11", "recibida": "2026-06-12"},
+    {"oc": "H04", "componente": "CPU", "proveedor": "P1", "emision": "2026-06-15", "prometida": "2026-06-25", "recibida": "2026-06-25"},
+    {"oc": "H05", "componente": "CPU", "proveedor": "P1", "emision": "2026-07-01", "prometida": "2026-07-11", "recibida": "2026-07-10"},
+    {"oc": "H06", "componente": "CPU", "proveedor": "P1", "emision": "2026-07-15", "prometida": "2026-07-25", "recibida": "2026-07-26"},
+    {"oc": "H07", "componente": "GPU", "proveedor": "P2", "emision": "2026-05-04", "prometida": "2026-05-14", "recibida": "2026-05-12"},
+    {"oc": "H08", "componente": "GPU", "proveedor": "P2", "emision": "2026-05-18", "prometida": "2026-05-28", "recibida": "2026-06-05"},
+    {"oc": "H09", "componente": "GPU", "proveedor": "P2", "emision": "2026-06-01", "prometida": "2026-06-11", "recibida": "2026-06-09"},
+    {"oc": "H10", "componente": "GPU", "proveedor": "P2", "emision": "2026-06-15", "prometida": "2026-06-25", "recibida": "2026-07-03"},
+    {"oc": "H11", "componente": "GPU", "proveedor": "P2", "emision": "2026-07-01", "prometida": "2026-07-11", "recibida": "2026-07-19"},
+    {"oc": "H12", "componente": "GPU", "proveedor": "P2", "emision": "2026-07-15", "prometida": "2026-07-25", "recibida": "2026-07-24"},
+    {"oc": "H13", "componente": "RAM", "proveedor": "P3", "emision": "2026-05-04", "prometida": "2026-05-11", "recibida": "2026-05-16"},
+    {"oc": "H14", "componente": "RAM", "proveedor": "P3", "emision": "2026-05-18", "prometida": "2026-05-25", "recibida": "2026-05-31"},
+    {"oc": "H15", "componente": "RAM", "proveedor": "P3", "emision": "2026-06-01", "prometida": "2026-06-08", "recibida": "2026-06-13"},
+    {"oc": "H16", "componente": "RAM", "proveedor": "P3", "emision": "2026-06-15", "prometida": "2026-06-22", "recibida": "2026-06-28"},
+    {"oc": "H17", "componente": "RAM", "proveedor": "P3", "emision": "2026-07-01", "prometida": "2026-07-08", "recibida": "2026-07-13"},
+    {"oc": "H18", "componente": "RAM", "proveedor": "P3", "emision": "2026-07-15", "prometida": "2026-07-22", "recibida": "2026-07-28"}
+  ],
+  "ordenes_abiertas": [
+    {"oc": "A01", "componente": "CPU", "proveedor": "P1", "emision": "2026-11-20", "prometida": "2026-11-30", "monto": 45000},
+    {"oc": "A02", "componente": "GPU", "proveedor": "P2", "emision": "2026-11-16", "prometida": "2026-11-26", "monto": 380000},
+    {"oc": "A03", "componente": "RAM", "proveedor": "P3", "emision": "2026-11-20", "prometida": "2026-11-27", "monto": 22000}
+  ],
+  "demanda": [
+    {"componente": "CPU", "requerida": "2026-12-10"},
+    {"componente": "GPU", "requerida": "2026-12-01"},
+    {"componente": "RAM", "requerida": "2026-12-02"}
+  ]
+}

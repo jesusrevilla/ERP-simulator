@@ -1,0 +1,34 @@
+name: Agente Lead Time 174702
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "agente_lead_time_174702/**"
+      - ".github/workflows/agente_lead_time_174702.yml"
+  workflow_dispatch:
+
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    env:
+      NEO4J_URI: ${{ secrets.NEO4J_URI }}
+      NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+      NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+      NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+    defaults:
+      run:
+        working-directory: agente_lead_time_174702
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install neo4j python-dotenv pytest
+      - name: Pruebas
+        run: pytest -v
+      - name: Reporte del agente
+        run: python agente_lead_time.py
+      - name: Carga a Neo4j (solo si hay secrets)
+        if: ${{ env.NEO4J_URI != '' }}
+        run: python agente_lead_time.py --neo4j

@@ -1,0 +1,42 @@
+name: Agente Retrabajo Rutas - 175877
+
+on:
+  push:
+    branches: ["feature/175877"]
+    paths:
+      - "Rutas/175877-IARutas/**"
+      - ".github/workflows/agente_retrabajo_175877.yml"
+  workflow_dispatch:
+
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    services:
+      neo4j:
+        image: neo4j:5
+        env:
+          NEO4J_AUTH: neo4j/clave_de_prueba
+        ports:
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p clave_de_prueba 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 12
+    defaults:
+      run:
+        working-directory: Rutas/175877-IARutas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install neo4j pytest
+      - run: pytest tests -v
+      - run: python agente.py --neo4j
+        env:
+          NEO4J_PASSWORD: clave_de_prueba
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reporte-175877
+          path: Rutas/175877-IARutas/reporte.md

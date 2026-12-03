@@ -1,0 +1,10 @@
+{
+  "ruta": "GAMING-PC",
+  "pedido": 30,
+  "etapas": [
+    {"secuencia": 1, "nombre": "Montar CPU", "material": "CPU Ryzen 7", "inventario": 40, "procesadas": 200, "retrabajadas": 4, "desechadas": 2},
+    {"secuencia": 2, "nombre": "Instalar RAM", "material": "RAM 16GB DDR5", "inventario": 40, "procesadas": 200, "retrabajadas": 30, "desechadas": 4},
+    {"secuencia": 3, "nombre": "Instalar tarjeta gráfica", "material": "Graphics Card RTX", "inventario": 31, "procesadas": 200, "retrabajadas": 6, "desechadas": 18},
+    {"secuencia": 4, "nombre": "Instalar fuente", "material": "Power Supply 750W", "inventario": 40, "procesadas": 200, "retrabajadas": 2, "desechadas": 0}
+  ]
+}

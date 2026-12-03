@@ -1,0 +1,46 @@
+name: Business Partners MRP - Proveedor y Orden de Compra (183246)
+
+on:
+  push:
+    branches:
+      - feature/183246
+    paths:
+      - "Business-Partners/ERP_MRP_BusinessPartners/**"
+      - ".github/workflows/business_partners_mrp_183246.yml"
+  pull_request:
+    branches:
+      - development
+    paths:
+      - "Business-Partners/ERP_MRP_BusinessPartners/**"
+      - ".github/workflows/business_partners_mrp_183246.yml"
+  workflow_dispatch:
+
+jobs:
+  proveedor-orden-compra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: Business-Partners/ERP_MRP_BusinessPartners
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar pytest
+        run: python -m pip install pytest
+
+      - name: Pruebas unitarias (proveedor y orden de compra)
+        run: python -m pytest tests -v
+
+      - name: Demo de proveedor
+        run: python prueba_proveedor.py
+
+      - name: Demo de orden de compra (cliente -> necesidad -> OC)
+        run: python prueba_orden_compra.py

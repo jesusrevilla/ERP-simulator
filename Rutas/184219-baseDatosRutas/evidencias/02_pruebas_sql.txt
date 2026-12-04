@@ -1,0 +1,257 @@
+# Ejecucion local - matricula 184219
+# Fecha: 2026-12-01 23:19
+# PostgreSQL 16.4, compiled by Visual C++ build 1940, 64-bit
+
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:65: NOTICE:  OK  T01 RN-13 editar operacion liberada -> rechazado [P0001] RN-13: la hoja RUTA-GAMING-PC version 1 esta en estatus LIBERADA; los cambios se registran con un ECO
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:69: NOTICE:  OK  T02 RN-13 borrar operacion liberada -> rechazado [P0001] RN-13: la hoja RUTA-GAMING-PC version 2 esta en estatus LIBERADA; los cambios se registran con un ECO
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:77: NOTICE:  OK  T03 RN-13 agregar material a version liberada -> rechazado [P0001] RN-13: la hoja RUTA-GAMING-PC version 2 esta en estatus LIBERADA; los cambios se registran con un ECO
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:86: NOTICE:  OK  T04 ECO sobre version que ya no es la ultima -> rechazado [P0001] El ECO ECO-T-00 parte de la version 1 de RUTA-GAMING-PC, pero ya existe una version posterior
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:92: NOTICE:  OK  T05 un solo ECO en proceso por version -> rechazado [P0001] Ya existe un ECO en proceso para la hoja RUTA-GAMING-PC version 2
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+UPDATE 1
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:99: NOTICE:  OK  T06 cancelar ECO (EN_REVISION -> ABIERTA -> CANCELADA) -> ECO-2026-002 cancelado
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:105: NOTICE:  OK  T07 efectividad anterior a la vigencia de la base -> rechazado [P0001] La efectividad 2026-12-01 del ECO ECO-T-00 debe ser posterior al inicio de vigencia de la version base (2026-12-15)
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:111: NOTICE:  OK  T08 motivo vacio -> rechazado [23514] new row for relation "eco_solicitud" violates check constraint "eco_solicitud_motivo_check"
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+INSERT 0 1
+INSERT 0 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:126: NOTICE:  OK  T09 transicion ABIERTA -> APROBADA -> rechazado [P0001] Transicion no permitida del ECO ECO-T-01: ABIERTA -> APROBADA
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:130: NOTICE:  OK  T10 enviar a revision sin detalle -> rechazado [P0001] El ECO ECO-T-01 no tiene detalle de cambios
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:136: NOTICE:  OK  T11 AGREGAR una etapa que ya existe -> rechazado [P0001] La etapa 1 ya existe en la version base; use MODIFICAR
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:142: NOTICE:  OK  T12 MODIFICAR una etapa que no esta en la base -> rechazado [P0001] La etapa 5 no existe en la version base
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:149: NOTICE:  OK  T13 centro de trabajo inactivo -> rechazado [P0001] El centro de trabajo 2 esta inactivo
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+UPDATE 1
+INSERT 0 3
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:170: NOTICE:  OK  T14 delta estimado del ECO antes de implementarlo -> delta = -20.00 min (quita 30 de burn-in, agrega 10 de etiquetado)
+ afirmar 
+---------
+ 
+(1 fila)
+
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:176: NOTICE:  OK  T15 editar detalle fuera de ABIERTA -> rechazado [P0001] El detalle del ECO ECO-T-01 solo se edita en estatus ABIERTA (esta EN_REVISION)
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:181: NOTICE:  OK  T16 RN-12 quien solicita no aprueba -> rechazado [23514] new row for relation "eco_solicitud" violates check constraint "ck_eco_segregacion"
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:186: NOTICE:  OK  T17 implementar un ECO no aprobado -> rechazado [P0001] El ECO ECO-T-01 esta en estatus EN_REVISION; solo se implementa APROBADA
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:195: NOTICE:  OK  T18 marcar IMPLEMENTADA sin la funcion -> rechazado [P0001] El ECO ECO-T-01 solo se implementa con fn_eco_implementar
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+ version_3_id 
+--------------
+            3
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:207: NOTICE:  OK  T19 version 3 en BORRADOR con origen en la version 2 -> v3 BORRADOR, origen v2, vigente desde 2027-02-01
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:214: NOTICE:  OK  T20 C1/D3 secuencia correlativa y nuevo orden -> 1:Etapa_1_Base, 2:Etapa_3_Graficos, 3:Etapa_2_Energia, 4:Etapa_X_Etiquetado
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:218: NOTICE:  OK  T21 D2 Total Run Time recalculado -> v3 = 90 + 60 + 45 + 10 = 205 min
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:228: NOTICE:  OK  T22 materiales, recursos y asignacion copiados -> 6 materiales, 4 recursos y 1 asignacion
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:235: NOTICE:  OK  T23 ECO IMPLEMENTADO y registrado en el historial (RF-07) -> ECO-T-01 -> v3 y fila en hoja_ruta_historial
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:241: NOTICE:  OK  T24 auditoria ligada al ECO -> 4 operaciones insertadas con eco_id y variable de sesion limpia
+ afirmar 
+---------
+ 
+(1 fila)
+
+       etapa        |   cambio   | secuencia_base | secuencia_nueva | centro_base | centro_nuevo | tiempo_base | tiempo_nuevo | delta_min | costo_base | costo_nuevo | delta_costo 
+--------------------+------------+----------------+-----------------+-------------+--------------+-------------+--------------+-----------+------------+-------------+-------------
+ Etapa_1_Base       | SIN_CAMBIO |              1 |               1 | CT-ENS      | CT-ENS       |       90.00 |        90.00 |      0.00 |     375.00 |      375.00 |        0.00
+ Etapa_3_Graficos   | REORDENADA |              3 |               2 | CT-ENS      | CT-ENS       |       60.00 |        60.00 |      0.00 |     250.00 |      250.00 |        0.00
+ Etapa_2_Energia    | REORDENADA |              2 |               3 | CT-ELE      | CT-ELE       |       45.00 |        45.00 |      0.00 |     165.00 |      165.00 |        0.00
+ Etapa_X_Etiquetado | AGREGADA   |                |               4 |             | CT-PRU       |             |        10.00 |     10.00 |            |       30.00 |       30.00
+ Etapa_4_Pruebas    | ELIMINADA  |              4 |                 | CT-PRU      |              |       30.00 |              |    -30.00 |      90.00 |             |      -90.00
+(5 filas)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:254: NOTICE:  OK  T25 comparar v2 contra v3 -> 2 reordenadas, 1 eliminada, 1 agregada; delta total -20 min
+ afirmar 
+---------
+ 
+(1 fila)
+
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:267: NOTICE:  OK  T26 auditoria guarda solo las columnas que cambiaron -> cambios = {"tiempo_ejecucion_min": [10.00, 12.00]}
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:271: NOTICE:  OK  T27 vista de cambios sin ECO -> 1 cambio de v3 sin ECO detectado
+ afirmar 
+---------
+ 
+(1 fila)
+
+UPDATE 1
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:285: NOTICE:  OK  T28 al liberar v3 se cierra la vigencia de v2 -> v2 vigente hasta 2027-01-31 y sin traslapes
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:292: NOTICE:  OK  T29 version vigente a una fecha -> 2026-12-01 -> v1, 2026-12-20 -> v2, 2027-02-01 -> v3, 2026-10-01 -> ninguna
+ afirmar 
+---------
+ 
+(1 fila)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:300: NOTICE:  OK  T30 RN-14 una orden nueva no puede usar una version vencida -> rechazado [P0001] RN-14: no existe hoja de ruta liberada y vigente para la orden OP-T-01
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+INSERT 0 1
+INSERT 0 1
+UPDATE 1
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:315: NOTICE:  OK  T31 liberar una version con vigencia traslapada -> rechazado [P0001] La vigencia de RUTA-GAMING-PC version 10 se traslapa con otra version liberada
+ esperar_error 
+---------------
+ 
+(1 fila)
+
+ folio  |   estatus   | fecha_inicio | cantidad | delta_min_ruta |                  accion_sugerida                   
+--------+-------------+--------------+----------+----------------+----------------------------------------------------
+ OP-001 | LIBERADA    | 2026-12-02   |   2.0000 |          15.00 | CONSERVAR: la orden liberada mantiene su ruta (F3)
+ OP-003 | PLANIFICADA | 2026-12-08   |   5.0000 |          15.00 | CONSERVAR: inicia antes de la efectividad del ECO
+ OP-002 | PLANIFICADA | 2026-12-20   |  30.0000 |          15.00 | RECREAR: inicia despues de la efectividad del ECO
+(3 filas)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:327: NOTICE:  OK  T32 impacto en ordenes abiertas -> OP-001 liberada conserva, OP-002 se recrea, OP-003 conserva; +15 min
+ afirmar 
+---------
+ 
+(1 fila)
+
+REFRESH MATERIALIZED VIEW
+    mes     |     origen     | eco_total | implementados | rechazados | en_proceso | pct_rechazo | horas_promedio_implementacion | delta_min_implementado 
+------------+----------------+-----------+---------------+------------+------------+-------------+-------------------------------+------------------------
+ 2026-11-01 | AGENTE_TIEMPOS |         1 |             1 |          0 |          0 |         0.0 |                         157.3 |                  15.00
+ 2026-11-01 | MANUAL         |         1 |             0 |          1 |          0 |       100.0 |                               |                      0
+ 2026-12-01 | AGENTE_CUELLOS |         1 |             0 |          0 |          0 |         0.0 |                               |                      0
+ 2026-12-01 | MANUAL         |         1 |             1 |          0 |          0 |         0.0 |                           0.0 |                 -20.00
+(4 filas)
+
+psql:Rutas/184219-baseDatosRutas/05_eco_pruebas.sql:340: NOTICE:  OK  T33 indicadores consistentes con eco_solicitud -> 4 ECO: 2 implementados, 1 rechazado, 1 cancelado
+ afirmar 
+---------
+ 
+(1 fila)
+
+==========================================
+ 33 pruebas OK - se deshacen los cambios
+==========================================
+ROLLBACK

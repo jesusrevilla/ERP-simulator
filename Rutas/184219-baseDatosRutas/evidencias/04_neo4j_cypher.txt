@@ -1,0 +1,49 @@
+# Ejecucion local - matricula 184219
+# Fecha: 2026-12-01 23:19
+# Neo4j 5.26.0 Community
+
+PostgreSQL: versiones=2, operaciones=7, ecos=3, detalles=4, ordenes=3
+
+Q1 Linaje de versiones de una hoja de ruta
+  version | estatus  | vigente_desde | vigente_hasta | tiempo_total_min | deriva_de | eco          | origen        
+  --------+----------+---------------+---------------+------------------+-----------+--------------+---------------
+  1       | LIBERADA | 2026-11-01    | 2026-12-14    | 210.0            | None      | None         | None          
+  2       | LIBERADA | 2026-12-15    | None          | 225.0            | 1         | ECO-2026-001 | AGENTE_TIEMPOS
+
+Q2 Version vigente a una fecha (RN-14)
+  fecha      | version | tiempo_total_min
+  -----------+---------+-----------------
+  2026-12-20 | 2       | 225.0           
+
+Q3 Cadena completa de cambios desde la version original
+  cadena_versiones | ecos                   | tiempo_original | tiempo_actual | delta_acumulado_min
+  -----------------+------------------------+-----------------+---------------+--------------------
+  [1, 2]           | [None, 'ECO-2026-001'] | 210.0           | 225.0         | 15.0               
+
+Q4 Diferencias entre versiones consecutivas
+  de_version | a_version | etapa           | cambio     | delta_min
+  -----------+-----------+-----------------+------------+----------
+  1          | 2         | Etapa_2_Energia | MODIFICADA | -15.0    
+  1          | 2         | Etapa_4_Pruebas | AGREGADA   | 30.0     
+
+Q5 Ordenes abiertas impactadas por un ECO (F3)
+  orden  | estatus     | fecha_inicio | accion         | delta_min_ruta
+  -------+-------------+--------------+----------------+---------------
+  OP-001 | LIBERADA    | 2026-12-02   | CONSERVAR (F3) | 15.0          
+  OP-003 | PLANIFICADA | 2026-12-08   | CONSERVAR      | 15.0          
+  OP-002 | PLANIFICADA | 2026-12-20   | RECREAR        | 15.0          
+
+Q6 Etapas con mas solicitudes de cambio
+  etapa            | solicitudes | implementadas | origenes                    
+  -----------------+-------------+---------------+-----------------------------
+  Etapa_3_Graficos | 2           | 0             | ['AGENTE_CUELLOS', 'MANUAL']
+  Etapa_2_Energia  | 1           | 1             | ['AGENTE_TIEMPOS']          
+  Etapa_4_Pruebas  | 1           | 1             | ['AGENTE_TIEMPOS']          
+
+Q7 ECO en proceso con su alcance
+  eco          | origen         | prioridad | version_base | efectividad | ordenes_abiertas | cambios                       
+  -------------+----------------+-----------+--------------+-------------+------------------+-------------------------------
+  ECO-2026-002 | AGENTE_CUELLOS | MEDIA     | 2            | 2027-01-10  | 0                | ['Etapa_3_Graficos:MODIFICAR']
+
+Neo4j: versiones=2, operaciones=7, ecos=3, detalles=4, ordenes=3
+OK  el grafo coincide con PostgreSQL

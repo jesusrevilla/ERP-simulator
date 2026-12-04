@@ -1,0 +1,73 @@
+# Ejecucion local - matricula 184219
+# Fecha: 2026-12-01 23:19
+# PostgreSQL 16.4, compiled by Visual C++ build 1940, 64-bit
+
+== Rutas/Scheme.sql
+== Rutas/184219-baseDatosRutas/01_eco_schema.sql
+== Rutas/184219-baseDatosRutas/02_eco_funciones_triggers.sql
+== Rutas/184219-baseDatosRutas/03_eco_vistas.sql
+== Rutas/184219-baseDatosRutas/04_eco_datos_prueba.sql
+ version_nueva_id 
+------------------
+                2
+(1 fila)
+
+
+--- Tablas, vistas e indices
+                objeto                |        tipo         |       tabla        
+--------------------------------------+---------------------+--------------------
+ eco_auditoria                        | tabla               | 
+ eco_detalle                          | tabla               | 
+ eco_solicitud                        | tabla               | 
+ vw_eco_cambios_sin_eco               | vista               | 
+ vw_eco_linaje_versiones              | vista               | 
+ vw_eco_pendientes                    | vista               | 
+ vw_eco_versiones_solapadas           | vista               | 
+ mv_eco_indicadores                   | vista materializada | 
+ eco_auditoria_pkey                   | indice              | eco_auditoria
+ eco_detalle_pkey                     | indice              | eco_detalle
+ eco_solicitud_folio_key              | indice              | eco_solicitud
+ eco_solicitud_hoja_ruta_nueva_id_key | indice              | eco_solicitud
+ eco_solicitud_pkey                   | indice              | eco_solicitud
+ ix_eco_auditoria_cambios             | indice              | eco_auditoria
+ ix_eco_auditoria_eco                 | indice              | eco_auditoria
+ ix_eco_auditoria_fecha               | indice              | eco_auditoria
+ ix_eco_auditoria_hoja                | indice              | eco_auditoria
+ ix_eco_detalle_eco                   | indice              | eco_detalle
+ ix_eco_solicitud_hoja                | indice              | eco_solicitud
+ ix_eco_solicitud_pendiente           | indice              | eco_solicitud
+ ix_hoja_ruta_numero_vigencia         | indice              | hoja_ruta
+ ux_mv_eco_indicadores                | indice              | mv_eco_indicadores
+(22 filas)
+
+--- Funciones
+             funcion             |                            argumentos                            |        uso         
+---------------------------------+------------------------------------------------------------------+--------------------
+ fn_eco_comparar_versiones       | p_hoja_base integer, p_hoja_nueva integer                        | consulta / proceso
+ fn_eco_costo_estandar           | p_preparacion numeric, p_ejecucion numeric, p_costo_hora numeric | consulta / proceso
+ fn_eco_delta_tiempo             | p_eco_id integer                                                 | consulta / proceso
+ fn_eco_impacto_ordenes          | p_eco_id integer                                                 | consulta / proceso
+ fn_eco_implementar              | p_eco_id integer, p_usuario_id integer                           | consulta / proceso
+ fn_eco_ruta_vigente             | p_numero character varying, p_fecha date                         | consulta / proceso
+ fn_eco_auditar                  |                                                                  | trigger
+ fn_eco_cerrar_vigencia_anterior |                                                                  | trigger
+ fn_eco_proteger_version         |                                                                  | trigger
+ fn_eco_validar_alta             |                                                                  | trigger
+ fn_eco_validar_detalle          |                                                                  | trigger
+ fn_eco_validar_transicion       |                                                                  | trigger
+(12 filas)
+
+--- Triggers
+              trigger               |            tabla             |             funcion             
+------------------------------------+------------------------------+---------------------------------
+ tr_eco_auditar_hoja_ruta           | hoja_ruta                    | fn_eco_auditar
+ tr_eco_cerrar_vigencia_anterior    | hoja_ruta                    | fn_eco_cerrar_vigencia_anterior
+ tr_eco_auditar_operacion           | hoja_ruta_operacion          | fn_eco_auditar
+ tr_eco_proteger_operacion          | hoja_ruta_operacion          | fn_eco_proteger_version
+ tr_eco_proteger_operacion_material | hoja_ruta_operacion_material | fn_eco_proteger_version
+ tr_eco_proteger_operacion_recurso  | hoja_ruta_operacion_recurso  | fn_eco_proteger_version
+ tr_eco_validar_alta                | eco_solicitud                | fn_eco_validar_alta
+ tr_eco_validar_transicion          | eco_solicitud                | fn_eco_validar_transicion
+ tr_eco_validar_detalle             | eco_detalle                  | fn_eco_validar_detalle
+(9 filas)
+

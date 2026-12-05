@@ -1,0 +1,870 @@
+{
+  "generado": "2026-11-26T23:36:17.455904+00:00",
+  "bitacora": "evidencias/decisiones_185348.jsonl",
+  "movimientos": [
+    {
+      "tipo": "SALIDA",
+      "sku": "GPU-RTX",
+      "cantidad": 3,
+      "origen": "ALM-PROD",
+      "destino": null,
+      "regla": "PuedeSalida",
+      "modelos_revisados": 11,
+      "stock_origen_antes": 8.0,
+      "motivos": [],
+      "movement_id": 751,
+      "decision": "PROCESADO",
+      "fin": "Fin Procesado",
+      "stock_origen_despues": 5.0
+    },
+    {
+      "tipo": "SALIDA",
+      "sku": "PSU-650W",
+      "cantidad": 1,
+      "origen": "ALM-MP",
+      "destino": null,
+      "regla": "PuedeSalida",
+      "modelos_revisados": 10,
+      "stock_origen_antes": 6.0,
+      "motivos": [
+        "activo",
+        "no bloqueado"
+      ],
+      "decision": "RECHAZADO",
+      "fin": "Fin Rechazado"
+    },
+    {
+      "tipo": "SALIDA",
+      "sku": "SSD-1TB-NVME",
+      "cantidad": 50,
+      "origen": "ALM-PROD",
+      "destino": null,
+      "regla": "PuedeSalida",
+      "modelos_revisados": 8,
+      "stock_origen_antes": 13.0,
+      "motivos": [
+        "stock suficiente"
+      ],
+      "decision": "RECHAZADO",
+      "fin": "Fin Rechazado",
+      "regla_bpmn": "Cero Inventario Negativo"
+    },
+    {
+      "tipo": "TRANSFERENCIA",
+      "sku": "CPU-RYZEN-7",
+      "cantidad": 10,
+      "origen": "ALM-MP",
+      "destino": "ALM-OLD",
+      "regla": "PuedeTransferencia",
+      "modelos_revisados": 7,
+      "stock_origen_antes": 30.0,
+      "motivos": [
+        "almacén destino activo"
+      ],
+      "decision": "RECHAZADO",
+      "fin": "Fin Rechazado"
+    },
+    {
+      "tipo": "TRANSFERENCIA",
+      "sku": "CPU-RYZEN-7",
+      "cantidad": 10,
+      "origen": "ALM-MP",
+      "destino": "ALM-PROD",
+      "regla": "PuedeTransferencia",
+      "modelos_revisados": 11,
+      "stock_origen_antes": 30.0,
+      "motivos": [],
+      "movement_id": 752,
+      "decision": "PROCESADO",
+      "fin": "Fin Procesado",
+      "stock_origen_despues": 20.0,
+      "stock_destino_despues": 68.0
+    },
+    {
+      "tipo": "ENTRADA",
+      "sku": "GPU-RTX-3060",
+      "cantidad": 2,
+      "origen": null,
+      "destino": "ALM-CEDIS",
+      "regla": "PuedeEntrada",
+      "modelos_revisados": 10,
+      "stock_origen_antes": null,
+      "motivos": [
+        "activo o en desarrollo",
+        "no bloqueado"
+      ],
+      "decision": "RECHAZADO",
+      "fin": "Fin Rechazado"
+    },
+    {
+      "tipo": "ENTRADA",
+      "sku": "SSD-2TB-NVME",
+      "cantidad": 3,
+      "origen": null,
+      "destino": "ALM-MP",
+      "regla": "PuedeEntrada",
+      "modelos_revisados": 11,
+      "stock_origen_antes": null,
+      "motivos": [],
+      "movement_id": 753,
+      "decision": "PROCESADO",
+      "fin": "Fin Procesado",
+      "stock_destino_despues": 3.0
+    }
+  ],
+  "ordenes": [
+    {
+      "tipo": "COMPRA",
+      "sku": "GPU-RTX-3060",
+      "cantidad": 5,
+      "regla": "PuedeComprar",
+      "modelos_revisados": 10,
+      "motivos": [
+        "activo o en desarrollo",
+        "no bloqueado",
+        "proveedor aprobado"
+      ],
+      "decision": "RECHAZADA"
+    },
+    {
+      "tipo": "COMPRA",
+      "sku": "SSD-2TB-NVME",
+      "cantidad": 10,
+      "regla": "PuedeComprar",
+      "modelos_revisados": 10,
+      "motivos": [
+        "proveedor aprobado"
+      ],
+      "decision": "RECHAZADA"
+    },
+    {
+      "tipo": "PRODUCCION",
+      "sku": "PC-GAMING-01",
+      "cantidad": 20,
+      "regla": "PuedeProducir",
+      "modelos_revisados": 11,
+      "motivos": [],
+      "explosion_dfs": {
+        "CASE-ATX": 20.0,
+        "CPU-RYZEN-7": 20.0,
+        "GPU-RTX": 20.0,
+        "MB-B650": 20.0,
+        "PASTA-TERM": 80.0,
+        "PSU-750W": 20.0,
+        "RAM-16GB-DDR5": 40.0,
+        "SSD-1TB-NVME": 20.0
+      },
+      "faltantes": [
+        {
+          "sku": "GPU-RTX",
+          "requerido": 20.0,
+          "disponible": 5.0
+        },
+        {
+          "sku": "RAM-16GB-DDR5",
+          "requerido": 40.0,
+          "disponible": 36.0
+        },
+        {
+          "sku": "SSD-1TB-NVME",
+          "requerido": 20.0,
+          "disponible": 13.0
+        }
+      ],
+      "componentes_no_activos": [],
+      "decision": "APROBADA_CON_FALTANTES"
+    },
+    {
+      "tipo": "PRODUCCION",
+      "sku": "PC-GAMING-PRO",
+      "cantidad": 5,
+      "regla": "PuedeProducir",
+      "modelos_revisados": 10,
+      "motivos": [
+        "activo",
+        "todos los componentes activos"
+      ],
+      "explosion_dfs": {
+        "CASE-ATX": 5.0,
+        "CPU-RYZEN-7": 5.0,
+        "GPU-RTX": 5.0,
+        "MB-B650": 5.0,
+        "PASTA-TERM": 20.0,
+        "PSU-650W": 5.0,
+        "RAM-16GB-DDR5": 10.0,
+        "SSD-1TB-NVME": 5.0
+      },
+      "faltantes": [],
+      "componentes_no_activos": [
+        {
+          "sku": "PSU-650W",
+          "estado": "Suspendido",
+          "camino": "PC-GAMING-PRO > PSU-650W",
+          "bloqueo_calidad": true
+        }
+      ],
+      "decision": "RECHAZADA"
+    }
+  ],
+  "bom": [
+    {
+      "padre": "SUB-MB-PREP",
+      "componente": "PC-GAMING-01",
+      "cantidad": 1,
+      "motivos": [
+        "dependencia circular: SUB-MB-PREP -> PC-GAMING-01 -> SUB-MB-PREP"
+      ],
+      "modelos_revisados": 11,
+      "nodos_visitados_dfs": 5,
+      "ciclo": [
+        "SUB-MB-PREP",
+        "PC-GAMING-01",
+        "SUB-MB-PREP"
+      ],
+      "decision": "RECHAZADO"
+    },
+    {
+      "padre": "PC-GAMING-01",
+      "componente": "GPU-RTX-3060",
+      "cantidad": 1,
+      "motivos": [
+        "GPU-RTX-3060: activo o en desarrollo",
+        "GPU-RTX-3060: no bloqueado"
+      ],
+      "modelos_revisados": 10,
+      "nodos_visitados_dfs": 1,
+      "decision": "RECHAZADO"
+    },
+    {
+      "padre": "PC-GAMING-PRO",
+      "componente": "PASTA-TERM",
+      "cantidad": 2,
+      "motivos": [],
+      "modelos_revisados": 11,
+      "nodos_visitados_dfs": 1,
+      "decision": "APROBADO",
+      "evento": "BOMAttachedToItemEvent"
+    }
+  ],
+  "ciclo_vida": [
+    {
+      "sku": "MB-B650",
+      "estado_actual": "Activo",
+      "estado_nuevo": "Obsoleto",
+      "motivo": "Fin de vida del proveedor",
+      "dependencias_dfs": [
+        {
+          "sku": "SUB-MB-PREP",
+          "estado": "Activo",
+          "nivel": 1,
+          "camino": "MB-B650 < SUB-MB-PREP"
+        },
+        {
+          "sku": "PC-GAMING-01",
+          "estado": "Activo",
+          "nivel": 2,
+          "camino": "MB-B650 < SUB-MB-PREP < PC-GAMING-01"
+        },
+        {
+          "sku": "PC-GAMING-PRO",
+          "estado": "En Desarrollo",
+          "nivel": 2,
+          "camino": "MB-B650 < SUB-MB-PREP < PC-GAMING-PRO"
+        }
+      ],
+      "regla": "PuedeObsoletar",
+      "modelos_revisados": 8,
+      "motivos": [
+        "no se usa en BOM activa o tiene sustituto"
+      ],
+      "decision": "RECHAZADO",
+      "escalamiento": "3 ensamble(s) vigentes dependen de MB-B650: SUB-MB-PREP, PC-GAMING-01, PC-GAMING-PRO. Ingeniería debe definir sustituto."
+    },
+    {
+      "sku": "PC-GAMING-PRO",
+      "estado_actual": "En Desarrollo",
+      "estado_nuevo": "Activo",
+      "motivo": "Liberar modelo nuevo",
+      "dependencias_dfs": [],
+      "regla": "PuedeActivar",
+      "modelos_revisados": 10,
+      "motivos": [
+        "si es fabricado, BOM con componentes activos"
+      ],
+      "componentes_no_activos": [
+        {
+          "sku": "PSU-650W",
+          "estado": "Suspendido",
+          "camino": "PC-GAMING-PRO > PSU-650W",
+          "bloqueo_calidad": true
+        }
+      ],
+      "decision": "RECHAZADO"
+    },
+    {
+      "sku": "PSU-650W",
+      "estado_actual": "Suspendido",
+      "estado_nuevo": "Obsoleto",
+      "motivo": "Lote con falla de calidad",
+      "dependencias_dfs": [
+        {
+          "sku": "PC-GAMING-PRO",
+          "estado": "En Desarrollo",
+          "nivel": 1,
+          "camino": "PSU-650W < PC-GAMING-PRO"
+        }
+      ],
+      "sustituto": {
+        "sku": "PSU-750W",
+        "valido": true
+      },
+      "regla": "PuedeObsoletar",
+      "modelos_revisados": 11,
+      "motivos": [],
+      "decision": "APROBADO",
+      "evento": "ItemObsoletedEvent",
+      "boms_actualizadas": 1,
+      "boms_reemplazo": [
+        "PC-GAMING-PRO"
+      ],
+      "efecto": "Compras, producción y salidas bloqueadas por la base de conocimiento"
+    },
+    {
+      "sku": "PC-GAMING-PRO",
+      "estado_actual": "En Desarrollo",
+      "estado_nuevo": "Activo",
+      "motivo": "Liberar modelo nuevo",
+      "dependencias_dfs": [],
+      "regla": "PuedeActivar",
+      "modelos_revisados": 11,
+      "motivos": [],
+      "componentes_no_activos": [],
+      "decision": "APROBADO",
+      "evento": "ItemActivatedEvent"
+    },
+    {
+      "sku": "RAM-32GB-DDR5",
+      "estado_actual": "Activo",
+      "estado_nuevo": "Obsoleto",
+      "motivo": "Sin demanda",
+      "dependencias_dfs": [],
+      "regla": "PuedeObsoletar",
+      "modelos_revisados": 11,
+      "motivos": [],
+      "decision": "APROBADO",
+      "evento": "ItemObsoletedEvent",
+      "efecto": "Compras, producción y salidas bloqueadas por la base de conocimiento"
+    },
+    {
+      "sku": "GPU-RTX-3060",
+      "estado_actual": "Obsoleto",
+      "estado_nuevo": "Activo",
+      "motivo": "Reactivar",
+      "decision": "RECHAZADO",
+      "motivos": [
+        "Transición Obsoleto -> Activo no permitida en el ciclo de vida"
+      ]
+    }
+  ],
+  "optimizacion": [
+    {
+      "sku": "CASE-ATX",
+      "decision": "AJUSTADO",
+      "lead_time": 3,
+      "lote_q": 51,
+      "dominio": [
+        5,
+        23
+      ],
+      "rop_anterior": 8.0,
+      "rop_nuevo": 5,
+      "ewt_anterior": 12.0,
+      "ewt_nuevo": 9,
+      "costo_anterior": 4226.58,
+      "costo_nuevo": 4004.66,
+      "fill_rate_anterior": 1.0,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 3,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 8,
+          "costo": 4226.58,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 1,
+          "rop": 7,
+          "costo": 4152.6,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 2,
+          "rop": 6,
+          "costo": 4078.63,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 3,
+          "rop": 5,
+          "costo": 4004.66,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "CPU-RYZEN-7",
+      "decision": "AJUSTADO",
+      "lead_time": 14,
+      "lote_q": 19,
+      "dominio": [
+        10,
+        62
+      ],
+      "rop_anterior": 15.0,
+      "rop_nuevo": 25,
+      "ewt_anterior": 25.0,
+      "ewt_nuevo": 37,
+      "costo_anterior": 153262.88,
+      "costo_nuevo": 11263.7,
+      "fill_rate_anterior": 0.7552,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 4,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 15,
+          "costo": 153262.88,
+          "fill_rate": 0.7552
+        },
+        {
+          "iteracion": 1,
+          "rop": 21,
+          "costo": 15998.63,
+          "fill_rate": 0.9896
+        },
+        {
+          "iteracion": 2,
+          "rop": 27,
+          "costo": 12282.88,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 3,
+          "rop": 26,
+          "costo": 11773.29,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 4,
+          "rop": 25,
+          "costo": 11263.7,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "GPU-RTX",
+      "decision": "AJUSTADO",
+      "lead_time": 21,
+      "lote_q": 14,
+      "dominio": [
+        5,
+        77
+      ],
+      "rop_anterior": 8.0,
+      "rop_nuevo": 35,
+      "ewt_anterior": 12.0,
+      "ewt_nuevo": 53,
+      "costo_anterior": 706095.21,
+      "costo_nuevo": 15254.79,
+      "fill_rate_anterior": 0.3646,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 9,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 8,
+          "costo": 706095.21,
+          "fill_rate": 0.3646
+        },
+        {
+          "iteracion": 1,
+          "rop": 16,
+          "costo": 388190.41,
+          "fill_rate": 0.6562
+        },
+        {
+          "iteracion": 2,
+          "rop": 24,
+          "costo": 275490.07,
+          "fill_rate": 0.7604
+        },
+        {
+          "iteracion": 3,
+          "rop": 32,
+          "costo": 71443.49,
+          "fill_rate": 0.9479
+        },
+        {
+          "iteracion": 4,
+          "rop": 40,
+          "costo": 19980.82,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 5,
+          "rop": 39,
+          "costo": 19035.62,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 6,
+          "rop": 38,
+          "costo": 18090.41,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 7,
+          "rop": 37,
+          "costo": 17145.21,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 8,
+          "rop": 36,
+          "costo": 16200.0,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 9,
+          "rop": 35,
+          "costo": 15254.79,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "MB-B650",
+      "decision": "AJUSTADO",
+      "lead_time": 10,
+      "lote_q": 24,
+      "dominio": [
+        10,
+        50
+      ],
+      "rop_anterior": 15.0,
+      "rop_nuevo": 14,
+      "ewt_anterior": 25.0,
+      "ewt_nuevo": 22,
+      "costo_anterior": 8038.9,
+      "costo_nuevo": 7397.81,
+      "fill_rate_anterior": 1.0,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 1,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 15,
+          "costo": 8038.9,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 1,
+          "rop": 14,
+          "costo": 7397.81,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "PASTA-TERM",
+      "decision": "AJUSTADO",
+      "lead_time": 3,
+      "lote_q": 2496,
+      "dominio": [
+        100,
+        172
+      ],
+      "rop_anterior": 150.0,
+      "rop_nuevo": 100,
+      "ewt_anterior": 250.0,
+      "ewt_nuevo": 113,
+      "costo_anterior": 183.7,
+      "costo_nuevo": 177.53,
+      "fill_rate_anterior": 1.0,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 10,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 150,
+          "costo": 183.7,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 1,
+          "rop": 145,
+          "costo": 183.08,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 2,
+          "rop": 140,
+          "costo": 182.47,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 3,
+          "rop": 135,
+          "costo": 181.85,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 4,
+          "rop": 130,
+          "costo": 181.23,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 5,
+          "rop": 125,
+          "costo": 180.62,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 6,
+          "rop": 120,
+          "costo": 180.0,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 7,
+          "rop": 115,
+          "costo": 179.38,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 8,
+          "rop": 110,
+          "costo": 178.77,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 9,
+          "rop": 105,
+          "costo": 178.15,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 10,
+          "rop": 100,
+          "costo": 177.53,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "PSU-750W",
+      "decision": "AJUSTADO",
+      "lead_time": 5,
+      "lote_q": 37,
+      "dominio": [
+        10,
+        34
+      ],
+      "rop_anterior": 12.0,
+      "rop_nuevo": 10,
+      "ewt_anterior": 20.0,
+      "ewt_nuevo": 15,
+      "costo_anterior": 5801.03,
+      "costo_nuevo": 5521.58,
+      "fill_rate_anterior": 1.0,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 1,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 12,
+          "costo": 5801.03,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 1,
+          "rop": 10,
+          "costo": 5521.58,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "RAM-16GB-DDR5",
+      "decision": "AJUSTADO",
+      "lead_time": 7,
+      "lote_q": 65,
+      "dominio": [
+        20,
+        80
+      ],
+      "rop_anterior": 30.0,
+      "rop_nuevo": 23,
+      "ewt_anterior": 45.0,
+      "ewt_nuevo": 36,
+      "costo_anterior": 6639.04,
+      "costo_nuevo": 6006.16,
+      "fill_rate_anterior": 1.0,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 2,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 30,
+          "costo": 6639.04,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 1,
+          "rop": 24,
+          "costo": 6096.58,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 2,
+          "rop": 23,
+          "costo": 6006.16,
+          "fill_rate": 1.0
+        }
+      ]
+    },
+    {
+      "sku": "SSD-1TB-NVME",
+      "decision": "AJUSTADO",
+      "lead_time": 12,
+      "lote_q": 42,
+      "dominio": [
+        10,
+        52
+      ],
+      "rop_anterior": 15.0,
+      "rop_nuevo": 19,
+      "ewt_anterior": 25.0,
+      "ewt_nuevo": 29,
+      "costo_anterior": 9928.22,
+      "costo_nuevo": 4877.4,
+      "fill_rate_anterior": 0.9531,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 2,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 15,
+          "costo": 9928.22,
+          "fill_rate": 0.9531
+        },
+        {
+          "iteracion": 1,
+          "rop": 20,
+          "costo": 4984.25,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 2,
+          "rop": 19,
+          "costo": 4877.4,
+          "fill_rate": 1.0
+        }
+      ]
+    }
+  ],
+  "proveedor": {
+    "sku": "GPU-RTX",
+    "proveedor": "SUP-NVIDIA",
+    "lead_time": 28,
+    "minimo": 5,
+    "aprobado": true,
+    "evento": "ApprovedSupplierLinkedEvent",
+    "reoptimizacion": {
+      "sku": "GPU-RTX",
+      "decision": "AJUSTADO",
+      "lead_time": 28,
+      "lote_q": 14,
+      "dominio": [
+        5,
+        95
+      ],
+      "rop_anterior": 35.0,
+      "rop_nuevo": 44,
+      "ewt_anterior": 53.0,
+      "ewt_nuevo": 67,
+      "costo_anterior": 217604.11,
+      "costo_nuevo": 13285.62,
+      "fill_rate_anterior": 0.8125,
+      "fill_rate_nuevo": 1.0,
+      "iteraciones": 3,
+      "trayectoria": [
+        {
+          "iteracion": 0,
+          "rop": 35,
+          "costo": 217604.11,
+          "fill_rate": 0.8125
+        },
+        {
+          "iteracion": 1,
+          "rop": 46,
+          "costo": 15176.03,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 2,
+          "rop": 45,
+          "costo": 14230.82,
+          "fill_rate": 1.0
+        },
+        {
+          "iteracion": 3,
+          "rop": 44,
+          "costo": 13285.62,
+          "fill_rate": 1.0
+        }
+      ]
+    }
+  },
+  "monitoreo": [
+    {
+      "sku": "GPU-RTX",
+      "tipo": "BAJO_SAFETY_STOCK",
+      "severidad": "ALTA",
+      "stock": 5.0,
+      "safety_stock": 5.0,
+      "reorder_point": 44.0,
+      "early_warning": 67.0,
+      "accion": "5 <= SafetyStock 5. Solicitar compra a SUP-NVIDIA (lead time 28 d, llegada 2026-12-24); cobertura actual ≈ 3 días"
+    },
+    {
+      "sku": "RAM-16GB-DDR5",
+      "tipo": "ALERTA_TEMPRANA",
+      "severidad": "BAJA",
+      "stock": 36.0,
+      "safety_stock": 20.0,
+      "reorder_point": 23.0,
+      "early_warning": 36.0,
+      "accion": "36 <= EarlyWarningThreshold 36. Solicitar compra a SUP-KINGSTON (lead time 7 d, llegada 2026-12-03); cobertura actual ≈ 11 días"
+    },
+    {
+      "sku": "SSD-1TB-NVME",
+      "tipo": "PUNTO_REORDEN",
+      "severidad": "MEDIA",
+      "stock": 13.0,
+      "safety_stock": 10.0,
+      "reorder_point": 19.0,
+      "early_warning": 29.0,
+      "accion": "13 <= ReorderPoint 19. Solicitar compra a SUP-SAMSUNG (lead time 12 d, llegada 2026-12-08); cobertura actual ≈ 8 días"
+    }
+  ],
+  "auditoria": {
+    "ciclos": [],
+    "estructuras_con_componentes_bloqueados": [],
+    "comprados_sin_proveedor": [],
+    "verificacion_neo4j": null
+  }
+}

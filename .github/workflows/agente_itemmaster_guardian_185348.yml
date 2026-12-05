@@ -1,0 +1,144 @@
+name: Agente ItemMaster Guardian & Inventory Optimizer (185348)
+
+on:
+  push:
+    branches:
+      - feature/185348
+    paths:
+      - "item/agentes/185348/**"
+      - "item/schema/schema.sql"
+      - ".github/workflows/agente_itemmaster_guardian_185348.yml"
+  pull_request:
+    paths:
+      - "item/agentes/185348/**"
+      - ".github/workflows/agente_itemmaster_guardian_185348.yml"
+  workflow_dispatch:
+
+jobs:
+  itemmaster-guardian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/testpassword123
+        ports:
+          - 7687:7687
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --quiet --eval 'db.adminCommand(\"ping\")'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PG_DSN: host=localhost port=5432 dbname=erp_item_185348 user=postgres password=postgres
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: testpassword123
+      MONGO_URI: mongodb://localhost:27017
+      MONGO_DB: erp_simulator
+
+    defaults:
+      run:
+        working-directory: item/agentes/185348
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Pruebas unitarias y de integración (PostgreSQL)
+        run: |
+          mkdir -p evidencias
+          env -u NEO4J_URI -u MONGO_URI python -m pytest -v tests | tee evidencias/pytest_185348.txt
+
+      - name: Crear base del agente con datos semilla
+        run: bash scripts/crear_bd_185348.sh
+
+      - name: Esperar a Neo4j
+        run: |
+          python - <<'PY'
+          import os, time
+          from neo4j import GraphDatabase
+          for i in range(40):
+              try:
+                  with GraphDatabase.driver(os.environ["NEO4J_URI"],
+                          auth=(os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])) as d:
+                      d.verify_connectivity()
+                  print("Neo4j listo"); break
+              except Exception as exc:
+                  print(f"esperando Neo4j ({i + 1}/40): {exc}"); time.sleep(3)
+          else:
+              raise SystemExit("Neo4j no inició")
+          PY
+
+      - name: Ejecutar el agente (BOM en Neo4j, bitácora en MongoDB)
+        run: python -m itemmaster_guardian demo | tee evidencias/ejecucion_185348.txt
+
+      - name: Consultas Cypher de verificación
+        run: |
+          python - <<'PY' | tee evidencias/cypher_185348.txt
+          import os
+          from neo4j import GraphDatabase
+          auth = (os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])
+          with GraphDatabase.driver(os.environ["NEO4J_URI"], auth=auth) as d:
+              used = d.execute_query("""
+                  MATCH (a:Item)-[:HAS_COMPONENT*1..]->(:Item {sku: 'MB-B650'})
+                  WHERE a.status IN ['Activo', 'En Desarrollo']
+                  RETURN collect(DISTINCT a.sku) AS ensambles""").records[0]["ensambles"]
+              cycles = d.execute_query("MATCH p = (i:Item)-[:HAS_COMPONENT*1..]->(i) RETURN count(p) AS n").records[0]["n"]
+              explosion = d.execute_query("""
+                  MATCH p = (:Item {sku: 'PC-GAMING-01'})-[:HAS_COMPONENT*1..]->(leaf:Item)
+                  WHERE NOT (leaf)-[:HAS_COMPONENT]->()
+                  RETURN leaf.sku AS componente, sum(reduce(q = 1.0, r IN relationships(p) | q * r.qty)) AS qty
+                  ORDER BY componente""").records
+          print("Ensambles vigentes que usan MB-B650:", sorted(used))
+          print("Ciclos en la BOM:", cycles)
+          for r in explosion:
+              print(f"  {r['componente']}: {r['qty']}")
+          assert sorted(used) == ["PC-GAMING-01", "PC-GAMING-PRO", "SUB-MB-PREP"], "where-used debe coincidir con el DFS"
+          assert cycles == 0
+          print("Cypher OK: coincide con el DFS del agente")
+          PY
+
+      - name: Consultas MongoDB sobre la bitácora
+        run: python mongo/consultas_mongo_185348.py | tee evidencias/mongo_185348.txt
+
+      - name: Consultas PostgreSQL
+        run: psql -d erp_item_185348 -f sql/03_consultas_guardian_185348.sql | tee evidencias/postgres_185348.txt
+
+      - name: Publicar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-itemmaster-guardian-185348
+          path: item/agentes/185348/evidencias/

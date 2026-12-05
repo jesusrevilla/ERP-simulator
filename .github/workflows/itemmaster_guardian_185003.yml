@@ -1,0 +1,81 @@
+name: IA Agent - ItemMaster Guardian & Inventory Optimizer (185003)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/185003-ia
+    paths:
+      - "item/agentes/**"
+      - ".github/workflows/itemmaster_guardian_185003.yml"
+
+jobs:
+  run-itemmaster-guardian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/password
+        ports:
+          - 7474:7474
+          - 7687:7687
+
+    env:
+      NEO4J_URI: bolt://localhost:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: pip install neo4j pytest
+
+      - name: Wait for Neo4j Service
+        run: |
+          python -c "
+          import time
+          from neo4j import GraphDatabase
+          for i in range(20):
+              try:
+                  with GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', 'password')) as d:
+                      d.verify_connectivity()
+                      print('Neo4j listo para recibir conexiones.')
+                      break
+              except Exception:
+                  print(f'Esperando a Neo4j... intento {i+1}/20')
+                  time.sleep(3)
+          else:
+              raise RuntimeError('Neo4j no respondió a tiempo.')
+          "
+
+      - name: Load Cypher Schema and Run Graph Validations
+        run: |
+          python -c "
+          from neo4j import GraphDatabase
+          with open('item/agentes/itemmaster_guardian_185003.cypher', 'r', encoding='utf-8') as f:
+              contenido = '\n'.join(l for l in f if not l.strip().startswith('//'))
+          consultas = [q.strip() for q in contenido.split(';') if q.strip()]
+          with GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', 'password')) as driver:
+              with driver.session() as session:
+                  for idx, q in enumerate(consultas, 1):
+                      res = list(session.run(q))
+                      print(f'[Cypher #{idx}] Ejecutada correctamente. Registros retornados: {len(res)}')
+                      for r in res:
+                          print('  ->', dict(r))
+          "
+
+      - name: Run ItemMaster Guardian Agent
+        run: python item/agentes/itemmaster_guardian_185003.py
+
+      - name: Run Unit Tests (pytest)
+        run: pytest -v item/agentes/test_itemmaster_guardian_185003.py

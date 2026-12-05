@@ -1,0 +1,251 @@
+{
+  "OperationsEvent": {
+    "@releaseID": "1",
+    "ApplicationArea": {
+      "CreationDateTime": "2026-12-01T21:00:00Z",
+      "Sender": {
+        "LogicalID": "Warehouse-Transfer-Planner-174177"
+      }
+    },
+    "DataArea": {
+      "OperationsEventClass": {
+        "ID": "WAREHOUSE-TRANSFER-PLANNER-174177",
+        "Description": "Agente #3 Warehouse Transfer Planner (matrícula 174177, tema Item Master)"
+      },
+      "OperationsEvent": [
+        {
+          "ID": "AGT-03-00-REQUEST",
+          "Description": "TransferPlanRequestedEvent: una salida no puede cubrirse con el stock del almacén solicitante",
+          "HierarchyScope": {
+            "Enterprise": "TechAssembly S.A.",
+            "Site": "Planta San Luis Potosí",
+            "Area": "Almacén",
+            "WorkCenter": "Control de Inventarios",
+            "WorkCell": "Terminal-ERP-02"
+          },
+          "EventProperty": [
+            {
+              "ID": "ActivityDescription",
+              "Value": {
+                "StringValue": "Cuando la regla de Cero Inventario Negativo bloquearía una salida, el agente recibe la solicitud (ItemCode, almacén solicitante, cantidad) y busca transferencias internas que la cubran."
+              }
+            },
+            {
+              "ID": "Input",
+              "Value": {
+                "StringValue": "Solicitud (ItemCode, AlmacenSolicitante, Cantidad); stock por almacén e ISA-95 del repo; SafetyStock; Warehouse_Route (AlmacenOrigen, AlmacenDestino, TiempoTraslado, CostoTraslado)."
+              }
+            },
+            {
+              "ID": "Output",
+              "Value": {
+                "StringValue": "Decisión: APROBAR_PLAN, SIN_TRANSFERENCIA, ESCALAR_INCIDENCIA o RECHAZAR, con la lista ordenada de transferencias."
+              }
+            }
+          ]
+        },
+        {
+          "ID": "AGT-03-01-TRANSFER-PLAN",
+          "Description": "Sub-agente Planificador de Transferencias",
+          "HierarchyScope": {
+            "Enterprise": "TechAssembly S.A.",
+            "Site": "Planta San Luis Potosí",
+            "Area": "Almacén",
+            "WorkCenter": "Control de Inventarios",
+            "WorkCell": "Terminal-ERP-02"
+          },
+          "EventProperty": [
+            {
+              "ID": "State",
+              "Value": {
+                "StringValue": "Cantidad del ItemCode en cada almacén activo."
+              }
+            },
+            {
+              "ID": "Action",
+              "Value": {
+                "StringValue": "Mover X piezas de Almacén A a Almacén B por una ruta de Warehouse_Route; solo cede lo que supera el SafetyStock; el solicitante nunca es donante."
+              }
+            },
+            {
+              "ID": "Goal",
+              "Value": {
+                "StringValue": "El almacén solicitante tiene al menos Cantidad + SafetyStock (o solo Cantidad si no se respeta el SafetyStock del destino)."
+              }
+            },
+            {
+              "ID": "Cost",
+              "Value": {
+                "StringValue": "g(n) = CostoTraslado (+ PesoTiempo * TiempoTraslado) por movimiento; desempate por menor número de movimientos."
+              }
+            },
+            {
+              "ID": "Algorithm",
+              "Value": {
+                "StringValue": "Búsqueda informada A* con f(n)=g(n)+h(n) y Búsqueda de Costo Uniforme (UCS) para comparar y garantizar el costo mínimo."
+              }
+            },
+            {
+              "ID": "Heuristic",
+              "Value": {
+                "StringValue": "h(n)=0 si no faltan piezas en el solicitante; si faltan, h(n)=costo de la ruta de entrada más barata al solicitante. Admisible y consistente."
+              }
+            }
+          ]
+        },
+        {
+          "ID": "AGT-03-02-PLAN-VALIDATION",
+          "Description": "Sub-agente Validador del Plan",
+          "HierarchyScope": {
+            "Enterprise": "TechAssembly S.A.",
+            "Site": "Planta San Luis Potosí",
+            "Area": "Almacén",
+            "WorkCenter": "Control de Inventarios",
+            "WorkCell": "Terminal-ERP-02"
+          },
+          "EventProperty": [
+            {
+              "ID": "Rules",
+              "Value": {
+                "StringValue": "Cada paso usa una ruta existente; origen y destino activos (compuerta 'Validar Almacén Destino Activo'); cantidades enteras positivas; ningún saldo negativo; ningún almacén que cede queda bajo su SafetyStock; el solicitante termina cubriendo la salida."
+              }
+            },
+            {
+              "ID": "Output",
+              "Value": {
+                "StringValue": "Plan válido, o lista de errores que lo convierten en ESCALAR_INCIDENCIA."
+              }
+            }
+          ]
+        },
+        {
+          "ID": "AGT-03-03-DECISION",
+          "Description": "Decisión del agente",
+          "HierarchyScope": {
+            "Enterprise": "TechAssembly S.A.",
+            "Site": "Planta San Luis Potosí",
+            "Area": "Almacén",
+            "WorkCenter": "Control de Inventarios",
+            "WorkCell": "Terminal-ERP-02"
+          },
+          "EventProperty": [
+            {
+              "ID": "SIN_TRANSFERENCIA",
+              "Value": {
+                "StringValue": "El solicitante ya cubre la salida."
+              }
+            },
+            {
+              "ID": "APROBAR_PLAN",
+              "Value": {
+                "StringValue": "Hay plan, el validador lo aprueba y A* y UCS coinciden en el costo."
+              }
+            },
+            {
+              "ID": "ESCALAR_INCIDENCIA",
+              "Value": {
+                "StringValue": "No hay excedente suficiente sin violar el SafetyStock, o el plan no pasó la validación; avisa si solo se cubriría comprometiendo el SafetyStock del solicitante."
+              }
+            },
+            {
+              "ID": "RECHAZAR",
+              "Value": {
+                "StringValue": "El almacén solicitante está inactivo."
+              }
+            }
+          ]
+        },
+        {
+          "ID": "AGT-03-04-DATA-SOURCES",
+          "Description": "Datos del repo y parámetros que el repo no trae",
+          "HierarchyScope": {
+            "Enterprise": "TechAssembly S.A.",
+            "Site": "Planta San Luis Potosí",
+            "Area": "Almacén",
+            "WorkCenter": "Control de Inventarios",
+            "WorkCell": "Terminal-ERP-02"
+          },
+          "EventProperty": [
+            {
+              "ID": "FromRepo",
+              "Value": {
+                "StringValue": "warehouses/prueba_funcional_mrp_almacenes.md (stock por almacén WH-PROD, WH-CENT y WH-QUAR, y cuáles están habilitados con include_in_mrp); sql/seeds.sql (códigos de artículo)."
+              }
+            },
+            {
+              "ID": "NotInRepo",
+              "Value": {
+                "StringValue": "SafetyStock por artículo (Item_Master no tiene filas) y CostoTraslado/TiempoTraslado de cada ruta (tabla propuesta Warehouse_Route). Se reciben en AgentConfig.Parametros."
+              }
+            },
+            {
+              "ID": "SchemaImprovement",
+              "Value": {
+                "StringValue": "Tabla maestra Warehouse_Route (AlmacenOrigen, AlmacenDestino, TiempoTraslado, CostoTraslado)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "AgentConfig": {
+    "Matricula": "174177",
+    "Tema": "Item Master",
+    "Agente": "Warehouse Transfer Planner",
+    "Datos": {
+      "Stock": "warehouses/prueba_funcional_mrp_almacenes.md",
+      "Seeds": "sql/seeds.sql"
+    },
+    "Parametros": {
+      "SafetyStock": 2,
+      "PesoTiempo": 0,
+      "RespetarSafetyDestino": true,
+      "Rutas": [
+        {
+          "AlmacenOrigen": "WH-CENT",
+          "AlmacenDestino": "WH-PROD",
+          "TiempoTraslado": 15,
+          "CostoTraslado": 10
+        },
+        {
+          "AlmacenOrigen": "WH-PROD",
+          "AlmacenDestino": "WH-CENT",
+          "TiempoTraslado": 15,
+          "CostoTraslado": 10
+        }
+      ]
+    },
+    "Solicitud": {
+      "ItemCode": "SSD001",
+      "AlmacenSolicitante": "WH-PROD",
+      "Cantidad": 5
+    },
+    "ResultadoEsperado": {
+      "Accion": "APROBAR_PLAN",
+      "EstadoPlan": "PLAN_OPTIMO",
+      "CostoTotal": 10,
+      "TiempoTotal": 15,
+      "Movimientos": 1,
+      "CostoOptimoAStar": 10.0,
+      "CostoOptimoUCS": 10.0,
+      "StockInicial": {
+        "WH-PROD": 0,
+        "WH-CENT": 15,
+        "WH-QUAR": 0
+      },
+      "Activos": {
+        "WH-PROD": true,
+        "WH-CENT": true,
+        "WH-QUAR": false
+      },
+      "Pasos": [
+        {
+          "AlmacenOrigen": "WH-CENT",
+          "AlmacenDestino": "WH-PROD",
+          "Cantidad": 7
+        }
+      ]
+    }
+  }
+}

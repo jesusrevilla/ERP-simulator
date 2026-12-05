@@ -1,0 +1,61 @@
+# Indicadores de Desempeño (KPIs) — Business Partners
+---
+closes #216
+---
+
+## Resumen Ejecutivo de KPIs
+
+| ID | Nombre del KPI | Objetivo Estratégico | Fórmula de Cálculo | Meta | Frecuencia |
+|---|---|---|---|---|---|
+| **KPI-01** | Tiempo de Ciclo de Alta de Socio | Agilizar el registro y activación comercial | $\frac{\sum (Fecha\_Activación - Fecha\_Solicitud)}{Total\_Altas}$ | $\le 4\text{ horas}$ | Semanal |
+| **KPI-02** | Tasa de Duplicidad en Datos Maestros | Garantizar unicidad en `OCRD` | $\left(\frac{Registros\_Duplicados}{Total\_Socios\_Activos}\right) \times 100$ | $0\%$ | Mensual |
+| **KPI-03** | Índice de Exactitud Fiscal y Bancaria | Evitar rechazos en CFDI y pagos | $\left(\frac{Altas\_Sin\_Errores}{Total\_Altas\_Periodo}\right) \times 100$ | $\ge 99.5\%$ | Mensual |
+| **KPI-04** | Cumplimiento de Límites de Crédito | Mitigar riesgo financiero y cartera vencida | $\left(\frac{Clientes\_Dentro\_De\_Límite}{Total\_Clientes\_Con\_Crédito}\right) \times 100$ | $100\%$ | Semanal |
+| **KPI-05** | Tiempo de Respuesta en Aprobación Financiera | Eliminar cuellos de botella en Finanzas | $\frac{\sum (Fecha\_Dictamen - Fecha\_Envío\_Finanzas)}{Total\_Solicitudes\_Crédito}$ | $\le 2\text{ horas}$ | Semanal |
+| **KPI-06** | Índice de Saneamiento de Catálogo Activo | Mantener maestro limpio y vigente | $\left(\frac{Socios\_Con\_Movimientos\_12M}{Total\_Socios\_Activos}\right) \times 100$ | $\ge 90\%$ | Trimestral |
+
+---
+
+## Fichas Técnicas de Indicadores
+
+### KPI-01: Tiempo de Ciclo de Alta de Socio de Negocio
+- **Descripción:** Mide el tiempo promedio transcurrido desde que Ventas o Compras ingresa la solicitud con documentación hasta que el `CardCode` queda activo en `OCRD`.
+- **Fuente de Datos en SAP B1:** Log de auditoría (`ACRD`), fecha de creación (`OCRD.CreateDate` / `CreateTS`) y bitácora del flujo de solicitudes.
+- **Línea Base Actual:** 24 – 72 horas.
+- **Meta Esperada:** $\le 4\text{ horas}$ (y $< 30\text{ minutos}$ para altas de contado validadas por agente).
+- **Responsable:** Administración de Datos Maestros / TI.
+
+### KPI-02: Tasa de Duplicidad en Datos Maestros (`OCRD`)
+- **Descripción:** Porcentaje de registros de clientes o proveedores que comparten mismo identificador fiscal (`LicTradNum`) o razón social equivalente dentro del mismo tipo de socio (`CardType`).
+- **Fuente de Datos en SAP B1:** Tabla `OCRD` (`CardCode`, `CardName`, `CardType`, `LicTradNum`, `validFor`).
+- **Línea Base Actual:** 4.5% de registros redundantes.
+- **Meta Esperada:** $0\%$ en nuevas altas (bloqueo preventivo activo).
+- **Responsable:** Administración de Datos Maestros / Agente Validador.
+
+### KPI-03: Índice de Exactitud Fiscal y Bancaria
+- **Descripción:** Mide la proporción de socios dados de alta o modificados que no presentan incidencias de timbrado fiscal (RFC, código postal, régimen) ni rechazos de transferencia bancaria (CLABE/cuenta en `OCRB`).
+- **Fuente de Datos en SAP B1:** Tablas `OCRD`, `CRD1`, `OCRB` y log de correcciones posteriores en `ACRD`.
+- **Línea Base Actual:** 88%.
+- **Meta Esperada:** $\ge 99.5\%$.
+- **Responsable:** Finanzas / Datos Maestros.
+
+### KPI-04: Cumplimiento de Límites de Crédito
+- **Descripción:** Porcentaje de clientes activos con línea de crédito cuyo saldo total (`Balance` + pedidos abiertos `OrdersBal`) se mantiene igual o por debajo del `CreditLine` autorizado.
+- **Fuente de Datos en SAP B1:** Tabla `OCRD` (`CardCode`, `CreditLine`, `Balance`, `OrdersBal`, `frozenFor`).
+- **Línea Base Actual:** 91%.
+- **Meta Esperada:** $100\%$ de control transaccional (cero entregas liberadas fuera de política sin autorización formal).
+- **Responsable:** Finanzas / Crédito y Cobranza.
+
+### KPI-05: Tiempo de Respuesta en Aprobación Financiera
+- **Descripción:** Tiempo promedio que tarda Finanzas en dictaminar una solicitud de asignación o incremento de límite de crédito (`CreditLine`) o cambio de condición de pago (`GroupNum`).
+- **Fuente de Datos en SAP B1:** Tablas de procedimientos de autorización (`OWDD`, `WDD1`) vinculadas a `OCRD`.
+- **Línea Base Actual:** 18 – 36 horas.
+- **Meta Esperada:** $\le 2\text{ horas}$ hábiles.
+- **Responsable:** Gerencia de Finanzas / Crédito y Cobranza.
+
+### KPI-06: Índice de Saneamiento de Catálogo Activo
+- **Descripción:** Porcentaje de Socios de Negocio marcados como activos (`validFor = 'Y'`) que registran al menos una transacción comercial o contable (`OINV`, `OPCH`, `ORDR`, `OPOR`) en los últimos 12 meses.
+- **Fuente de Datos en SAP B1:** Cruce entre `OCRD` (`validFor = 'Y'`) y documentos de marketing/asientos (`JDT1`).
+- **Línea Base Actual:** 68%.
+- **Meta Esperada:** $\ge 90\%$ (mediante revisión e inactivación lógica periódica de cuentas sin movimiento).
+- **Responsable:** Administración de Datos Maestros.

@@ -1,6 +1,13 @@
 """
 Carga los eventos JSON de Integridad de las transacciones en MongoDB (184661)
 
+1. Lee los archivos .json de la carpeta Integridad_de_las_transacciones.
+2. Crea la colección del tema: integridad_de_las_transacciones.
+3. Carga cada evento de "event_sequence" como un documento.
+
+Usa el MongoDB de ci.yml (mongo:7.0, puerto 27017, sin usuario ni contraseña).
+La idempotency_key de cada evento se usa como llave única: si el workflow
+se corre dos veces, el evento se actualiza y no se duplica.
 """
 
 import glob
@@ -15,15 +22,22 @@ def leer_eventos(carpeta):
     documentos = []
     for ruta in sorted(glob.glob(os.path.join(carpeta, "*.json"))):
         archivo = os.path.basename(ruta)
-        with open(ruta, encoding="utf-8") as f:
-            datos = json.load(f)
+        try:
+            with open(ruta, encoding="utf-8-sig") as f:
+                datos = json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError) as error:
+            print(f"Se omite {archivo}: no es un JSON válido ({error})")
+            continue
         eventos = datos.get("event_sequence") if isinstance(datos, dict) else None
         if not eventos:
             print(f"Se omite {archivo}: no trae 'event_sequence'")
             continue
+        if not isinstance(eventos, list):
+            print(f"Se omite {archivo}: 'event_sequence' no es una lista")
+            continue
         for evento in eventos:
-            if not evento.get("idempotency_key"):
-                print(f"Se omite {evento.get('event_id')}: no trae idempotency_key")
+            if not isinstance(evento, dict) or not evento.get("idempotency_key"):
+                print(f"Se omite un evento de {archivo}: no trae idempotency_key")
                 continue
             documentos.append({**evento,
                                "archivo_origen": archivo,

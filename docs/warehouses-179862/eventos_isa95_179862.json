@@ -1,0 +1,82 @@
+{
+  "schema_standard": "ISA-95 / B2MML",
+  "project": "ERP MRP Demo - TechAssembly S.A.",
+  "module": "Warehouses (Kitting, Cyclic Counting & RMA)",
+  "student_id": "179862",
+  "product_target": "Gaming PC",
+  "work_centers": [
+    "WC_WAREHOUSE_PICKING",
+    "WC_AUDIT_ZONE",
+    "WC_RMA_QUALITY",
+    "WC_ASSEMBLY_LINE_01"
+  ],
+  "events": [
+    {
+      "event_id": "EVT-179862-01",
+      "timestamp": "2026-11-29T08:00:00Z",
+      "event_type": "CYCLE_COUNT_FREEZE",
+      "work_center": "WC_AUDIT_ZONE",
+      "bin_location": "BIN-Z2-R04-S02",
+      "business_rule": "RN-179862-02",
+      "status": "FROZEN_FOR_AUDIT",
+      "details": {
+        "component": "Graphics Card RTX",
+        "system_qty": 25,
+        "physical_qty": 25,
+        "discrepancy": 0,
+        "audit_released": true
+      }
+    },
+    {
+      "event_id": "EVT-179862-02",
+      "timestamp": "2026-11-29T08:15:00Z",
+      "event_type": "WAVE_PICKING_STARTED",
+      "work_center": "WC_WAREHOUSE_PICKING",
+      "agent_triggered": "Wave_Picking_Optimizer_AI",
+      "business_rule": "RN-179862-04",
+      "details": {
+        "production_order": "OP-GAMING-101",
+        "kit_id": "KIT-179862-001",
+        "picking_strategy": "FIFO",
+        "items_required": [
+          { "sku": "CPU-RYZEN7", "qty": 1, "lot": "LOT-2026-09A" },
+          { "sku": "MB-B650", "qty": 1, "lot": "LOT-2026-09B" },
+          { "sku": "RAM-16GB-DDR5", "qty": 1, "lot": "LOT-2026-10A" },
+          { "sku": "SSD-1TB-NVME", "qty": 1, "lot": "LOT-2026-10B" },
+          { "sku": "PSU-750W", "qty": 1, "lot": "LOT-2026-08C" },
+          { "sku": "GPU-RTX", "qty": 1, "lot": "LOT-2026-09D" }
+        ]
+      }
+    },
+    {
+      "event_id": "EVT-179862-03",
+      "timestamp": "2026-11-29T08:35:00Z",
+      "event_type": "KIT_ATOMIC_VALIDATION_SUCCESS",
+      "work_center": "WC_WAREHOUSE_PICKING",
+      "business_rule": "RN-179862-01",
+      "status": "KIT_READY",
+      "details": {
+        "kit_id": "KIT-179862-001",
+        "completeness": "6/6",
+        "postgres_stock_deducted": true,
+        "destination_work_center": "WC_ASSEMBLY_LINE_01"
+      }
+    },
+    {
+      "event_id": "EVT-179862-04",
+      "timestamp": "2026-11-29T10:10:00Z",
+      "event_type": "RMA_RETURN_RECEIVED",
+      "work_center": "WC_RMA_QUALITY",
+      "business_rule": "RN-179862-03",
+      "status": "QUARANTINED_PENDING_DIAGNOSIS",
+      "details": {
+        "rma_id": "RMA-179862-09",
+        "component": "RAM 16GB DDR5",
+        "qty": 1,
+        "include_in_mrp": false,
+        "technical_verdict": "APPROVED_REINTEGRATE",
+        "new_bin_location": "BIN-Z1-R02-S01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "folio": "REC-179019-001",
+    "tipo_operacion": "RECIBO",
+    "matricula": "179019",
+    "socio": {
+      "codigo": "P-0001",
+      "nombre": "Proveedora Industrial del Centro",
+      "tipo": "PROVEEDOR"
+    },
+    "almacen": "ALM-PRINCIPAL",
+    "estado": "REGISTRADO",
+    "items": [
+      {
+        "sku": "SKU-1001",
+        "producto": "Sensor Óptico Industrial",
+        "cantidad": 50,
+        "costo_unitario": 320.00
+      },
+      {
+        "sku": "SKU-1002",
+        "producto": "Válvula Neumática 1/2",
+        "cantidad": 25,
+        "costo_unitario": 180.00
+      }
+    ],
+    "resumen": {
+      "total_unidades": 75,
+      "importe_total": 20500.00
+    }
+  },
+  {
+    "folio": "ENT-179019-001",
+    "tipo_operacion": "ENTREGA",
+    "matricula": "179019",
+    "socio": {
+      "codigo": "C-0001",
+      "nombre": "Comercializadora Potosina",
+      "tipo": "CLIENTE"
+    },
+    "almacen": "ALM-PRINCIPAL",
+    "estado": "REGISTRADA",
+    "items": [
+      {
+        "sku": "SKU-1001",
+        "producto": "Sensor Óptico Industrial",
+        "cantidad": 12,
+        "precio_unitario": 480.00
+      }
+    ],
+    "resumen": {
+      "total_unidades": 12,
+      "importe_total": 5760.00
+    }
+  }
+]

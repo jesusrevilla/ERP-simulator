@@ -1,5 +1,22 @@
 ================================================================================
-AGENTES 
+AGENTES INTELIGENTES - AREA: ITEM MASTER DATA
+================================================================================
+
+INTRODUCCION Y ALCANCE
+Para el modulo de Item Master Data (Maestro de Articulos) e Inventarios de 
+TechAssembly S.A., se presenta una arquitectura unificada de seis agentes 
+autonomos complementarios y sin redundancias. Esta propuesta integra todas las 
+aportaciones del equipo enfocadas en la calidad de datos maestros, conversion 
+de unidades y parametros logisticos, validacion transaccional, planificacion 
+de transferencias entre almacenes, recomendacion de sustitutos y optimizacion 
+de precios, dejando fuera los procesos exclusivos de piso de produccion/rutas.
+
+Todos los agentes estan disenados utilizando unicamente los paradigmas y 
+algoritmos vistos en los dos primeros parciales (Busqueda Informada/No 
+Informada, Satisfaccion de Restricciones CSP, Logica Proposicional y 
+Optimizacion Local/Lineal), integrados con el flujo BPMN y la base de datos 
+hibrida del sistema (PostgreSQL + Neo4j + MongoDB).
+
 --------------------------------------------------------------------------------
 AGENTE 1: "SKU SENTINEL & DATA STEWARD" (Clasificador, Deduplicador y Sustitutos)
 --------------------------------------------------------------------------------
@@ -7,8 +24,8 @@ AGENTE 1: "SKU SENTINEL & DATA STEWARD" (Clasificador, Deduplicador y Sustitutos
 Es el filtro inteligente de entrada y calidad del catalogo maestro (Item_Master). 
 Evita que un componente se de de alta duplicado con distinto nombre (ej. 
 "Memoria Kingston Fury 16 GB DDR5" vs "RAM DDR5 16GB Kingston Fury") o con 
-datos inconsistentes (precio menor al costo o unidad de medida invalida). 
-Ademas, cuando un articulo critico se agota, busca automaticamente componentes 
+datos inconsistentes (unidad de medida invalida o tipo incorrecto). Ademas, 
+cuando un articulo critico se agota, busca automaticamente componentes 
 compatibles y sustitutos en el grafo de productos.
 
 2. Funcionamiento en Tres Fases:
@@ -17,8 +34,8 @@ compatibles y sustitutos en el grafo de productos.
   Si detecta coincidencia estructural en sus propiedades clave, bloquea el alta 
   duplicada y sugiere el SKU existente, protegiendo la regla de clave irrepetible.
 - Fase 2 - Validacion de Reglas de Integridad del Maestro: Verifica la coherencia 
-  entre los campos del articulo (ItemType, UnitOfMeasure, ListPrice >= 
-  StandardCost, y SafetyStock > 0 para componentes criticos).
+  entre los campos operativos del articulo (ItemType, UnitOfMeasure, bandera de 
+  lote/serie y SafetyStock > 0 para componentes criticos).
 - Fase 3 - Recomendacion de Sustitutos y Segmentacion ABC: Si un componente 
   (ej. SSD 1TB NVMe) no tiene existencias, recorre el grafo de compatibilidad en 
   Neo4j (:Item)-[:COMPATIBLE_WITH]->(:Item) para encontrar el reemplazo mas 
@@ -28,7 +45,7 @@ compatibles y sustitutos en el grafo de productos.
 3. Algoritmos Aplicados (Parciales 1 y 2):
 - Satisfaccion de Restricciones (CSP) con Consistencia de Nodo y AC-3: Para 
   validar dominios de atributos tecnicos, evitar duplicados por equivalencia de 
-  atributos y asegurar coherencia entre precios, costos y unidades de medida.
+  atributos y asegurar coherencia entre tipo de articulo y unidades de medida.
 - Busqueda en Anchura (BFS) y Busqueda Voraz (Greedy Best-First Search): Para 
   recorrer el grafo de compatibilidad y sustitucion en Neo4j, encontrando el 
   componente sustituto compatible mas cercano con inventario disponible.
@@ -56,7 +73,8 @@ bloqueos por inventario negativo.
   integridad de los SKUs y sus relaciones dentro de las estructuras de 
   ensamble (CPU Ryzen 7, Motherboard B650, RAM, SSD, PSU y GPU), asegurando que 
   ningun articulo inactivo u obsoleto sea utilizado en movimientos nuevos y que 
-  no existan dependencias circulares en los subensambles.
+  no existan dependencias circulares ni registros huerfanos al dar de baja un 
+  componente.
 - Sub-agente Optimizador de Umbrales de Stock: Evalua continuamente el 
   comportamiento de entradas y salidas para ajustar los puntos de reorden y 
   alertar antes de que el inventario llegue a cero critico.
@@ -111,37 +129,77 @@ para cubrir la demanda sin violar el SafetyStock de ningun almacen.
   costo real de los algoritmos A* y UCS.
 
 --------------------------------------------------------------------------------
-AGENTE 4: "AIGCI - EJECUTOR TRANSACCIONAL Y CONTROL DE INTEGRIDAD ACID"
+AGENTE 4: "PRICECASCADE & VALUATION OPTIMIZER" (Precios y Valuacion)
 --------------------------------------------------------------------------------
 1. Resumen y Objetivo:
-Actua como el motor de ejecucion y auditoria en la capa inferior del diagrama 
-BPMN ("Sistema ERP - Reglas e Integridad"). Consolida las decisiones tomadas 
-por los agentes anteriores para ejecutar fisica y contablemente las Entradas, 
-Salidas y Transferencias de mercancia bajo propiedades estrictas ACID.
+En el maestro de articulos (Item_Master), cada componente posee un costo 
+estandar (StandardCost), un precio de lista base (ListPrice) y multiples listas 
+de precios asociadas a acuerdos comerciales. Este agente calcula y propaga 
+actualizaciones de precios y descuentos en cascada cuando fluctuan los costos 
+de adquisicion, maximizando la rentabilidad sin violar politicas financieras 
+ni generar margenes negativos (ListPrice < StandardCost).
 
-2. Funcionamiento en Cinco Etapas (Alineado al Diagrama BPMN):
-1. Recepcion de solicitud: Captura tipo de movimiento, SKU, cantidad, almacen 
-   origen y almacen destino.
-2. Validacion de estado del articulo: Consulta Item_Master para verificar que 
-   el SKU este activo y no obsoleto/suspendido.
-3. Evaluacion de condiciones de movimiento:
-   - Entrada: Verifica datos de mercancia, lotes y numeros de serie.
-   - Salida: Verifica que Stock Actual >= Cantidad Solicitada.
-   - Transferencia: Verifica existencias en origen y estado activo en destino.
-4. Ejecucion atomica (COMMIT / ROLLBACK): Actualiza los saldos de inventario 
-   solo si todas las restricciones se cumplen; de lo contrario, bloquea la 
-   operacion ("Fin Rechazado") evitando inventario negativo.
-5. Registro y auditoria: Persiste la transaccion en Inventory_Movements e 
-   Inventory_Transaction registrando saldo anterior, saldo nuevo, usuario y fecha.
+2. Arquitectura de Funcionamiento:
+- Sub-agente Optimizador de Margenes y Tarifas: Calcula los nuevos precios de 
+  lista y factores multiplicadores por grupo de articulos, asegurando que el 
+  margen de ganancia cumpla con la rentabilidad minima esperada sin exceder los 
+  topes competitivos del mercado.
+- Sub-agente Validador de Politicas Comerciales: Verifica que ningun precio 
+  resultante sea menor al costo estandar ni al costo promedio movil, y que los 
+  descuentos aplicados se mantengan dentro de los umbrales autorizados (ej. 
+  maximo 15% sin aprobacion gerencial).
 
 3. Algoritmos Aplicados (Parciales 1 y 2):
-- Busqueda en Espacio de Estados con Verificacion de Restricciones (State-Space 
-  Validation): Modela la transaccion como una transicion entre estados validos 
-  de la base de datos; ante la violacion de cualquier invariante (ej. stock < 0), 
-  ejecuta un retroceso inmediato (ROLLBACK) para preservar la consistencia.
+- Programacion Lineal (Linear Programming): Modela el ajuste de precios y 
+  factores de descuento como un sistema de desigualdades lineales para 
+  maximizar el margen global sujeto a limites de costo y topes de descuento.
+- Busqueda Local (Simulated Annealing / Enfriamiento Simulado): Cuando existen 
+  multiples listas de precios interdependientes y acuerdos marco por volumen, 
+  explora combinaciones de factores numericos para equilibrar la rentabilidad 
+  del catalogo sin caer en minimos locales.
+
+4. Propuesta de Mejora al Esquema de Datos:
+- Anadir en el esquema de Item_Master los campos "MinMarginPercentage" 
+  (porcentaje de margen minimo permitido por categoria) y "ValuationMethod" 
+  (FIFO, Promedio Movil o Estandar) para alimentar las restricciones del modelo 
+  de Programacion Lineal.
 
 --------------------------------------------------------------------------------
-RESUMEN DE ALGORITMOS POR AGENTE (ALINEACION CON PARCIALES 1 Y 2)
+AGENTE 5: "UOM & SOURCING PARAMETER RESOLVER" (Unidades de Medida y Compras)
+--------------------------------------------------------------------------------
+1. Resumen y Objetivo:
+En el maestro de articulos, cada componente requiere gestionar grupos de 
+unidades de medida (UoM) entre compras, inventario y ventas (ej. cajas, tarimas, 
+piezas, gramos/kilogramos), asi como los parametros logisticos vinculados a 
+socios de negocio (Proveedor Preferente, Lead Time, MOQ y multiplos de compra). 
+Este agente automatiza la conversion exacta entre dimensiones compatibles y 
+selecciona la configuracion optima de abastecimiento por articulo.
+
+2. Arquitectura de Funcionamiento:
+- Sub-agente Conversor de Grupos UoM: Modela las unidades de medida del articulo 
+  como un grafo de equivalencias. Calcula la ruta de conversion entre la unidad 
+  de compra y la de almacenamiento/consumo, bloqueando conversiones entre 
+  dimensiones incompatibles (ej. piezas a kilogramos sin equivalencia autorizada).
+- Sub-agente Selector de Proveedor Preferente y MOQ: Evalua los proveedores 
+  activos vinculados al articulo en el maestro de compras, descartando socios 
+  bloqueados y seleccionando al proveedor optimo segun Lead Time, multiplos y 
+  cantidad minima de pedido (MOQ).
+
+3. Algoritmos Aplicados (Parciales 1 y 2):
+- Busqueda en Anchura (BFS) y A* sobre Grafos de Conversion: Para encontrar la 
+  cadena de conversion de unidades con menor numero de saltos o menor error de 
+  redondeo decimal.
+- Busqueda Voraz (Greedy Best-First Search) con Heuristica MRV: Para priorizar y 
+  asignar al proveedor preferente activo cuyo Lead Time y ajuste de MOQ 
+  minimicen el tiempo de reposicion del articulo.
+
+4. Propuesta de Mejora al Esquema de Datos:
+- Estandarizar en el catalogo de unidades los atributos "Dimension" (Masa, 
+  Longitud, UnidadConteo) y "ConversionFactor" junto con la tabla de relacion 
+  "Item_Vendor_Params" (PreferredVendor, LeadTimeDays, MOQ, OrderMultiple).
+
+--------------------------------------------------------------------------------
+RESUMEN DE ALGORITMOS POR AGENTE 
 --------------------------------------------------------------------------------
 * Agente 1 (SKU Sentinel & Data Steward): CSP (Node Consistency + AC-3) y 
   Busqueda en Grafos (BFS / Greedy Best-First Search en Neo4j).
@@ -149,6 +207,8 @@ RESUMEN DE ALGORITMOS POR AGENTE (ALINEACION CON PARCIALES 1 Y 2)
   Busqueda en Profundidad (DFS) y Busqueda Local (Hill Climbing).
 * Agente 3 (Warehouse Transfer Planner): Busqueda Informada (A*) y Busqueda de 
   Costo Uniforme (UCS).
-* Agente 4 (AIGCI - Control Transaccional): Validacion en Espacio de Estados y 
-  Satisfaccion de Restricciones Transaccionales (ACID).
+* Agente 4 (PriceCascade & Valuation Optimizer): Programacion Lineal (LP) y 
+  Enfriamiento Simulado (Simulated Annealing).
+* Agente 5 (UoM & Sourcing Parameter Resolver): Busqueda en Grafos (BFS / A*) 
+  y Busqueda Voraz (Greedy Best-First Search).
 ================================================================================

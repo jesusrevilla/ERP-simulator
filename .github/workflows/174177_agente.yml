@@ -1,0 +1,48 @@
+name: 174177 - Warehouse Transfer Planner
+
+on:
+  push:
+    branches:
+      - feature/174177
+    paths:
+      - "src/agente_174177.py"
+      - "tests/test_agente_174177.py"
+      - "item/Warehouse-Transfer-Planner-174177.json"
+      - ".github/workflows/174177_agente.yml"
+  workflow_dispatch:
+
+jobs:
+  probar-agente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Run Unit Tests
+        run: python -m pytest tests/test_agente_174177.py -v
+
+      - name: Run Agent (solicitud del JSON)
+        run: |
+          mkdir -p evidencias
+          python src/agente_174177.py | tee evidencias/ejecucion_agente_174177.txt
+
+      - name: Run Agent Demo (5 casos)
+        run: python src/agente_174177.py --demo | tee evidencias/demo_agente_174177.txt
+
+      - name: Upload Execution Evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-174177
+          path: evidencias/

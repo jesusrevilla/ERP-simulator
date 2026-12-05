@@ -1,0 +1,42 @@
+1. Análisis de las Integridad de Transacciones
+
+La integridad de transacciones en el ERP/MRP actúa como el mecanismo dinámico encargada de garantizar que cada operación operativa (consumos de inventario, cierres de órdenes de trabajo, entradas por escáner o APIs) se ejecute de forma atómica, consistente, aislada y durable (ACID). Protege la coherencia del sistema frente a condiciones de carrera, fallos técnicos, duplicación de mensajes e interrupciones del servidor.
+
+---
+
+1.1. Integridad de Datos (Estática) vs. Integridad de Transacciones (Dinámica)
+
+* Integridad de Datos (Estática):
+  * Define las reglas estructurales fijas de la base de datos.
+  * Garantiza la unicidad de claves primarias, la integridad referencial (por ejemplo, entre la Lista de Materiales / BOM y las Órdenes de Trabajo) y restricciones de dominio (como validar que cantidades o costos sean valores válidos y no negativos).
+* Integridad de Transacciones (Dinámica):
+  * Supervisa el cumplimiento de estas reglas en tiempo real durante la ejecución de los procesos de negocio.
+  * Asegura que, al realizar movimientos concurrentes o multi-entidad, ninguna operación parcial persista en la base de datos si ocurre un error o caída técnica.
+
+---
+1.2. Puntos Críticos Evaluados en el Módulo
+
+1. Validación de Inventario Físico, Comprometido y Disponible 
+* Diferenciación de Stock:
+  * Stock Físico: Existencia real en almacén.
+  * Stock Comprometido: Inventario asignado formalmente a una Orden de Trabajo (OT) o liberado para producción. No puede ser consumido, vendido ni transferido por otra orden.
+  * Stock Disponible: Inventario libre para asignación ($\text{Stock Disponible} = \text{Stock Físico} - \text{Stock Comprometido}$).
+* Regla Estricta: Ninguna transacción de salida o consumo de materiales puede dejar el stock físico o disponible en un valor menor a cero.
+
+2. Cierre Atómico y Listas de Materiales / BOM Activo 
+* Operaciones Multi-Entidad Atómicas:
+  Al confirmar la producción de $N$ unidades o realizar el cierre de una OT, el sistema debe ejecutar de forma atómica todas las siguientes acciones en un único bloque transaccional:
+  1. Descontar la cantidad exacta de insumos de materia prima según la versión del BOM activo.
+  2. Ingresar la cantidad correspondiente de producto terminado al inventario.
+  3. Actualizar el estado de la OT a Cerrada.
+  4. Registrar la contabilidad/costos asociados a la producción.
+* Manejo de Fallos (Rollback): Ante cualquier excepción o error en uno de los pasos, la transacción completa se revierte (`Rollback`), evitando estados incompletos o inconsistencias parciales.
+* Protección del BOM: El sistema bloquea cualquier intento de modificar o eliminar un BOM si este cuenta con órdenes de producción activas asociadas.
+
+3. Control de Lotes, Series e Idempotencia 
+* Trazabilidad por Lote/Serie: Para artículos definidos con control de lote/serie en su ficha técnica, el sistema prohíbe completar movimientos de inventario si no se especifica explícitamente el lote de origen.
+* Prevención de Doble Procesamiento (Idempotencia): Las transacciones enviadas desde colectores de datos (escáneres de código de barras en piso) o integraciones externas (APIs/ERPs) deben incluir un **Token Único** o ID de mensaje. El sistema valida este token para rechazar solicitudes duplicadas enviadas por error de red o reintentos manuales.
+
+4. Concurrencia y Recuperación Ante Caídas 
+* Control de Concurrencia (Race Conditions): Ante solicitudes simultáneas desde múltiples terminales para tomar la misma unidad de stock, el sistema aplica bloqueos transaccionales (a nivel de registro/fila). Esto asegura que únicamente la primera transacción adquiera el recurso, mientras que las posteriores reciben avisos de indisponibilidad o bloqueo seguro.
+* Recuperación Post-Fallo: En caso de caídas del servidor o interrupciones de red, el sistema identifica al reiniciar las transacciones inconclusas o pendientes para revertir cambios parciales y restaurar la base de datos a un estado consistente.

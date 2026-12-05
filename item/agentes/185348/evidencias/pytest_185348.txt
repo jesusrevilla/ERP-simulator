@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: item/agentes/185348
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 36 items
+
+tests/test_agente_185348.py::test_salida_valida_se_ejecuta_y_descuenta_stock PASSED [  2%]
+tests/test_agente_185348.py::test_salida_de_suspendido_rechazada PASSED  [  5%]
+tests/test_agente_185348.py::test_cero_inventario_negativo PASSED        [  8%]
+tests/test_agente_185348.py::test_transferencia_a_almacen_inactivo PASSED [ 11%]
+tests/test_agente_185348.py::test_transferencia_valida_mueve_ambos_saldos PASSED [ 13%]
+tests/test_agente_185348.py::test_compra_de_obsoleto_bloqueada PASSED    [ 16%]
+tests/test_agente_185348.py::test_produccion_explota_bom_y_detecta_faltantes PASSED [ 19%]
+tests/test_agente_185348.py::test_no_obsoletar_componente_con_dependencias PASSED [ 22%]
+tests/test_agente_185348.py::test_obsoletar_con_sustituto_reemplaza_en_bom_y_permite_activar PASSED [ 25%]
+tests/test_agente_185348.py::test_transicion_invalida PASSED             [ 27%]
+tests/test_agente_185348.py::test_bom_rechaza_ciclo_y_componente_obsoleto PASSED [ 30%]
+tests/test_agente_185348.py::test_trigger_de_bd_tambien_bloquea_ciclos PASSED [ 33%]
+tests/test_agente_185348.py::test_hill_climbing_persiste_umbrales PASSED [ 36%]
+tests/test_agente_185348.py::test_proveedor_con_mas_lead_time_sube_el_punto_de_reorden PASSED [ 38%]
+tests/test_agente_185348.py::test_monitoreo_genera_alertas_por_nivel PASSED [ 41%]
+tests/test_agente_185348.py::test_auditoria_detecta_estructura_con_componente_suspendido PASSED [ 44%]
+tests/test_agente_185348.py::test_bitacora PASSED                        [ 47%]
+tests/test_algoritmos_185348.py::test_modus_ponens PASSED                [ 50%]
+tests/test_algoritmos_185348.py::test_no_entailment_y_modelo_testigo PASSED [ 52%]
+tests/test_algoritmos_185348.py::test_kb_inconsistente PASSED            [ 55%]
+tests/test_algoritmos_185348.py::test_bicondicional_tres_valores PASSED  [ 58%]
+tests/test_algoritmos_185348.py::test_activo_con_proveedor_puede_comprarse PASSED [ 61%]
+tests/test_algoritmos_185348.py::test_obsoleto_bloquea_compra_y_explica PASSED [ 63%]
+tests/test_algoritmos_185348.py::test_bloqueo_de_calidad_bloquea_salida PASSED [ 66%]
+tests/test_algoritmos_185348.py::test_transferencia_requiere_destino_activo PASSED [ 69%]
+tests/test_algoritmos_185348.py::test_obsoletar_con_dependencias_requiere_sustituto PASSED [ 72%]
+tests/test_algoritmos_185348.py::test_activar_fabricado_requiere_componentes_activos PASSED [ 75%]
+tests/test_algoritmos_185348.py::test_estado_sin_ciclo_de_vida_es_inconsistente PASSED [ 77%]
+tests/test_algoritmos_185348.py::test_explosion_acumula_cantidades PASSED [ 80%]
+tests/test_algoritmos_185348.py::test_where_used_directo_e_indirecto PASSED [ 83%]
+tests/test_algoritmos_185348.py::test_detecta_ciclo_antes_de_insertar PASSED [ 86%]
+tests/test_algoritmos_185348.py::test_ciclos_existentes PASSED           [ 88%]
+tests/test_algoritmos_185348.py::test_simulacion_sin_faltantes_con_rop_alto PASSED [ 91%]
+tests/test_algoritmos_185348.py::test_hill_climbing_mejora_y_respeta_dominio PASSED [ 94%]
+tests/test_algoritmos_185348.py::test_mayor_lead_time_exige_mayor_punto_de_reorden PASSED [ 97%]
+tests/test_algoritmos_185348.py::test_lote_respeta_minimo_del_proveedor PASSED [100%]
+
+============================== 36 passed in 2.15s ==============================

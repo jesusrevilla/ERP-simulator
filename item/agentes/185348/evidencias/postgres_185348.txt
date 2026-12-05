@@ -1,0 +1,96 @@
+      sku      | lifecyclestatus | qualityhold | stock | safetystock | reorderpoint | earlywarningthreshold |      nivel      
+---------------+-----------------+-------------+-------+-------------+--------------+-----------------------+-----------------
+ RAM-16GB-DDR5 | Activo          | f           |    36 |     20.0000 |      23.0000 |               36.0000 | ALERTA_TEMPRANA
+ GPU-RTX       | Activo          | f           |     5 |      5.0000 |      44.0000 |               67.0000 | BAJO_SAFETY
+ CASE-ATX      | Activo          | f           |    68 |      5.0000 |       5.0000 |                9.0000 | OK
+ CPU-RYZEN-7   | Activo          | f           |    88 |     10.0000 |      25.0000 |               37.0000 | OK
+ MB-B650       | Activo          | f           |    28 |     10.0000 |      14.0000 |               22.0000 | OK
+ PASTA-TERM    | Activo          | f           |   232 |    100.0000 |     100.0000 |              113.0000 | OK
+ PSU-750W      | Activo          | f           |    38 |     10.0000 |      10.0000 |               15.0000 | OK
+ SSD-1TB-NVME  | Activo          | f           |    13 |     10.0000 |      19.0000 |               29.0000 | REORDEN
+(8 rows)
+
+    ensamble    | lifecyclestatus | nivel |                camino                 
+----------------+-----------------+-------+---------------------------------------
+ PC-GAMING-LITE | Obsoleto        |     1 | MB-B650 < PC-GAMING-LITE
+ SUB-MB-PREP    | Activo          |     1 | MB-B650 < SUB-MB-PREP
+ PC-GAMING-01   | Activo          |     2 | MB-B650 < SUB-MB-PREP < PC-GAMING-01
+ PC-GAMING-PRO  | Activo          |     2 | MB-B650 < SUB-MB-PREP < PC-GAMING-PRO
+(4 rows)
+
+      sku      | lifecyclestatus | cantidad_por_pc | nivel 
+---------------+-----------------+-----------------+-------
+ CASE-ATX      | Activo          |          1.0000 |     1
+ GPU-RTX       | Activo          |          1.0000 |     1
+ PSU-750W      | Activo          |          1.0000 |     1
+ SUB-MB-PREP   | Activo          |          1.0000 |     1
+ CPU-RYZEN-7   | Activo          |      1.00000000 |     2
+ MB-B650       | Activo          |      1.00000000 |     2
+ PASTA-TERM    | Activo          |      4.00000000 |     2
+ RAM-16GB-DDR5 | Activo          |      2.00000000 |     2
+ SSD-1TB-NVME  | Activo          |      1.00000000 |     2
+(9 rows)
+
+      sku      | suppliercode | leadtimedays | minorderqty | isapproved | ispreferred 
+---------------+--------------+--------------+-------------+------------+-------------
+ CASE-ATX      | SUP-GEN      |            3 |     10.0000 | t          | t
+ CPU-RYZEN-7   | SUP-AMD      |           14 |     10.0000 | t          | t
+ GPU-RTX       | SUP-NVIDIA   |           28 |      5.0000 | t          | t
+ MB-B650       | SUP-ASUS     |           10 |     10.0000 | t          | t
+ PASTA-TERM    | SUP-GEN      |            3 |    500.0000 | t          | t
+ PSU-650W      | SUP-CORSAIR  |            5 |      5.0000 | t          | t
+ PSU-750W      | SUP-CORSAIR  |            5 |      5.0000 | t          | t
+ RAM-16GB-DDR5 | SUP-KINGSTON |            7 |     20.0000 | t          | t
+ RAM-32GB-DDR5 | SUP-KINGSTON |            7 |      5.0000 | t          | t
+ SSD-1TB-NVME  | SUP-SAMSUNG  |           12 |     10.0000 | t          | t
+ SSD-2TB-NVME  | SUP-SAMSUNG  |           12 |      5.0000 | f          | t
+(11 rows)
+
+      sku      | dias_con_salida | consumo_120d | promedio_diario 
+---------------+-----------------+--------------+-----------------
+ PASTA-TERM    |              91 |          756 |            6.30
+ RAM-16GB-DDR5 |              91 |          378 |            3.15
+ CPU-RYZEN-7   |              92 |          199 |            1.66
+ GPU-RTX       |              92 |          192 |            1.60
+ SSD-1TB-NVME  |              91 |          189 |            1.58
+ MB-B650       |              91 |          189 |            1.58
+ PSU-750W      |              91 |          189 |            1.58
+ CASE-ATX      |              91 |          189 |            1.58
+(8 rows)
+
+      sku      | leadtimedays | oldreorderpoint | newreorderpoint | oldearlywarning | newearlywarning | costbefore | costafter | fillratebefore | fillrateafter | iterations |           createdat           
+---------------+--------------+-----------------+-----------------+-----------------+-----------------+------------+-----------+----------------+---------------+------------+-------------------------------
+ CASE-ATX      |            3 |          8.0000 |          5.0000 |         12.0000 |          9.0000 |    4226.58 |   4004.66 |         1.0000 |        1.0000 |          3 | 2026-11-26 17:36:17.503207-06
+ CPU-RYZEN-7   |           14 |         15.0000 |         25.0000 |         25.0000 |         37.0000 |  153262.88 |  11263.70 |         0.7552 |        1.0000 |          4 | 2026-11-26 17:36:17.50986-06
+ GPU-RTX       |           21 |          8.0000 |         35.0000 |         12.0000 |         53.0000 |  706095.21 |  15254.79 |         0.3646 |        1.0000 |          9 | 2026-11-26 17:36:17.51535-06
+ MB-B650       |           10 |         15.0000 |         14.0000 |         25.0000 |         22.0000 |    8038.90 |   7397.81 |         1.0000 |        1.0000 |          1 | 2026-11-26 17:36:17.525433-06
+ PASTA-TERM    |            3 |        150.0000 |        100.0000 |        250.0000 |        113.0000 |     183.70 |    177.53 |         1.0000 |        1.0000 |         10 | 2026-11-26 17:36:17.528866-06
+ PSU-750W      |            5 |         12.0000 |         10.0000 |         20.0000 |         15.0000 |    5801.03 |   5521.58 |         1.0000 |        1.0000 |          1 | 2026-11-26 17:36:17.53725-06
+ RAM-16GB-DDR5 |            7 |         30.0000 |         23.0000 |         45.0000 |         36.0000 |    6639.04 |   6006.16 |         1.0000 |        1.0000 |          2 | 2026-11-26 17:36:17.539953-06
+ SSD-1TB-NVME  |           12 |         15.0000 |         19.0000 |         25.0000 |         29.0000 |    9928.22 |   4877.40 |         0.9531 |        1.0000 |          2 | 2026-11-26 17:36:17.543428-06
+ GPU-RTX       |           28 |         35.0000 |         44.0000 |         53.0000 |         67.0000 |  217604.11 |  13285.62 |         0.8125 |        1.0000 |          3 | 2026-11-26 17:36:17.549613-06
+(9 rows)
+
+      sku      |  fromstatus   | tostatus |          reason           |    changedby    |           changedat           
+---------------+---------------+----------+---------------------------+-----------------+-------------------------------
+ PSU-650W      | Suspendido    | Obsoleto | Lote con falla de calidad | guardian-185348 | 2026-11-26 17:36:17.491621-06
+ PC-GAMING-PRO | En Desarrollo | Activo   | Liberar modelo nuevo      | guardian-185348 | 2026-11-26 17:36:17.496737-06
+ RAM-32GB-DDR5 | Activo        | Obsoleto | Sin demanda               | guardian-185348 | 2026-11-26 17:36:17.500032-06
+(3 rows)
+
+ alertid |      sku      |     alerttype     | severity |                                                             message                                                             |           createdat           
+---------+---------------+-------------------+----------+---------------------------------------------------------------------------------------------------------------------------------+-------------------------------
+       2 | GPU-RTX       | BAJO_SAFETY_STOCK | ALTA     | 5 <= SafetyStock 5. Solicitar compra a SUP-NVIDIA (lead time 28 d, llegada 2026-12-24); cobertura actual ≈ 3 días               | 2026-11-26 17:36:17.56034-06
+       1 | MB-B650       | DEPENDENCIA_BOM   | ALTA     | 3 ensamble(s) vigentes dependen de MB-B650: SUB-MB-PREP, PC-GAMING-01, PC-GAMING-PRO. Ingeniería debe definir sustituto.        | 2026-11-26 17:36:17.488146-06
+       4 | SSD-1TB-NVME  | PUNTO_REORDEN     | MEDIA    | 13 <= ReorderPoint 19. Solicitar compra a SUP-SAMSUNG (lead time 12 d, llegada 2026-12-08); cobertura actual ≈ 8 días           | 2026-11-26 17:36:17.566013-06
+       3 | RAM-16GB-DDR5 | ALERTA_TEMPRANA   | BAJA     | 36 <= EarlyWarningThreshold 36. Solicitar compra a SUP-KINGSTON (lead time 7 d, llegada 2026-12-03); cobertura actual ≈ 11 días | 2026-11-26 17:36:17.563387-06
+(4 rows)
+
+ movementid | movementtype  |     sku      |  effect  | quantity | warehouseaffected |         createdat          
+------------+---------------+--------------+----------+----------+-------------------+----------------------------
+        751 | SALIDA        | GPU-RTX      | SUBTRACT |        3 | ALM-PROD          | 2026-11-26 17:36:17.452699
+        752 | TRANSFERENCIA | CPU-RYZEN-7  | SUBTRACT |       10 | ALM-MP            | 2026-11-26 17:36:17.460627
+        752 | TRANSFERENCIA | CPU-RYZEN-7  | ADD      |       10 | ALM-PROD          | 2026-11-26 17:36:17.460627
+        753 | ENTRADA       | SSD-2TB-NVME | ADD      |        3 | ALM-MP            | 2026-11-26 17:36:17.470152
+(4 rows)
+
